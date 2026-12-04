@@ -15,6 +15,8 @@
 
 <h2 align="center">Bonjour, moi c’est Phlorisse.</h2>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/frappe-dark.svg?v=11"><img alt="Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme au web et au no-code ; j’automatise ce qui m’ennuie." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/frappe-light.svg?v=11"></picture>
+
 ### À propos
 
 <table><tr>

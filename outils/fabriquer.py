@@ -538,6 +538,9 @@ CONTENU = {
         "communication, réseaux sociaux et pilotage de campagnes. Côté visibilité, je fais du SEO, du SEA et du GEO, pour être trouvé "
         "sur Google comme dans les réponses des IA.",
     ],
+    # La ligne qui s'écrit seule sous « Bonjour » : des faits du CV, à la première personne
+    "frappe": ["Je construis des sites rapides et bien référencés.", "J'analyse des données qui aident à décider.",
+               "Je pilote des projets web de bout en bout.", "Je forme au web et au no-code.", "J'automatise ce qui m'ennuie."],
     # « En ce moment », à côté de l'avatar qui joue : (nom, lien ou None, texte, texte anglais). Dépôts privés : pas de lien.
     "maintenant": [
         ("Radar", None, "mon tableau de bord de veille : chaque matin, il collecte les missions et les appels d'offres, les note "
@@ -1203,6 +1206,40 @@ def seul_entete(theme: str, num, fichier, titre, sous) -> Doc:
     return d
 
 
+FOND_PAGE = {"light": "#FFFFFF", "dark": "#0D1117"}  # le fond de la page GitHub : le cache de la frappe s'y fond
+
+
+def frappe(theme: str) -> Doc:
+    """Sous « Bonjour » : une invite › puis une phrase tapée lettre à lettre, gardée, effacée, et la suivante. Un cache
+    couleur de page recule d'une lettre à la fois (steps) ; le curseur suit. Sans animation : la première phrase, entière."""
+    phrases = CONTENU["frappe"]
+    z, h, duree = 22, 56, 4.0 * len(phrases)
+    d = Doc(h, theme)
+    fond = FOND_PAGE[theme]
+    clign = d.anim(kf(("0%,49%", "opacity:1"), ("50%,100%", "opacity:.15")), 1.0, 0, "steps(1,end)")
+    for i, ph in enumerate(phrases):
+        txt = fr(ph)
+        lw = largeur(txt, "mono", z)
+        x0 = (W - lw) / 2 + 14
+        a, part = i / len(phrases) * 100, 100 / len(phrases)
+        ecrit, garde, efface = a + part * .3, a + part * .78, a + part * .93
+        vis = d.anim(kf((f"0%,{max(0, a - .01):.2f}%", "opacity:0"), (f"{a:.2f}%,{efface:.2f}%", "opacity:1"),
+                        (f"{efface + .01:.2f}%,100%", "opacity:0")), duree, 0, "linear")
+        d.add(f'<g class="{vis}" opacity="{1 if i == 0 else 0}">')
+        d.t(x0 - 26, h / 2 + 8, "›", "mono", z, "acc")
+        d.t(x0, h / 2 + 8, txt, "mono", z, "ink")
+        cache = d.anim(kf((f"0%,{a:.2f}%", "transform:scaleX(1)"), (f"{ecrit:.2f}%,{garde:.2f}%", "transform:scaleX(0)"),
+                          (f"{efface:.2f}%,100%", "transform:scaleX(1)")), duree, 0, f"steps({len(txt)},end)", "right")
+        d.add(f'<rect x="{x0 - 1:.1f}" y="6" width="{lw + 4:.1f}" height="{h - 12}" fill="{fond}" class="{cache}" '
+              f'transform="scale({0 if i == 0 else 1} 1)"/>')
+        curseur = d.anim(kf((f"0%,{a:.2f}%", "transform:translateX(0)"), (f"{ecrit:.2f}%,{garde:.2f}%", f"transform:translateX({lw:.1f}px)"),
+                            (f"{efface:.2f}%,100%", "transform:translateX(0)")), duree, 0, f"steps({len(txt)},end)")
+        d.add(f'<g class="{curseur}" transform="translate({lw:.1f} 0)">'
+              f'<rect x="{x0 + 3:.1f}" y="{h / 2 - 12:.1f}" width="3" height="26" rx="1" fill="{d.c("acc")}" class="{clign}"/></g>')
+        d.add("</g>")
+    return d
+
+
 def badge(theme: str, etiquette: str, valeur: str, couleur: str, icone: str) -> Doc:
     """Un badge en deux parties, à la manière de shields.io : logo et étiquette sur la couleur de la marque, valeur à droite."""
     h = 30
@@ -1293,7 +1330,9 @@ def readme(local: str | None = None) -> str:
     # le haut se lit comme une lettre : du vrai texte à côté de deux scènes 3D animées (outils/scenes3d/)
     scene3d = lambda n, a: f'<img src="{f"assets/{n}.webp" if local else f"{RAW}{n}.webp?v={V}"}" alt="{escape(a)}" width="100%">'  # noqa: E731
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
-    p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "", "### À propos", "",
+    p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "",
+          im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
+                       "au web et au no-code ; j’automatise ce qui m’ennuie."), "", "### À propos", "",
           "<table><tr>",
           f'<td width="36%">{scene3d("bureau-3d", "Scène 3D : le bureau du développeur ; le code s’écrit, un chat roux tape sur le clavier, le café fume et un post-it dit « Ça marche sur ma machine »")}</td>',
           "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
@@ -1418,6 +1457,7 @@ def main():
         for etiq, val, coul, ico, _ in C["badges"]:
             images[nom_badge(etiq)] = (badge(theme, etiq, val, coul, ico), f"{etiq} : {val}")
         images["pile"] = (pile(theme), "Mon établi")
+        images["frappe"] = (frappe(theme), "Ce que je fais")
         images["boum"] = (boum(theme), "Boum Party, mon jeu mobile")
         for nom, (doc, titre) in images.items():
             (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
