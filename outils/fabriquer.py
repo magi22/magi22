@@ -538,6 +538,9 @@ CONTENU = {
         "communication, réseaux sociaux et pilotage de campagnes. Côté visibilité, je fais du SEO, du SEA et du GEO, pour être trouvé "
         "sur Google comme dans les réponses des IA.",
     ],
+    # La ligne qui s'écrit seule sous « Bonjour » : des faits du CV, à la première personne
+    "frappe": ["Je construis des sites rapides et bien référencés.", "J'analyse des données qui aident à décider.",
+               "Je pilote des projets web de bout en bout.", "Je forme au web et au no-code.", "J'automatise ce qui m'ennuie."],
     # « En ce moment », à côté de l'avatar qui joue : (nom, lien ou None, texte, texte anglais). Dépôts privés : pas de lien.
     "maintenant": [
         ("Radar", None, "mon tableau de bord de veille : chaque matin, il collecte les missions et les appels d'offres, les note "
@@ -564,7 +567,7 @@ CONTENU = {
                  "InDesign, communication strategy, social media, campaign management), and I handle SEO, SEA and GEO."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("30+", "sites livrés depuis 2018, dont 19 en ligne à visiter ci-dessous", "websites shipped since 2018, 19 of them live below"),
+        ("30+", "sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous", "websites shipped since 2018, 20 of them live below"),
         ("10+", "sites maintenus après leur création par d'autres équipes", "websites maintained after other teams built them"),
         ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
@@ -574,9 +577,9 @@ CONTENU = {
         ("Sites premium en Next.js", "Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.",
          ["Next.js", "React", "TypeScript", "Tailwind"], "site",
          "Premium Next.js websites", "Fast, multilingual, tastefully animated: GSAP, Motion, 3D, light and dark themes."),
-        ("WordPress & WooCommerce", "Thèmes enfants, plugins et blocs sur mesure ; paiements Stripe, PayPal et mobile money.",
+        ("WordPress & WooCommerce", "Thèmes refaits ou corrigés, plugins et blocs sur mesure, référencement et sécurité ; paiements Stripe, PayPal et mobile money.",
          ["WordPress", "WooCommerce", "Elementor", "PHP"], "boutique",
-         "WordPress & WooCommerce", "Child themes, custom plugins and blocks; Stripe, PayPal and mobile money payments."),
+         "WordPress & WooCommerce", "Rebuilt or repaired themes, custom plugins and blocks, SEO and security; Stripe, PayPal and mobile money payments."),
         ("Référencement : SEO, SEA, GEO", "Audit SEO noté sur 100, campagnes SEA, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.",
          ["SEO", "SEA", "GEO", "Search Console"], "seo",
          "Search: SEO, SEA, GEO", "SEO audit scored out of 100, SEA campaigns, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini."),
@@ -644,6 +647,11 @@ CONTENU = {
         ("leplatdujour.ch", "Plat du Jour", "APPLICATION WEB", "Next.js", "Les plats du jour des restaurants près de chez soi, en Suisse ; installable sur le téléphone.",
          "Application web mobile-first : les plats du jour des restaurants près de chez soi, en Suisse, recherche par ville ou « autour de moi », installable sur l'écran d'accueil du téléphone.",
          "Mobile-first web app: today's dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone's home screen."),
+        ("hypnotime.eu", "Hypnotime", "SITE", "WordPress", "Réseau d'affaires à Paris : mise en relation d'entrepreneurs, conseil et recrutement.",
+         "Site d'Hypnotime, plateforme parisienne qui met en relation entrepreneurs, professionnels et particuliers : réseau d'affaires, "
+         "événements, conseil en stratégie de développement et recrutement de talents.",
+         "Website of Hypnotime, a Paris platform connecting entrepreneurs, professionals and individuals: business network, events, "
+         "development strategy consulting and talent recruitment."),
         ("directcolis.vercel.app", "Direct Colis", "SITE", "React · Vite", "Livraison et suivi de colis au Sénégal, avec une traçabilité complète.",
          "Site de Direct Colis, service de livraison et de suivi de colis au Sénégal, avec une traçabilité complète.",
          "Website of Direct Colis, a parcel delivery and tracking service in Senegal, with full traceability."),
@@ -688,12 +696,13 @@ CONTENU = {
                    "Ideal Groupe, Wiicar, 221 Care Sale, et d'autres sites que je ne gère plus."),
     "hors_ligne_en": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
                       "Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage."),
-    "maintenance": "plus de 10 sites créés par d'autres équipes, que j'ai repris et maintenus.",
-    "maintenance_en": "10+ websites built by other teams that I took over and maintained.",
+    "maintenance": ("plus de 10 sites créés par d'autres équipes, que j'ai repris, corrigés et maintenus : thèmes WordPress, "
+                    "référencement, sécurité ; un thème entièrement refait."),
+    "maintenance_en": "10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.",
     "applis": ("Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
-               "Kilama Shoes et E-cantine, Hypnotime (Paris)."),
+               "Kilama Shoes et E-cantine."),
     "applis_en": ("Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
-                  "Kilama Shoes and E-cantine, Hypnotime (Paris)."),
+                  "Kilama Shoes and E-cantine."),
     # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais, illustration) — le métier de Data Analyst
     "data": [
         ("PRÉDICTION", "Attrition client", "Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.",
@@ -730,7 +739,8 @@ CONTENU = {
     ],
     "outils": [
         ("FRONT-END", "Front-end", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "GSAP", "Motion", "React Three Fiber"]),
-        ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop"]),
+        ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop", "Thèmes sur mesure",
+                                                "Sécurité WordPress"]),
         ("BACK-END", "Back-end & data", ["Node.js", "PHP", "Laravel", "MySQL", "Supabase", "REST", "GraphQL", "NextAuth"]),
         ("MOBILE", "Mobile", ["Flutter", "Android"]),
         ("DESIGN", "Design", ["Figma", "Photoshop", "Illustrator", "InDesign", "Design system", "Accessibilité"]),
@@ -1203,6 +1213,40 @@ def seul_entete(theme: str, num, fichier, titre, sous) -> Doc:
     return d
 
 
+FOND_PAGE = {"light": "#FFFFFF", "dark": "#0D1117"}  # le fond de la page GitHub : le cache de la frappe s'y fond
+
+
+def frappe(theme: str) -> Doc:
+    """Sous « Bonjour » : une invite › puis une phrase tapée lettre à lettre, gardée, effacée, et la suivante. Un cache
+    couleur de page recule d'une lettre à la fois (steps) ; le curseur suit. Sans animation : la première phrase, entière."""
+    phrases = CONTENU["frappe"]
+    z, h, duree = 22, 56, 4.0 * len(phrases)
+    d = Doc(h, theme)
+    fond = FOND_PAGE[theme]
+    clign = d.anim(kf(("0%,49%", "opacity:1"), ("50%,100%", "opacity:.15")), 1.0, 0, "steps(1,end)")
+    for i, ph in enumerate(phrases):
+        txt = fr(ph)
+        lw = largeur(txt, "mono", z)
+        x0 = (W - lw) / 2 + 14
+        a, part = i / len(phrases) * 100, 100 / len(phrases)
+        ecrit, garde, efface = a + part * .3, a + part * .78, a + part * .93
+        vis = d.anim(kf((f"0%,{max(0, a - .01):.2f}%", "opacity:0"), (f"{a:.2f}%,{efface:.2f}%", "opacity:1"),
+                        (f"{efface + .01:.2f}%,100%", "opacity:0")), duree, 0, "linear")
+        d.add(f'<g class="{vis}" opacity="{1 if i == 0 else 0}">')
+        d.t(x0 - 26, h / 2 + 8, "›", "mono", z, "acc")
+        d.t(x0, h / 2 + 8, txt, "mono", z, "ink")
+        cache = d.anim(kf((f"0%,{a:.2f}%", "transform:scaleX(1)"), (f"{ecrit:.2f}%,{garde:.2f}%", "transform:scaleX(0)"),
+                          (f"{efface:.2f}%,100%", "transform:scaleX(1)")), duree, 0, f"steps({len(txt)},end)", "right")
+        d.add(f'<rect x="{x0 - 1:.1f}" y="6" width="{lw + 4:.1f}" height="{h - 12}" fill="{fond}" class="{cache}" '
+              f'transform="scale({0 if i == 0 else 1} 1)"/>')
+        curseur = d.anim(kf((f"0%,{a:.2f}%", "transform:translateX(0)"), (f"{ecrit:.2f}%,{garde:.2f}%", f"transform:translateX({lw:.1f}px)"),
+                            (f"{efface:.2f}%,100%", "transform:translateX(0)")), duree, 0, f"steps({len(txt)},end)")
+        d.add(f'<g class="{curseur}" transform="translate({lw:.1f} 0)">'
+              f'<rect x="{x0 + 3:.1f}" y="{h / 2 - 12:.1f}" width="3" height="26" rx="1" fill="{d.c("acc")}" class="{clign}"/></g>')
+        d.add("</g>")
+    return d
+
+
 def badge(theme: str, etiquette: str, valeur: str, couleur: str, icone: str) -> Doc:
     """Un badge en deux parties, à la manière de shields.io : logo et étiquette sur la couleur de la marque, valeur à droite."""
     h = 30
@@ -1293,7 +1337,9 @@ def readme(local: str | None = None) -> str:
     # le haut se lit comme une lettre : du vrai texte à côté de deux scènes 3D animées (outils/scenes3d/)
     scene3d = lambda n, a: f'<img src="{f"assets/{n}.webp" if local else f"{RAW}{n}.webp?v={V}"}" alt="{escape(a)}" width="100%">'  # noqa: E731
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
-    p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "", "### À propos", "",
+    p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "",
+          im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
+                       "au web et au no-code ; j’automatise ce qui m’ennuie."), "", "### À propos", "",
           "<table><tr>",
           f'<td width="36%">{scene3d("bureau-3d", "Scène 3D : le bureau du développeur ; le code s’écrit, un chat roux tape sur le clavier, le café fume et un post-it dit « Ça marche sur ma machine »")}</td>',
           "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
@@ -1399,7 +1445,7 @@ def main():
             "services": (services(theme), "Ce que je livre"),
             "dekkel": (dekkel(theme), "Dëkkël"),
             "sites": (seul_entete(theme, "05", "sites-en-ligne/", "Sites en ligne",
-                                  "Dix-neuf sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+                                  "Vingt sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
             "data": (cartes(theme, "06", "data/", "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.",
                             C["data"]), "Data et IA"),
             "projets": (cartes(theme, "07", "projets/", "Projets et outils",
@@ -1418,6 +1464,7 @@ def main():
         for etiq, val, coul, ico, _ in C["badges"]:
             images[nom_badge(etiq)] = (badge(theme, etiq, val, coul, ico), f"{etiq} : {val}")
         images["pile"] = (pile(theme), "Mon établi")
+        images["frappe"] = (frappe(theme), "Ce que je fais")
         images["boum"] = (boum(theme), "Boum Party, mon jeu mobile")
         for nom, (doc, titre) in images.items():
             (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
