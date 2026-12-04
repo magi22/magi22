@@ -1362,7 +1362,8 @@ def readme(local: str | None = None) -> str:
           "<td><ul>" + "".join(f"<li><b>{lien(n, u)}</b> — {fr(t)}</li>" for n, u, t, _ in C["maintenant"]) + "</ul></td>",
           f'<td width="36%">{im("robot", "Un robot à antenne radar travaille à l’ordinateur et range les pages collectées dans un carton, pendant que le téléphone de Boum Party attend sur un pouf, avec lunettes de soleil et noix de coco", "100%")}</td>',
           "</tr></table>", "", f"> {fr(C['devise'])}", "",
-          details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), ""]
+          details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), "",
+          vivant("activite", "Activité GitHub des douze derniers mois, en direct : contributions, séries de jours et courbe par semaine", local), ""]
     p += [im("chiffres", "En chiffres : " + " ; ".join(f"{n} {t}" for n, t, _ in C["chiffres"])), "",
           details("En texte · English", "\n".join(f"- **{n}** {fr(t)}" for n, t, _ in C["chiffres"]) + "\n\n" +
                   "\n".join(f"- **{n.replace(' %', '%')}** {e}" for n, _, e in C["chiffres"])), ""]
