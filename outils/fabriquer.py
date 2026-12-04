@@ -1354,14 +1354,14 @@ def readme(local: str | None = None) -> str:
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "", "### À propos", "",
           "<table><tr>",
-          f'<td width="36%">{scene3d("bureau-3d", "Scène 3D : le bureau du développeur ; le code s’écrit, un chat roux tape sur le clavier, le café fume et un post-it dit « Ça marche sur ma machine »")}</td>',
+          f'<td width="46%">{scene3d("bureau-3d", "Scène 3D : le bureau du développeur ; le code s’écrit, un chat roux tape sur le clavier, le café fume et un post-it dit « Ça marche sur ma machine »")}</td>',
           "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
           "</tr></table>", "", details("English version", f"> {C['intro_en']}"), ""]
     p += [im("pile", "Mon établi : " + ", ".join(NOMS_PILE.get(s, LOGOS[s]["titre"]) for s in C["pile"])), ""]
     lien = lambda nom, url: f'<a href="{url}">{nom}</a>' if url else nom  # noqa: E731
     p += ["### En ce moment", "", "<table><tr>",
           "<td><ul>" + "".join(f"<li><b>{lien(n, u)}</b> — {fr(t)}</li>" for n, u, t, _ in C["maintenant"]) + "</ul></td>",
-          f'<td width="36%">{scene3d("robot-3d", "Scène 3D : un robot à antenne radar travaille à l’ordinateur et range les pages collectées dans un carton, pendant que le téléphone de Boum Party attend sur un pouf, avec lunettes de soleil et noix de coco")}</td>',
+          f'<td width="46%">{scene3d("robot-3d", "Scène 3D : un robot à antenne radar travaille à l’ordinateur et range les pages collectées dans un carton, pendant que le téléphone de Boum Party attend sur un pouf, avec lunettes de soleil et noix de coco")}</td>',
           "</tr></table>", "", f"> {fr(C['devise'])}", "",
           details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), "",
           vivant("activite", "Activité GitHub des douze derniers mois, en direct : contributions, séries de jours et courbe par semaine", local), ""]
