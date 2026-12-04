@@ -52,7 +52,7 @@ SOURCES = {"titre": ("archivo.woff2", {"wght": 800, "wdth": 108}),
            "mono": ("geist-mono.woff2", {"wght": 500})}
 POLICE, OCTETS = {}, {}
 for _k, (_f, _axes) in SOURCES.items():
-    _t = instancer.instantiateVariableFont(TTFont(POL / _f), _axes)
+    _t = instancer.instantiateVariableFont(TTFont(POL / _f, recalcTimestamp=False), _axes)  # date figée : mêmes octets à chaque passage
     _b = io.BytesIO()
     _t.flavor = None
     _t.save(_b)
@@ -89,7 +89,7 @@ def couper(txt: str, k: str, z: float, maxw: float) -> list[str]:
 
 
 def face(k: str, chars: set[str], traits=("kern", "liga", "calt")) -> str:
-    f = TTFont(io.BytesIO(OCTETS[k]))
+    f = TTFont(io.BytesIO(OCTETS[k]), recalcTimestamp=False)
     o = subset.Options()
     o.flavor = "woff2"
     o.layout_features = list(traits)
