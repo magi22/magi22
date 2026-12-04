@@ -1,5 +1,5 @@
 """Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble un WebP animé.
-Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur> [images par seconde=20] [sortie.webp]
+Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur> [images par seconde=15] [sortie.webp, défaut assets/<nom>.webp]
 La durée de la boucle vient de la page (window.duree) ; rendu en double résolution, recadré au plus près de la scène
 (union de huit images de la boucle), puis réduit. Three.js est recopié depuis wiicode-site (hors git)."""
 import asyncio
@@ -45,7 +45,7 @@ def recadrage(sondes: list[Image.Image], marge: float = 0.04) -> tuple[int, int,
 async def main():
     nom = sys.argv[1]
     ips = int(sys.argv[2]) if len(sys.argv) > 2 else 15
-    sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI / f"{nom}.webp"
+    sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI.parents[2] / "assets" / f"{nom}.webp"   # publié tel quel
     preparer()
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=["--allow-file-access-from-files", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
