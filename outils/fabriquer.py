@@ -567,7 +567,7 @@ CONTENU = {
                  "InDesign, communication strategy, social media, campaign management), and I handle SEO, SEA and GEO."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("30+", "sites livrés depuis 2018, dont 19 en ligne à visiter ci-dessous", "websites shipped since 2018, 19 of them live below"),
+        ("30+", "sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous", "websites shipped since 2018, 20 of them live below"),
         ("10+", "sites maintenus après leur création par d'autres équipes", "websites maintained after other teams built them"),
         ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
@@ -647,6 +647,11 @@ CONTENU = {
         ("leplatdujour.ch", "Plat du Jour", "APPLICATION WEB", "Next.js", "Les plats du jour des restaurants près de chez soi, en Suisse ; installable sur le téléphone.",
          "Application web mobile-first : les plats du jour des restaurants près de chez soi, en Suisse, recherche par ville ou « autour de moi », installable sur l'écran d'accueil du téléphone.",
          "Mobile-first web app: today's dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone's home screen."),
+        ("hypnotime.eu", "Hypnotime", "SITE", "WordPress", "Réseau d'affaires à Paris : mise en relation d'entrepreneurs, conseil et recrutement.",
+         "Site d'Hypnotime, plateforme parisienne qui met en relation entrepreneurs, professionnels et particuliers : réseau d'affaires, "
+         "événements, conseil en stratégie de développement et recrutement de talents.",
+         "Website of Hypnotime, a Paris platform connecting entrepreneurs, professionals and individuals: business network, events, "
+         "development strategy consulting and talent recruitment."),
         ("directcolis.vercel.app", "Direct Colis", "SITE", "React · Vite", "Livraison et suivi de colis au Sénégal, avec une traçabilité complète.",
          "Site de Direct Colis, service de livraison et de suivi de colis au Sénégal, avec une traçabilité complète.",
          "Website of Direct Colis, a parcel delivery and tracking service in Senegal, with full traceability."),
@@ -695,9 +700,9 @@ CONTENU = {
                     "référencement, sécurité ; un thème entièrement refait."),
     "maintenance_en": "10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.",
     "applis": ("Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
-               "Kilama Shoes et E-cantine, Hypnotime (Paris)."),
+               "Kilama Shoes et E-cantine."),
     "applis_en": ("Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
-                  "Kilama Shoes and E-cantine, Hypnotime (Paris)."),
+                  "Kilama Shoes and E-cantine."),
     # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais, illustration) — le métier de Data Analyst
     "data": [
         ("PRÉDICTION", "Attrition client", "Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.",
@@ -1440,7 +1445,7 @@ def main():
             "services": (services(theme), "Ce que je livre"),
             "dekkel": (dekkel(theme), "Dëkkël"),
             "sites": (seul_entete(theme, "05", "sites-en-ligne/", "Sites en ligne",
-                                  "Dix-neuf sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+                                  "Vingt sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
             "data": (cartes(theme, "06", "data/", "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.",
                             C["data"]), "Data et IA"),
             "projets": (cartes(theme, "07", "projets/", "Projets et outils",
