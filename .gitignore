@@ -4,3 +4,6 @@ outils/polices/
 apercu-*.html
 __pycache__/
 direct/.vercel
+# copie locale de Three.js pour le rendu des scènes 3D (refaite par rendre.py)
+outils/scenes3d/three/
+outils/scenes3d/*-planche.png

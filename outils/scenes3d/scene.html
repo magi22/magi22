@@ -1,0 +1,225 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const quelle = new URLSearchParams(location.search).get("scene") || "bureau";
+const W = 560, H = 448, T = 4;  // boucle de 4 s
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xaebbd0, 1.25));
+const soleil = new THREE.DirectionalLight(0xffffff, 2.1);
+soleil.position.set(4, 8, 5);
+soleil.castShadow = true;
+soleil.shadow.mapSize.set(1024, 1024);
+soleil.shadow.radius = 5;
+Object.assign(soleil.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
+scene.add(soleil);
+const chaud = new THREE.DirectionalLight(0xffe2c0, 0.6);
+chaud.position.set(-5, 3, 2);
+scene.add(chaud);
+
+const pate = (c, r = 0.82, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+function objet(geo, mat, x = 0, y = 0, z = 0, parent = scene) {
+  const o = new THREE.Mesh(geo, mat);
+  o.position.set(x, y, z);
+  o.castShadow = true;
+  o.receiveShadow = true;
+  parent.add(o);
+  return o;
+}
+const boite = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 4, Math.min(r, w / 2, h / 2, d / 2));
+function texte(lignes, w, h, fond, encre, taille) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = fond; g.fillRect(0, 0, w, h);
+  g.fillStyle = encre; g.textAlign = "center"; g.font = `900 ${taille}px "Arial Black", Arial, sans-serif`;
+  lignes.forEach((l, i) => g.fillText(l, w / 2, h * 0.27 + i * taille * 1.2));
+  if (lignes.coche) { g.strokeStyle = "#3e8e5a"; g.lineWidth = taille * 0.22; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(w * 0.40, h * 0.84); g.lineTo(w * 0.47, h * 0.91); g.lineTo(w * 0.62, h * 0.74); g.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// socle de la maquette
+objet(boite(4.7, 0.32, 3.3, 0.14), pate(0xdbe3ed), 0, -0.16, 0);
+const anim = [];  // fonctions (t) -> void, appelées à chaque image
+
+if (quelle === "bureau") {
+  const bois = pate(0xc99a6b), bois2 = pate(0xa87b4f);
+  objet(boite(3.7, 0.16, 1.9, 0.06), bois, 0, 1.22, 0);
+  for (const [x, z] of [[-1.7, -0.78], [1.7, -0.78], [-1.7, 0.78], [1.7, 0.78]]) objet(new THREE.CylinderGeometry(0.07, 0.07, 1.14, 16), bois2, x, 0.57, z);
+  // écran et code qui s'écrit
+  objet(boite(0.62, 0.05, 0.36), pate(0x2a313b), 0, 1.33, -0.5);
+  objet(boite(0.12, 0.5, 0.1), pate(0x2a313b), 0, 1.58, -0.55);
+  objet(boite(2.06, 1.3, 0.1, 0.06), pate(0x1e2530, 0.6), 0, 2.22, -0.52);
+  const ecran = document.createElement("canvas"); ecran.width = 512; ecran.height = 300;
+  const tex = new THREE.CanvasTexture(ecran); tex.colorSpace = THREE.SRGBColorSpace;
+  const plan = objet(new THREE.PlaneGeometry(1.9, 1.14), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), 0, 2.22, -0.465);
+  plan.castShadow = false;
+  const code = [[0, 190, "#8eadd6"], [30, 250, "#c3cad4"], [30, 140, "#fe7202"], [60, 210, "#7fd1a6"], [30, 90, "#c3cad4"], [0, 50, "#8eadd6"], [0, 300, "#e6c07b"]];
+  anim.push(t => {
+    const g = ecran.getContext("2d"), p = t / T;
+    g.fillStyle = "#0e1319"; g.fillRect(0, 0, 512, 300);
+    code.forEach(([x, lg, col], i) => {
+      g.fillStyle = "#3a424d"; g.fillRect(16, 22 + i * 34, 18, 12);
+      const debut = 0.04 + i * 0.07, part = Math.max(0, Math.min(1, (p - debut) / 0.06));
+      const efface = p > 0.93 ? 0 : 1;
+      g.fillStyle = col; g.fillRect(48 + x, 22 + i * 34, Math.round(lg * part * efface / 12) * 12, 12);
+    });
+    const chat = p > 0.6 && p < 0.78 ? Math.min(1, (p - 0.6) / 0.05) * (p > 0.72 ? Math.max(0, 1 - (p - 0.72) / 0.05) : 1) : 0;
+    g.fillStyle = "#fe7202"; g.fillRect(48, 22 + 7 * 34, Math.round(380 * chat / 20) * 20, 12);
+    if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = "#e6eaef"; g.fillRect(44, 18 + 7 * 34, 4, 20); }
+    tex.needsUpdate = true;
+  });
+  // post-it
+  const postit = objet(new THREE.PlaneGeometry(0.62, 0.56), new THREE.MeshStandardMaterial({ map: texte(Object.assign(["ÇA MARCHE", "SUR MA", "MACHINE"], { coche: true }), 256, 232, "#ffe27a", "#3b2f12", 33), roughness: 0.9 }), 0.86, 2.74, -0.44);
+  postit.rotation.z = -0.12;
+  // clavier
+  objet(boite(1.34, 0.06, 0.42, 0.02), pate(0xe9edf2), 0, 1.33, 0.28);
+  // tasse et vapeur
+  objet(new THREE.CylinderGeometry(0.15, 0.14, 0.3, 24), pate(0x2e5e9e, 0.6), -1.18, 1.45, 0.25);
+  const anse = objet(new THREE.TorusGeometry(0.08, 0.025, 10, 20), pate(0x2e5e9e, 0.6), -1.02, 1.46, 0.25);
+  anse.rotation.y = Math.PI / 2;
+  const vapeurs = [0, 1, 2].map(i => {
+    const v = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
+    scene.add(v); return v;
+  });
+  anim.push(t => vapeurs.forEach((v, i) => {
+    const q = ((t / T) * 2 + i / 3) % 1;
+    v.position.set(-1.18 + Math.sin(q * 6 + i) * 0.04, 1.66 + q * 0.6, 0.25);
+    v.scale.setScalar(0.7 + q * 1.1);
+    v.material.opacity = 0.75 * Math.sin(Math.PI * q);
+  }));
+  // plante
+  objet(new THREE.CylinderGeometry(0.18, 0.13, 0.32, 20), pate(0x8f9aa7), -1.55, 1.46, -0.55);
+  for (let k = 0; k < 6; k++) {
+    const f = objet(new THREE.SphereGeometry(0.1, 16, 12), pate(0x5fa04e, 0.7), -1.55, 1.82, -0.55);
+    f.scale.set(1, 3.2, 0.45); f.rotation.set(0.5 * Math.cos(k), k * 1.05, 0.55 * Math.sin(k * 1.7));
+    f.position.y += 0.1;
+  }
+  // chat roux couché près du clavier
+  const roux = pate(0xe08a3c, 0.75), rose = pate(0xf2b5a0), noir = pate(0x1a1f29, 0.6);
+  const corps = objet(new THREE.CapsuleGeometry(0.19, 0.5, 8, 20), roux, 1.18, 1.5, 0.12);
+  corps.rotation.z = Math.PI / 2;
+  for (const x of [1.02, 1.18, 1.34]) { const r = objet(new THREE.TorusGeometry(0.19, 0.018, 8, 24, Math.PI), pate(0xb8692a), x, 1.5, 0.12); r.rotation.y = Math.PI / 2; }
+  const tete = objet(new THREE.SphereGeometry(0.2, 24, 20), roux, 0.82, 1.62, 0.2);
+  for (const dx of [-0.1, 0.1]) {
+    const o = objet(new THREE.ConeGeometry(0.07, 0.15, 12), roux, 0.82 + dx, 1.82, 0.2); o.rotation.z = -dx * 2.2;
+    const y = objet(new THREE.TorusGeometry(0.035, 0.012, 6, 12, Math.PI), noir, 0.82 + dx * 0.85, 1.64, 0.385); y.rotation.z = 0;
+  }
+  objet(new THREE.SphereGeometry(0.025, 10, 10), rose, 0.82, 1.6, 0.395);
+  const patte = objet(new THREE.SphereGeometry(0.07, 14, 12), roux, 0.6, 1.4, 0.36);
+  patte.scale.set(1.3, 0.7, 1);
+  const queue = new THREE.Group(); queue.position.set(1.5, 1.45, 0.12); scene.add(queue);
+  const courbe = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.25, 0.05, 0.05), new THREE.Vector3(0.38, 0.32, 0.1), new THREE.Vector3(0.3, 0.55, 0.12)]);
+  objet(new THREE.TubeGeometry(courbe, 24, 0.055, 10), roux, 0, 0, 0, queue);
+  anim.push(t => {
+    const p = t / T;
+    queue.rotation.z = 0.22 * Math.sin(2 * Math.PI * p * 2);
+    const tape = (p > 0.58 && p < 0.72) ? Math.abs(Math.sin((p - 0.58) / 0.14 * Math.PI * 3)) : 0;
+    patte.position.y = 1.4 + 0.07 * tape;
+    tete.rotation.z = 0.06 * Math.sin(2 * Math.PI * p);
+  });
+} else {
+  // le robot qui travaille pendant la pause
+  const bois = pate(0xc99a6b), metal = pate(0xc3cad4, 0.45, 0.25), sombre = pate(0x1a1f29, 0.5);
+  objet(boite(1.9, 0.12, 1.1, 0.04), bois, -1.0, 1.02, 0.15);
+  for (const [x, z] of [[-1.85, -0.3], [-0.15, -0.3], [-1.85, 0.6], [-0.15, 0.6]]) objet(new THREE.CylinderGeometry(0.06, 0.06, 0.96, 14), pate(0xa87b4f), x, 0.48, z);
+  // ordinateur vu de dos, avec deux autocollants
+  objet(boite(0.95, 0.05, 0.62, 0.02), pate(0x8f9aa7, 0.5, 0.3), -1.0, 1.11, 0.25);
+  const capot = new THREE.Group(); capot.position.set(-1.0, 1.13, -0.05); scene.add(capot);
+  objet(boite(0.95, 0.66, 0.04, 0.03), pate(0x8f9aa7, 0.5, 0.3), 0, 0.33, 0, capot);
+  capot.rotation.x = 0.18;
+  const sticker = (c, x, y, geo) => { const s = objet(geo, pate(c, 0.6), x, y, 0.025, capot); s.castShadow = false; return s; };
+  sticker(0xfe7202, -0.18, 0.38, new THREE.CylinderGeometry(0.09, 0.09, 0.01, 24)).rotation.x = Math.PI / 2;
+  const carre = sticker(0x2e5e9e, 0.2, 0.32, boite(0.18, 0.13, 0.01, 0.02)); carre.rotation.z = -0.2;
+  // robot derrière l'ordinateur
+  const robot = new THREE.Group(); robot.position.set(-1.0, 0, -0.62); scene.add(robot);
+  objet(boite(0.86, 0.78, 0.52, 0.12), metal, 0, 1.55, 0, robot);
+  const torse = document.createElement("canvas"); torse.width = 128; torse.height = 96;
+  const ttex = new THREE.CanvasTexture(torse); ttex.colorSpace = THREE.SRGBColorSpace;
+  objet(new THREE.PlaneGeometry(0.5, 0.34), new THREE.MeshBasicMaterial({ map: ttex, toneMapped: false }), 0, 1.6, 0.265, robot).castShadow = false;
+  objet(new THREE.CylinderGeometry(0.09, 0.09, 0.14, 16), pate(0x8f9aa7, 0.5, 0.3), 0, 2.0, 0, robot);
+  objet(boite(0.7, 0.54, 0.48, 0.12), metal, 0, 2.32, 0, robot);
+  const visage = document.createElement("canvas"); visage.width = 160; visage.height = 110;
+  const vtex = new THREE.CanvasTexture(visage); vtex.colorSpace = THREE.SRGBColorSpace;
+  objet(new THREE.PlaneGeometry(0.56, 0.38), new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false }), 0, 2.32, 0.245, robot).castShadow = false;
+  objet(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 10), pate(0x8f9aa7, 0.5, 0.3), 0, 2.72, 0, robot);
+  const antenne = new THREE.Group(); antenne.position.set(0, 2.88, 0); robot.add(antenne);
+  const parabole = objet(new THREE.SphereGeometry(0.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.4), new THREE.MeshStandardMaterial({ color: 0xc3cad4, roughness: 0.45, metalness: 0.25, side: THREE.DoubleSide }), 0, 0.05, 0, antenne);
+  parabole.rotation.x = Math.PI; parabole.rotation.z = 0.5;
+  objet(new THREE.SphereGeometry(0.04, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfe7202, emissive: 0xfe7202, emissiveIntensity: 0.8 }), 0.06, 0.02, 0, antenne);
+  const ondes = [0, 1].map(() => { const o = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.015, 8, 40), new THREE.MeshBasicMaterial({ color: 0x2e5e9e, transparent: true })); o.rotation.x = Math.PI / 2; scene.add(o); return o; });
+  const bras = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(s * 0.48, 1.78, 0.05); robot.add(b); objet(new THREE.CapsuleGeometry(0.07, 0.42, 6, 12), metal, 0, -0.25, 0.12, b).rotation.x = 0.7; return b; });
+  // carton d'archives et pages qui y volent
+  objet(boite(0.66, 0.42, 0.5, 0.03), pate(0xe6c07b), 0.45, 0.21, 0.75);
+  objet(boite(0.7, 0.06, 0.54, 0.02), pate(0xd2aa62), 0.45, 0.44, 0.75);
+  const pages = [0, 1, 2].map(() => objet(boite(0.2, 0.01, 0.26, 0.005), pate(0xffffff, 0.9), 0, 0, 0));
+  // pouf, téléphone de Boum Party, lunettes et noix de coco
+  const pouf = objet(new THREE.SphereGeometry(0.72, 32, 24), pate(0x2e5e9e, 0.9), 1.45, 0.38, 0.1);
+  pouf.scale.set(1, 0.62, 1);
+  const tel = new THREE.Group(); tel.position.set(1.4, 0.83, 0.15); tel.rotation.set(-0.9, 0.3, 0.1); scene.add(tel);
+  objet(boite(0.3, 0.56, 0.04, 0.05), pate(0x151b24, 0.5), 0, 0, 0, tel);
+  objet(new THREE.PlaneGeometry(0.25, 0.5), new THREE.MeshBasicMaterial({ color: 0xfe7202, toneMapped: false }), 0, 0, 0.022, tel).castShadow = false;
+  const bombe = new THREE.Group(); bombe.position.set(0, -0.04, 0.05); tel.add(bombe);
+  objet(new THREE.SphereGeometry(0.07, 18, 14), pate(0x151b24, 0.5), 0, 0, 0, bombe);
+  const etincelle = objet(new THREE.SphereGeometry(0.025, 10, 10), new THREE.MeshStandardMaterial({ color: 0xffe08a, emissive: 0xffd34d, emissiveIntensity: 1.5 }), 0.06, 0.09, 0.02, bombe);
+  for (const dx of [-0.11, 0.11]) { const l = objet(new THREE.TorusGeometry(0.08, 0.022, 8, 20), sombre, 1.05 + dx, 0.78, 0.55); l.rotation.set(-1.2, 0, 0); }
+  objet(new THREE.SphereGeometry(0.24, 24, 18), pate(0x8a5a3b, 0.9), 1.85, 0.24, 1.05);
+  objet(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 20), pate(0xf4e9d8), 1.85, 0.43, 1.05);
+  const paille = objet(new THREE.CylinderGeometry(0.018, 0.018, 0.5, 8), pate(0xfe7202, 0.6), 1.92, 0.62, 1.05); paille.rotation.z = -0.35;
+  const parasol = objet(new THREE.ConeGeometry(0.16, 0.1, 16), pate(0xffc83d, 0.7), 2.03, 0.86, 1.05); parasol.rotation.z = -0.35;
+  anim.push(t => {
+    const p = t / T;
+    antenne.rotation.y = 0.9 * Math.sin(2 * Math.PI * p);
+    ondes.forEach((o, i) => { const q = (p * 2 + i / 2) % 1; o.position.set(-1.0, 3.05 + q * 0.35, -0.62); o.scale.setScalar(0.6 + q * 1.6); o.material.opacity = 0.8 * (1 - q); });
+    bras.forEach((b, i) => { b.rotation.x = 0.12 * Math.sin(2 * Math.PI * p * 8 + i * Math.PI); });
+    pages.forEach((pg, i) => {
+      const q = (p + i / 3) % 1, a = new THREE.Vector3(-0.8, 1.55, 0.1), b = new THREE.Vector3(0.45, 0.5, 0.75);
+      pg.position.lerpVectors(a, b, q); pg.position.y += Math.sin(Math.PI * q) * 0.7;
+      pg.rotation.set(q * 3, q * 5, q * 2); pg.visible = q < 0.92;
+    });
+    bombe.rotation.z = 0.15 * Math.sin(2 * Math.PI * p * 10);
+    etincelle.scale.setScalar(0.8 + 0.5 * Math.abs(Math.sin(2 * Math.PI * p * 6)));
+    // visage : yeux qui clignent, sourire ; torse : barres qui montent
+    const g = visage.getContext("2d"); g.fillStyle = "#151b24"; g.fillRect(0, 0, 160, 110);
+    const ouvert = (p % 0.5) > 0.46 ? 0.15 : 1;
+    g.fillStyle = "#7fd1a6"; for (const x of [44, 96]) g.fillRect(x, 34 + 14 * (1 - ouvert), 20, 28 * ouvert);
+    g.strokeStyle = "#7fd1a6"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); g.arc(80, 70, 18, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
+    vtex.needsUpdate = true;
+    const h = torse.getContext("2d"); h.fillStyle = "#151b24"; h.fillRect(0, 0, 128, 96);
+    ["#7fd1a6", "#8eadd6", "#fe7202"].forEach((c, i) => { const v = 0.35 + 0.65 * Math.abs(Math.sin(2 * Math.PI * (p + i * 0.17))); h.fillStyle = c; h.fillRect(22 + i * 32, 84 - 64 * v, 20, 64 * v); });
+    ttex.needsUpdate = true;
+  });
+}
+
+window.rendre = (t) => {
+  const p = t / T, a = 0.7 + 0.12 * Math.sin(2 * Math.PI * p);  // la caméra se balance doucement : on sent le volume
+  const [dist, haut, cible] = quelle === "robot" ? [9.4, 5.4, 1.5] : [8.4, 5.0, 1.05];
+  camera.position.set(Math.sin(a) * dist, haut, Math.cos(a) * dist);
+  camera.lookAt(0, cible, 0);
+  anim.forEach(f => f(t));
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.pret = true;
+</script>
+</body></html>
