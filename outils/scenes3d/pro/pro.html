@@ -42,6 +42,9 @@ scene.add(soleil);
 const charge = (url) => new Promise((ok, ko) => new THREE.TextureLoader().load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; ok(t); }, undefined, ko));
 const boite = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 6, Math.min(r, w / 2, h / 2, d / 2));
 const douce = (p) => 0.5 - 0.5 * Math.cos(TAU * p);
+// va-et-vient avec deux pauses : de -1 à +1 (35 % de la boucle), pause, retour (35 %), pause ; raccord parfait
+const lisse = (x) => x * x * (3 - 2 * x);
+const balance = (p) => p < 0.35 ? -1 + 2 * lisse(p / 0.35) : p < 0.5 ? 1 : p < 0.85 ? 1 - 2 * lisse((p - 0.5) / 0.35) : -1;
 function objet(geo, mat, parent, x = 0, y = 0, z = 0, ombre = true) {
   const o = new THREE.Mesh(geo, mat);
   o.position.set(x, y, z); o.castShadow = ombre; o.receiveShadow = true; parent.add(o); return o;
@@ -126,7 +129,7 @@ async function mur() {
   });
   anim.push((p) => {
     groupes.forEach(({ g, n, sens }) => {
-      g.rotation.y = sens * 0.2 * Math.sin(TAU * p);   // balancement doux, rangées en sens opposés : raccord parfait
+      g.rotation.y = sens * 0.2 * balance(p);           // balancement avec pauses, rangées en sens opposés
       g.children.forEach((panneau) => {
         const z = new THREE.Vector3(); panneau.getWorldPosition(z);
         const vu = Math.min(1, Math.max(0, (z.z + 1.5) / 5.5));   // les panneaux de derrière s'effacent
