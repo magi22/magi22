@@ -19,11 +19,12 @@ from playwright.async_api import async_playwright
 DOSSIER = Path(__file__).resolve().parent / "captures"
 SITES = ["wiicode.org", "dekkel-site.vercel.app", "jelifrance.com", "cliniqmax.com", "firoisport.com", "leplatdujour.ch",
          "directcolis.vercel.app", "aemesn.com", "cnod-sn.com", "ssoophtalmo.com", "juanines.com", "afrikati.store",
-         "wiicar-sn.com", "mla-consulting.org", "birdes.org", "faseya.com", "wiishoot.com", "jeli.africa", "yatouze.com"]
+         "wiicar-sn.com", "mla-consulting.org", "birdes.org", "faseya.com", "wiishoot.com", "jeli.africa", "yatouze.com",
+         "hypnotime.eu"]
 FORMATS = {"long": dict(vue=(1280, 800), haut=2400, taille=(640, 1200), suffixe="long", mobile=False),
            "mobile": dict(vue=(390, 844), haut=1600, taille=(390, 1600), suffixe="mobile", mobile=True)}
 MASQUER = """() => {
-  const re = /cookie|traceur|vie priv|consent|confidentialit/i;
+  const re = /cookie|traceur|vie priv|consent|confidentialit|besoin d.aide|assistance est l/i;  // bandeaux et fenêtres d'aide
   for (const el of document.querySelectorAll('body *')) {
     const s = getComputedStyle(el);
     if ((s.position === 'fixed' || s.position === 'sticky') && re.test(el.innerText || '') && el.innerText.length < 1500
