@@ -82,7 +82,7 @@
 <summary>En texte · English</summary>
 
 - **Sites premium en Next.js** — Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.
-- **WordPress & WooCommerce** — Thèmes enfants, plugins et blocs sur mesure ; paiements Stripe, PayPal et mobile money.
+- **WordPress & WooCommerce** — Thèmes refaits ou corrigés, plugins et blocs sur mesure, référencement et sécurité ; paiements Stripe, PayPal et mobile money.
 - **Référencement : SEO, SEA, GEO** — Audit SEO noté sur 100, campagnes SEA, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.
 - **Data et tableaux de bord** — Analyse et visualisation de données, tableaux de bord interactifs, modèles de prédiction : des chiffres qui aident à décider.
 - **Collecte et automatisation** — Collecte automatisée de données web, chatbots sur le site, WhatsApp, Telegram et SMS, rapports Excel et PDF.
@@ -92,7 +92,7 @@
 - **Et aussi** — Back-offices avec rôles et permissions, applications mobiles en Flutter, pages légales conformes (Sénégal, OHADA, France, Canada).
 
 - **Premium Next.js websites** — Fast, multilingual, tastefully animated: GSAP, Motion, 3D, light and dark themes.
-- **WordPress & WooCommerce** — Child themes, custom plugins and blocks; Stripe, PayPal and mobile money payments.
+- **WordPress & WooCommerce** — Rebuilt or repaired themes, custom plugins and blocks, SEO and security; Stripe, PayPal and mobile money payments.
 - **Search: SEO, SEA, GEO** — SEO audit scored out of 100, SEA campaigns, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini.
 - **Data and dashboards** — Data analysis and visualisation, interactive dashboards, predictive models: numbers that help decide.
 - **Data collection and automation** — Automated web data collection, chatbots on websites, WhatsApp, Telegram and SMS, Excel and PDF reports.
@@ -178,7 +178,7 @@ Sixteen party games in one Android app, for 2 to 20 players: one tablet passed a
 
 **Aussi réalisés, aujourd'hui hors ligne :** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, et d'autres sites que je ne gère plus.
 
-**Maintenance :** plus de 10 sites créés par d'autres équipes, que j'ai repris et maintenus.
+**Maintenance :** plus de 10 sites créés par d'autres équipes, que j'ai repris, corrigés et maintenus : thèmes WordPress, référencement, sécurité ; un thème entièrement refait.
 
 **Applications :** Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), Kilama Shoes et E-cantine, Hypnotime (Paris).
 
@@ -227,7 +227,7 @@ Sixteen party games in one Android app, for 2 to 20 players: one tablet passed a
 
 **Also built, now offline:** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage.
 
-**Maintenance:** 10+ websites built by other teams that I took over and maintained.
+**Maintenance:** 10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.
 
 **Apps:** Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), Kilama Shoes and E-cantine, Hypnotime (Paris).
 
@@ -283,13 +283,13 @@ Sixteen party games in one Android app, for 2 to 20 players: one tablet passed a
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-dark.svg?v=11"><img alt="Boîte à outils : front-end : React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, GSAP, Motion, React Three Fiber ; wordpress : WordPress, WooCommerce, Gutenberg, Elementor, Divi, Bricks, PrestaShop ; back-end : Node.js, PHP, Laravel, MySQL, Supabase, REST, GraphQL, NextAuth ; mobile : Flutter, Android ; design : Figma, Photoshop, Illustrator, InDesign, Design system, Accessibilité ; seo · sea · geo : SEO, SEA, SEM, GEO, Search Console, Yoast, RankMath, Schema, Web Vitals, Lighthouse, llms.txt ; communication : Community management, Stratégie de communication, Réseaux sociaux, Campagnes, Veille concurrentielle ; no-code : Webflow, Framer, Bubble, Notion, Airtable, Make, Zapier ; data : Python, Streamlit, Machine learning, Deep learning, Visualisation de données, SQLite, Excel ; ia &amp; collecte : LangChain, Gemini, Groq, Playwright, Scrapling, Claude Code, Cursor, Copilot ; déploiement : Git, GitHub Actions, Vercel, Docker, cPanel" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-light.svg?v=11"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-dark.svg?v=11"><img alt="Boîte à outils : front-end : React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, GSAP, Motion, React Three Fiber ; wordpress : WordPress, WooCommerce, Gutenberg, Elementor, Divi, Bricks, PrestaShop, Thèmes sur mesure, Sécurité WordPress ; back-end : Node.js, PHP, Laravel, MySQL, Supabase, REST, GraphQL, NextAuth ; mobile : Flutter, Android ; design : Figma, Photoshop, Illustrator, InDesign, Design system, Accessibilité ; seo · sea · geo : SEO, SEA, SEM, GEO, Search Console, Yoast, RankMath, Schema, Web Vitals, Lighthouse, llms.txt ; communication : Community management, Stratégie de communication, Réseaux sociaux, Campagnes, Veille concurrentielle ; no-code : Webflow, Framer, Bubble, Notion, Airtable, Make, Zapier ; data : Python, Streamlit, Machine learning, Deep learning, Visualisation de données, SQLite, Excel ; ia &amp; collecte : LangChain, Gemini, Groq, Playwright, Scrapling, Claude Code, Cursor, Copilot ; déploiement : Git, GitHub Actions, Vercel, Docker, cPanel" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-light.svg?v=11"></picture>
 
 <details>
 <summary>En texte · English</summary>
 
 - **Front-end** — React · Next.js · TypeScript · JavaScript · Tailwind CSS · HTML · CSS · GSAP · Motion · React Three Fiber
-- **WordPress & e-commerce** — WordPress · WooCommerce · Gutenberg · Elementor · Divi · Bricks · PrestaShop
+- **WordPress & e-commerce** — WordPress · WooCommerce · Gutenberg · Elementor · Divi · Bricks · PrestaShop · Thèmes sur mesure · Sécurité WordPress
 - **Back-end & data** — Node.js · PHP · Laravel · MySQL · Supabase · REST · GraphQL · NextAuth
 - **Mobile** — Flutter · Android
 - **Design** — Figma · Photoshop · Illustrator · InDesign · Design system · Accessibilité

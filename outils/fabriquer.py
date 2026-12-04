@@ -577,9 +577,9 @@ CONTENU = {
         ("Sites premium en Next.js", "Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.",
          ["Next.js", "React", "TypeScript", "Tailwind"], "site",
          "Premium Next.js websites", "Fast, multilingual, tastefully animated: GSAP, Motion, 3D, light and dark themes."),
-        ("WordPress & WooCommerce", "Thèmes enfants, plugins et blocs sur mesure ; paiements Stripe, PayPal et mobile money.",
+        ("WordPress & WooCommerce", "Thèmes refaits ou corrigés, plugins et blocs sur mesure, référencement et sécurité ; paiements Stripe, PayPal et mobile money.",
          ["WordPress", "WooCommerce", "Elementor", "PHP"], "boutique",
-         "WordPress & WooCommerce", "Child themes, custom plugins and blocks; Stripe, PayPal and mobile money payments."),
+         "WordPress & WooCommerce", "Rebuilt or repaired themes, custom plugins and blocks, SEO and security; Stripe, PayPal and mobile money payments."),
         ("Référencement : SEO, SEA, GEO", "Audit SEO noté sur 100, campagnes SEA, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.",
          ["SEO", "SEA", "GEO", "Search Console"], "seo",
          "Search: SEO, SEA, GEO", "SEO audit scored out of 100, SEA campaigns, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini."),
@@ -691,8 +691,9 @@ CONTENU = {
                    "Ideal Groupe, Wiicar, 221 Care Sale, et d'autres sites que je ne gère plus."),
     "hors_ligne_en": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
                       "Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage."),
-    "maintenance": "plus de 10 sites créés par d'autres équipes, que j'ai repris et maintenus.",
-    "maintenance_en": "10+ websites built by other teams that I took over and maintained.",
+    "maintenance": ("plus de 10 sites créés par d'autres équipes, que j'ai repris, corrigés et maintenus : thèmes WordPress, "
+                    "référencement, sécurité ; un thème entièrement refait."),
+    "maintenance_en": "10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.",
     "applis": ("Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
                "Kilama Shoes et E-cantine, Hypnotime (Paris)."),
     "applis_en": ("Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
@@ -733,7 +734,8 @@ CONTENU = {
     ],
     "outils": [
         ("FRONT-END", "Front-end", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "GSAP", "Motion", "React Three Fiber"]),
-        ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop"]),
+        ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop", "Thèmes sur mesure",
+                                                "Sécurité WordPress"]),
         ("BACK-END", "Back-end & data", ["Node.js", "PHP", "Laravel", "MySQL", "Supabase", "REST", "GraphQL", "NextAuth"]),
         ("MOBILE", "Mobile", ["Flutter", "Android"]),
         ("DESIGN", "Design", ["Figma", "Photoshop", "Illustrator", "InDesign", "Design system", "Accessibilité"]),
