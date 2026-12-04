@@ -11,6 +11,8 @@ onglets qui s'écrivent, règle qui glisse, une mini-animation par carte, pages 
 Chaque animation a un état final lisible : avec « réduire les animations », la page reste complète et immobile.
 V6 (4 décembre 2026) : couverture calme avec le portrait (seul le téléphone bouge), horloge et activité GitHub en direct
 (direct/, servi par Vercel), badges, mur de logos, boutons de contact sur une ligne.
+V7 (même soir) : le haut se lit comme une lettre (« Bonjour », À propos, En ce moment, devise) avec deux gravures
+faites à partir de vraies images ; « Mon établi » pour le mur de logos ; carte d'activité retirée pour l'instant.
 Polices sous licence OFL (outils/polices/, hors git) ; chaque SVG embarque seulement les lettres qu'il utilise.
 Logos : outils/logos.json, copiés de simple-icons (CC0). Portrait : outils/portrait.jpg, tiré du CV de Phlorisse.
 Captures : outils/captures.py (Playwright). Contenu tiré du CV de Phlorisse et de ses projets : rien d'inventé.
@@ -26,7 +28,7 @@ import numpy as np
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
-from PIL import Image
+from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 ASSETS = RACINE / "assets"
@@ -37,7 +39,8 @@ RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 DIRECT = "https://cv-en-direct.vercel.app/api/"  # horloge et activité, servies en direct (dossier direct/)
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
 PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "6"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+ORDINATEUR = Path(__file__).resolve().parent / "ordinateur.jpg"  # photo de Mohammad Rahmani (Unsplash, licence Unsplash)
+V = "7"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -128,6 +131,37 @@ def hauteur_utile(chemin: Path) -> int:
             return y - vide + 1
     pleines = np.where(pleine)[0]
     return int(pleines[-1]) + 1 if len(pleines) else a.shape[0]
+
+
+def plaque(im: Image.Image, cote: int = 360, contraste: float = 1.25, gamma: float = 1.0) -> bytes:
+    """Illustration façon gravure : l'image en points clairs (diffusion d'erreur) sur une plaque ardoise aux coins arrondis.
+    Une seule version, lisible en thème clair comme en thème sombre."""
+    g = ImageOps.fit(ImageOps.exif_transpose(im).convert("L"), (cote, cote), centering=(.5, .45))
+    g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(contraste)
+    if gamma != 1:
+        g = g.point(lambda v: 255 * (v / 255) ** gamma)
+    out = Image.new("RGB", (cote, cote), (21, 27, 36))
+    out.paste(Image.new("RGB", (cote, cote), (213, 222, 234)), mask=g.convert("1").convert("L"))
+    m = Image.new("L", (cote * 4, cote * 4), 0)  # coins arrondis lissés : masque dessiné en grand puis réduit
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, cote * 4 - 1, cote * 4 - 1), 88, fill=255)
+    out.putalpha(m.resize((cote, cote), Image.LANCZOS))
+    b = io.BytesIO()
+    out.save(b, "PNG", optimize=True)
+    return b.getvalue()
+
+
+def telephone_dekkel() -> Image.Image:
+    """Un téléphone qui affiche le premier écran de l'appli Dëkkël (capture réelle), à graver ensuite."""
+    c = Image.new("RGB", (900, 900), (8, 10, 14))
+    d = ImageDraw.Draw(c)
+    x0, y0, x1, y1 = 245, 30, 655, 870
+    d.rounded_rectangle((x0, y0, x1, y1), 64, fill=(40, 46, 56))
+    ecran = ImageOps.fit(Image.open(sorted(DEKKEL_ECRANS.glob("*.png"))[0]).convert("RGB"), (x1 - x0 - 28, y1 - y0 - 28), centering=(.5, 0))
+    m = Image.new("L", ecran.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, ecran.width - 1, ecran.height - 1), 50, fill=255)
+    c.paste(ecran, (x0 + 14, y0 + 14), m)
+    d.rounded_rectangle((410, 54, 490, 76), 11, fill=(8, 10, 14))
+    return c
 
 
 # ------------------------------------------------------------------ thèmes : ardoise et bleu brume
@@ -516,11 +550,30 @@ CONTENU = {
              "laravel", "wordpress", "woocommerce", "elementor", "prestashop", "mysql", "supabase", "sqlite", "python", "streamlit",
              "langchain", "flutter", "android", "figma", "webflow", "framer", "notion", "make", "zapier", "git", "githubactions", "vercel",
              "docker", "claude", "googlegemini"],
-    # Le nom, les métiers et la ville en texte (pas seulement dans les images) : c'est ce que Google et les IA lisent.
-    "intro": ("Je suis Mario-Giovani ADUAYI-AKUE, dit Phlorisse, développeur Front-End et Data Analyst à Dakar, au Sénégal. "
-              "Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les "
-              "données en analyses et en tableaux de bord utiles. Chez Wiicode, je pilote les projets et j'encadre les plus jeunes ; "
-              "à côté, je forme étudiants et professionnels au web et au no-code."),
+    # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
+    "apropos": [
+        "Je m'appelle **Mario-Giovani ADUAYI-AKUE**, on m'appelle Phlorisse. Je suis développeur Front-End et Data Analyst à Dakar, au Sénégal.",
+        "Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les données en "
+        "analyses et en tableaux de bord utiles.",
+        "Chez Wiicode, je suis chef de projet digital : je pilote les projets et j'encadre les plus jeunes. À côté, je forme étudiants et "
+        "professionnels au web et au no-code.",
+    ],
+    # « En ce moment », à côté de la gravure de l'appli Dëkkël : (nom, lien ou None, texte, texte anglais)
+    "maintenant": [
+        ("Dëkkël", "https://dekkel-site.vercel.app", "ma plateforme immobilière à Dakar : un site, une application Android et un "
+         "tableau de bord reliés à la même base.", "my real estate platform in Dakar: a website, an Android app and a dashboard sharing one database."),
+        ("JELI France", "https://jelifrance.com", "le site et les outils d'une plateforme financière pour les entrepreneurs de l'UEMOA.",
+         "the website and tools of a financial platform for WAEMU entrepreneurs."),
+        ("Radar", None, "mon outil de veille : chaque matin, il collecte les missions et les appels d'offres, puis les note sur 100.",
+         "my watch tool: every morning it collects missions and tenders, then scores them out of 100."),
+        ("Wiicode", "https://wiicode.org", "les sites des clients de l'agence et l'encadrement des juniors et alternants.",
+         "the agency's client websites, and mentoring juniors and interns."),
+        ("Formations", None, "WordPress, WooCommerce et no-code, pour étudiants, freelances et porteurs de projet.",
+         "WordPress, WooCommerce and no-code, for students, freelancers and founders."),
+    ],
+    "devise": ("Un site n'est fini que lorsqu'il charge vite sur un téléphone à Dakar, qu'on le trouve sur Google et qu'il fait gagner "
+               "du temps à celui qui l'a commandé."),
+    "devise_en": "A website is only finished when it loads fast on a phone in Dakar, people find it on Google, and it saves time for whoever ordered it.",
     "intro_en": ("I am Mario-Giovani ADUAYI-AKUE, known as Phlorisse, a Front-End developer and Data Analyst based in Dakar, Senegal. "
                  "I design fast, mobile-friendly, search-optimised websites and web apps, and I turn data into useful analyses and "
                  "dashboards. At Wiicode I lead the projects and mentor the juniors; on the side, I train students and professionals "
@@ -1121,8 +1174,11 @@ def pile(theme: str) -> Doc:
     tw = (W - (par - 1) * g) / par
     rangs = (len(noms) + par - 1) // par
     d = Doc(40 + rangs * (th + g) - g, theme)
-    d.t(0, 16, "MA PILE AU QUOTIDIEN", "mono", 12, "acc", ls=1.5)
-    d.add(f'<line x1="196" y1="12" x2="{W}" y2="12" stroke="{d.c("line")}" stroke-dasharray="2 4"/>')
+    sous = "les outils que j'ouvre chaque jour, du code à la mise en ligne"
+    d.t(0, 16, "MON ÉTABLI", "mono", 12, "acc", ls=1.5)
+    d.t(W, 16, sous, "texte", 13, "mute", a="end")
+    d.add(f'<line x1="{largeur("MON ÉTABLI", "mono", 12, 1.5) + 14:.0f}" y1="12" x2="{W - largeur(fr(sous), "texte", 13) - 14:.0f}" y2="12" '
+          f'stroke="{d.c("line")}" stroke-dasharray="2 4"/>')
     for i, s in enumerate(noms):
         x, y = (i % par) * (tw + g), 40 + (i // par) * (th + g)
         d.r(x + .5, y + .5, tw - 1, th - 1, rx=14, fill="card", stroke="line")
@@ -1179,9 +1235,21 @@ def readme(local: str | None = None) -> str:
         img = im(nom_badge(etiq), f"{noms.get(etiq, etiq.capitalize())} : {val}")
         badges.append(f'<a href="{lien}">{img}</a>' if lien else img)
     p += ["<p>", *badges, "</p>", ""]
-    p += [f"> {fr(C['intro'])}", "", details("English version", f"> {C['intro_en']}"), ""]
-    p += [im("pile", "Ma pile au quotidien : " + ", ".join(NOMS_PILE.get(s, LOGOS[s]["titre"]) for s in C["pile"])), "",
-          vivant("activite", "Activité GitHub des douze derniers mois, en direct", local), ""]
+    # le haut se lit comme une lettre : du vrai texte à côté de gravures (le reste du CV est en images)
+    gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
+    src = lambda n: f"assets/{n}.png" if local else f"{RAW}{n}.png?v={V}"  # noqa: E731
+    p += ['<h2 align="center">Bonjour 👋 je suis Phlorisse</h2>', "", "### À propos", "",
+          "<table><tr>",
+          f'<td width="36%"><img src="{src("illus-apropos")}" alt="Gravure : un ordinateur portable ouvert sur du code" width="100%"></td>',
+          "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
+          "</tr></table>", "", details("English version", f"> {C['intro_en']}"), ""]
+    p += [im("pile", "Mon établi : " + ", ".join(NOMS_PILE.get(s, LOGOS[s]["titre"]) for s in C["pile"])), ""]
+    lien = lambda nom, url: f'<a href="{url}">{nom}</a>' if url else nom  # noqa: E731
+    p += ["### En ce moment", "", "<table><tr>",
+          "<td><ul>" + "".join(f"<li><b>{lien(n, u)}</b> — {fr(t)}</li>" for n, u, t, _ in C["maintenant"]) + "</ul></td>",
+          f'<td width="36%"><img src="{src("illus-maintenant")}" alt="Gravure : l’application Dëkkël sur un téléphone" width="100%"></td>',
+          "</tr></table>", "", f"> {fr(C['devise'])}", "",
+          details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), ""]
     p += [im("chiffres", "En chiffres : " + " ; ".join(f"{n} {t}" for n, t, _ in C["chiffres"])), "",
           details("En texte · English", "\n".join(f"- **{n}** {fr(t)}" for n, t, _ in C["chiffres"]) + "\n\n" +
                   "\n".join(f"- **{n.replace(' %', '%')}** {e}" for n, _, e in C["chiffres"])), ""]
@@ -1223,9 +1291,10 @@ def readme(local: str | None = None) -> str:
     p += [im("contact", "Me joindre"), "", "<p>"]
     p += [f'<a href="{u}">{im("bouton-" + k, lib, "24%")}</a>' for k, lib, u, _ in C["contacts"]]
     p += ["</p>", "", fr(" · ".join(f"[{v}]({u})" for _, _, u, v in C["contacts"])), "",
-          "<p><sub>" + fr("Profil fabriqué par un script : images SVG animées, vraies captures des sites et de l'application, horloge "
-                          "et activité servies en direct, logos de simple-icons, polices Archivo, Geist et Geist Mono. Thème clair et "
-                          "sombre suivant le réglage de GitHub.") + "</sub></p>", ""]
+          "<p><sub>" + fr("Profil fabriqué par un script : images SVG animées, vraies captures des sites et de l'application, gravures "
+                          "tirées de vraies images (photo de l'ordinateur : Mohammad Rahmani, Unsplash), horloge servie en direct, logos "
+                          "de simple-icons, polices Archivo, Geist et Geist Mono. Thème clair et sombre suivant le réglage de GitHub.")
+          + "</sub></p>", ""]
     return "\n".join(p)
 
 
@@ -1238,7 +1307,9 @@ def apercu(theme: str) -> str:
             continue
         b = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", b)
         b = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', b)
-        if b.startswith("> "):
+        if b.startswith("### "):
+            b = f"<h3>{b[4:]}</h3>"
+        elif b.startswith("> "):
             b = f"<blockquote>{b[2:]}</blockquote>"
         elif b.startswith("- "):
             b = "<ul>" + "".join(f"<li>{l[2:]}</li>" for l in b.split("\n")) + "</ul>"
@@ -1253,7 +1324,7 @@ def apercu(theme: str) -> str:
             f'main{{max-width:880px;margin:32px auto;padding:32px;border:1px solid {bord};border-radius:8px}}'
             f'img{{max-width:100%;height:auto}}main>img,main>a>img{{display:block;margin:16px 0}}a{{color:#4493f8}}'
             f'blockquote{{margin:0;padding:0 1em;border-left:.25em solid {bord};color:#9198a1}}details{{margin:8px 0}}'
-            f'summary{{cursor:pointer}}p{{margin:0 0 12px}}p a img{{display:inline;vertical-align:top}}</style><main>{"".join(corps)}</main></html>')
+            f'summary{{cursor:pointer}}p{{margin:0 0 12px}}table{{border-collapse:collapse;display:block;width:max-content;max-width:100%}}td{{border:1px solid {bord};padding:6px 13px}}h2,h3{{margin:24px 0 16px}}p a img{{display:inline;vertical-align:top}}</style><main>{"".join(corps)}</main></html>')
 
 
 def main():
@@ -1286,10 +1357,12 @@ def main():
             images[f"bouton-{k}"] = (bouton(theme, k, lib, rang), lib)
         for etiq, val, coul, ico, _ in C["badges"]:
             images[nom_badge(etiq)] = (badge(theme, etiq, val, coul, ico), f"{etiq} : {val}")
-        images["pile"] = (pile(theme), "Ma pile au quotidien")
+        images["pile"] = (pile(theme), "Mon établi")
         for nom, (doc, titre) in images.items():
             (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
         (RACINE / f"apercu-{theme}.html").write_text(apercu(theme), encoding="utf-8", newline="\n")
+    (ASSETS / "illus-apropos.png").write_bytes(plaque(Image.open(ORDINATEUR), gamma=1.1))
+    (ASSETS / "illus-maintenant.png").write_bytes(plaque(telephone_dekkel(), contraste=1.1, gamma=.9))
     (RACINE / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     polices_direct()
     tailles = sorted((p.stat().st_size // 1024, p.name) for p in ASSETS.glob("*.svg"))
