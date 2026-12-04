@@ -1,13 +1,16 @@
-"""Fabrique le CV GitHub de Phlorisse : images SVG (thème clair et sombre), README.md et deux aperçus locaux.
+"""Fabrique le CV GitHub de Phlorisse : images SVG animées (thème clair et sombre), README.md et deux aperçus locaux.
 
 Lancer depuis la racine du dépôt :  python outils/fabriquer.py
 Le README est généré : on modifie ce script (CONTENU plus bas), jamais le README à la main.
 Identité propre à Phlorisse : ardoise et bleu brume (sa palette « tranquille » de Radar), Archivo élargie pour les titres,
 Geist et Geist Mono pour le texte ; le CV se lit comme un projet ouvert dans un éditeur (un onglet de fichier par partie),
-avec la règle 375 / 768 / 1440 px des tests de chaque livraison. Polices sous licence OFL, rangées dans outils/polices/
-(hors git) ; chaque SVG embarque seulement les lettres qu'il utilise.
-Captures des sites : outils/captures.py (Playwright), JPEG dans outils/captures/.
-Contenu tiré du CV de Phlorisse (Radar, donnees/profil.json) et de sa liste de sites : rien d'inventé.
+avec la règle 375 / 768 / 1440 px des tests de chaque livraison.
+Vie (V5, 4 décembre 2026, « plus d'animation, comme un site web ») : tout bouge en CSS dans les SVG, seule animation
+possible sur GitHub — aurores, téléphone qui navigue sur de vrais sites, rôles qui défilent, chiffres qui comptent,
+onglets qui s'écrivent, règle qui glisse, une mini-animation par carte, pages qui défilent, frise qui se dessine.
+Chaque animation a un état final lisible : avec « réduire les animations », la page reste complète et immobile.
+Polices sous licence OFL (outils/polices/, hors git) ; chaque SVG embarque seulement les lettres qu'il utilise.
+Captures : outils/captures.py (Playwright). Contenu tiré du CV de Phlorisse et de ses projets : rien d'inventé.
 """
 import base64
 import io
@@ -15,18 +18,21 @@ import re
 from html import escape
 from pathlib import Path
 
+import numpy as np
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
+from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
 ASSETS = RACINE / "assets"
 POL = Path(__file__).resolve().parent / "polices"
 CAPTURES = Path(__file__).resolve().parent / "captures"
+DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
-V = "4"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "5"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
-NB = " "
+NB = "\u00a0"
 
 # ------------------------------------------------------------------ polices
 FAM = {"titre": "T", "texte": "G", "fort": "GF", "mono": "M"}
@@ -44,6 +50,7 @@ for _k, (_f, _axes) in SOURCES.items():
     POLICE[_k] = TTFont(io.BytesIO(OCTETS[_k]))
 REPLI = {"titre": "'Arial Black',sans-serif", "texte": "Arial,sans-serif", "fort": "Arial,sans-serif", "mono": "Consolas,monospace"}
 CLASSES = "".join(f".{k}{{font-family:{FAM[k]},{REPLI[k]}}}" for k in FAM)
+CALME = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
 def fr(s: str) -> str:
@@ -85,31 +92,84 @@ def face(k: str, chars: set[str]) -> str:
     return f"@font-face{{font-family:{FAM[k]};src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
 
 
+def kf(*etapes) -> str:
+    """Images clés CSS : kf(("0%", "opacity:0"), ("50%", "opacity:1"))."""
+    return "".join(f"{p}{{{c}}}" for p, c in etapes)
+
+
+# ------------------------------------------------------------------ images
+def jpeg(chemin: Path, largeur_px: int | None = None, qualite: int = 64) -> tuple[str, int, int]:
+    """Image réencodée en JPEG (base64) ; renvoie aussi sa taille."""
+    im = Image.open(chemin).convert("RGB")
+    if largeur_px and im.width != largeur_px:
+        im = im.resize((largeur_px, round(im.height * largeur_px / im.width)), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=qualite, optimize=True, progressive=True)
+    return base64.b64encode(b.getvalue()).decode(), im.width, im.height
+
+
+def hauteur_utile(chemin: Path) -> int:
+    """Hauteur réellement remplie d'une capture : on s'arrête au premier grand vide (une page qui charge ses blocs au
+    défilement laisse des bandes unies), pour ne jamais faire défiler le visiteur dans du vide."""
+    a = np.asarray(Image.open(chemin).convert("L"), dtype=np.float32)
+    pleine = a.std(axis=1) > 6
+    vide_max = round(a.shape[1] * 0.28)  # une bande unie plus haute que 28 % de la largeur = un trou de chargement
+    vide = 0
+    for y, ok in enumerate(pleine):
+        vide = 0 if ok else vide + 1
+        if vide > vide_max and y > a.shape[1] * 0.6:
+            return y - vide + 1
+    pleines = np.where(pleine)[0]
+    return int(pleines[-1]) + 1 if len(pleines) else a.shape[0]
+
+
 # ------------------------------------------------------------------ thèmes : ardoise et bleu brume
 THEMES = {
     "light": dict(card="#F3F5F8", card2="#FFFFFF", line="#D8DEE6", ink="#151B24", ink2="#3D4859", mute="#5A6576",
-                  acc="#2E5E9E", accbg="#E2EAF5", chip="#E8ECF1", dot="#C4CCD6"),
+                  acc="#2E5E9E", accbg="#E2EAF5", chip="#E8ECF1", dot="#C4CCD6", cadre="#151B24", lueur="#BFD2EE"),
     "dark": dict(card="#161A20", card2="#101317", line="#2B323C", ink="#E6EAEF", ink2="#B4BDC8", mute="#8F9AA7",
-                 acc="#8EADD6", accbg="#1B293B", chip="#20262E", dot="#3A424D"),
+                 acc="#8EADD6", accbg="#1B293B", chip="#20262E", dot="#3A424D", cadre="#05070A", lueur="#2F4D78"),
 }
+for _t in THEMES.values():
+    _t.update(orange="#FE7202", dek="#0038FC", blanc="#FFFFFF", wa="#25D366", tg="#229ED9")
 
 
 class Doc:
     def __init__(self, h: float, theme: str, w: float = W):
-        self.h, self.w, self.p, self.el, self.css = h, w, THEMES[theme], [], ""
+        self.h, self.w, self.p, self.el, self.css, self.defs, self.n = h, w, THEMES[theme], [], "", [], 0
         self.chars = {k: set() for k in FAM}
 
     def c(self, nom):
         return self.p.get(nom, nom)
 
-    def t(self, x, y, txt, k="texte", z=16, c="ink", a="start", ls=0, cls=""):
+    def uid(self, prefixe: str) -> str:
+        self.n += 1
+        return f"{prefixe}{self.n}"
+
+    def anim(self, etapes: str, duree: float, delai: float = 0.0, courbe: str = "ease-in-out", origine: str | None = None) -> str:
+        """Crée une animation CSS infinie et renvoie sa classe."""
+        k, a = self.uid("k"), self.uid("a")
+        o = f"transform-box:fill-box;transform-origin:{origine};" if origine else ""
+        self.css += f"@keyframes {k}{{{etapes}}}.{a}{{animation:{k} {duree}s {courbe} {delai:.2f}s infinite both;{o}}}"
+        return a
+
+    def t(self, x, y, txt, k="texte", z=16, c="ink", a="start", ls=0, cls="", extra=""):
         txt = fr(txt)
         self.chars[k].update(txt)
         attrs = f' text-anchor="{a}"' if a != "start" else ""
         attrs += f' letter-spacing="{ls}"' if ls else ""
         classe = f"{k} {cls}".strip()
-        self.el.append(f'<text x="{x:.1f}" y="{y:.1f}" class="{classe}" font-size="{z}" fill="{self.c(c)}"{attrs}>'
+        self.el.append(f'<text x="{x:.1f}" y="{y:.1f}" class="{classe}" font-size="{z}" fill="{self.c(c)}"{attrs}{extra}>'
                        f'{escape(txt, quote=False)}</text>')
+
+    def tspans(self, x, y, morceaux, z=16):
+        """Texte en plusieurs couleurs : [(texte, police, couleur), …]."""
+        parts = []
+        for txt, k, c in morceaux:
+            txt = fr(txt)
+            self.chars[k].update(txt)
+            parts.append(f'<tspan class="{k}" fill="{self.c(c)}">{escape(txt, quote=False)}</tspan>')
+        self.el.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{z}">{"".join(parts)}</text>')
 
     def r(self, x, y, w, h, rx=0, fill="none", stroke=None, extra=""):
         s = f' stroke="{self.c(stroke)}"' if stroke else ""
@@ -120,39 +180,50 @@ class Doc:
 
     def svg(self, titre: str) -> str:
         polices = "".join(face(k, ch) for k, ch in self.chars.items() if ch)
+        defs = f'<defs>{"".join(self.defs)}</defs>' if self.defs else ""
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h:.0f}" viewBox="0 0 {self.w} {self.h:.0f}" '
                 f'role="img" aria-label="{escape(titre)}"><title>{escape(titre)}</title>'
-                f'<style>{polices}{CLASSES}{self.css}</style>{"".join(self.el)}</svg>')
+                f'<style>{polices}{CLASSES}{self.css}{CALME}</style>{defs}{"".join(self.el)}</svg>')
 
 
 # ------------------------------------------------------------------ motifs communs
 def points(d: Doc, x, y):
-    """Les trois points d'une fenêtre, en gris : ni rouge ni vert, la page reste tranquille."""
     for i in range(3):
         d.add(f'<circle cx="{x + i * 17}" cy="{y}" r="5" fill="{d.c("dot")}"/>')
 
 
 def regle(d: Doc, y: float):
-    """La règle des largeurs d'écran testées à chaque livraison : 375, 768, 1440 px."""
+    """La règle des largeurs d'écran testées à chaque livraison ; un repère glisse de 375 à 768 puis 1440 px."""
     d.add(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{d.c("line")}" stroke-width="1"/>')
     for i in range(0, 1441, 40):
         x = min(i / 1440 * W, W - 0.5)
         d.add(f'<line x1="{x:.1f}" y1="{y}" x2="{x:.1f}" y2="{y + 6}" stroke="{d.c("line")}" stroke-width="1"/>')
+    etapes = [("0%", .02), ("14%,30%", 375 / 1440), ("44%,60%", 768 / 1440), ("74%,92%", 1), ("100%", .02)]
+    barre = d.anim(kf(*[(p, f"transform:scaleX({v:.3f})") for p, v in etapes]), 12, 0, "ease-in-out", "left")
+    d.add(f'<rect x="0" y="{y - 1.5}" width="{W}" height="3" rx="1.5" fill="{d.c("acc")}" opacity=".85" class="{barre}"/>')
+    curseur = d.anim(kf(*[(p, f"transform:translateX({max(6, min(W - 6, v * W)):.0f}px)") for p, v in etapes]), 12)
+    d.add(f'<g class="{curseur}" transform="translate({W - 6} 0)"><circle cx="0" cy="{y}" r="5.5" fill="{d.c("card2")}" '
+          f'stroke="{d.c("acc")}" stroke-width="2.5"/></g>')
     for v in (375, 768, 1440):
         x = min(v / 1440 * W, W - 1)
         d.add(f'<line x1="{x:.1f}" y1="{y - 6}" x2="{x:.1f}" y2="{y + 12}" stroke="{d.c("acc")}" stroke-width="2"/>')
-        d.t(x - 6 if v == 1440 else x + 6, y - 6, f"{v} px", "mono", 11, "mute", a="end" if v == 1440 else "start")
+        d.t(x - 8 if v == 1440 else x + 8, y - 7, f"{v} px", "mono", 11, "mute", a="end" if v == 1440 else "start")
 
 
 def entete(d: Doc, y: float, num: str, fichier: str, titre: str, sous: str) -> float:
-    """Un onglet de fichier, comme dans l'éditeur : chaque partie du CV est un fichier du projet."""
+    """Un onglet de fichier qui s'écrit tout seul, le titre, puis la règle animée."""
     lab = f"{num}  {fichier}"
-    tw = largeur(lab, "mono", 13) + 54
+    lw = largeur(fr(lab), "mono", 13)
+    tw = lw + 54
     d.add(f'<path d="M0 {y + 36} V{y + 8} Q0 {y} 8 {y} H{tw - 8} Q{tw} {y} {tw} {y + 8} V{y + 36}" fill="{d.c("card")}" stroke="{d.c("line")}"/>')
     d.add(f'<line x1="{tw}" y1="{y + 36}" x2="{W}" y2="{y + 36}" stroke="{d.c("line")}"/>')
     d.add(f'<rect x="1" y="{y + 34}" width="{tw - 2}" height="3" fill="{d.c("card")}"/>')
     d.add(f'<rect x="14" y="{y + 14}" width="9" height="9" rx="2" fill="{d.c("acc")}"/>')
     d.t(32, y + 23, lab, "mono", 13, "ink2")
+    cache = d.anim(kf(("0%", "transform:scaleX(1)"), ("16%,100%", "transform:scaleX(0)")), 10, 0, f"steps({len(lab)},end)", "right")
+    d.add(f'<rect x="31" y="{y + 9}" width="{lw + 3:.1f}" height="19" fill="{d.c("card")}" class="{cache}" transform="scale(0 1)"/>')
+    clign = d.anim(kf(("0%,49%", "opacity:1"), ("50%,100%", "opacity:0")), 1.1, 0, "steps(1,end)")
+    d.add(f'<rect x="{34 + lw:.1f}" y="{y + 11}" width="2" height="15" fill="{d.c("acc")}" class="{clign}"/>')
     d.t(0, y + 90, titre, "titre", 38, "ink")
     d.t(0, y + 122, sous, "texte", 18, "mute")
     regle(d, y + 150)
@@ -173,17 +244,202 @@ def paragraphe(d: Doc, x, y, txt, k="texte", z=16, c="ink2", maxw=400, lh=23) ->
     return y + len(lignes) * lh
 
 
+def nombre_roulant(d: Doc, x, y, txt, z, couleur, delai):
+    """Un chiffre qui compte : chaque chiffre défile de 0 à sa valeur, puis reste affiché. Sans animation : la valeur."""
+    pas = z * 1.1
+    cx = x
+    for ch in fr(txt):
+        w = largeur(ch, "titre", z)
+        if ch.isdigit():
+            fin = (10 + int(ch)) * pas
+            cid = d.uid("cd")
+            d.defs.append(f'<clipPath id="{cid}"><rect x="{cx - 3:.1f}" y="{y - z * 0.9:.1f}" width="{w + 6:.1f}" height="{z * 1.12:.1f}"/></clipPath>')
+            a = d.anim(kf(("0%", "transform:translateY(0)"), ("12%,100%", f"transform:translateY(-{fin:.1f}px)")), 16, delai,
+                       "cubic-bezier(.2,.75,.2,1)")
+            d.chars["titre"].update("0123456789")
+            lignes = "".join(f'<text x="{cx + w / 2:.1f}" y="{y + j * pas:.1f}" class="titre" font-size="{z}" fill="{d.c(couleur)}" '
+                             f'text-anchor="middle">{j % 10}</text>' for j in range(20))
+            d.add(f'<g clip-path="url(#{cid})"><g class="{a}" transform="translate(0 -{fin:.1f})">{lignes}</g></g>')
+            delai += 0.12
+        else:
+            d.t(cx, y, ch, "titre", z, couleur)
+        cx += w
+
+
+def flotte(d: Doc, duree=6.0, delai=0.0, ampl=6) -> str:
+    return d.anim(kf(("0%,100%", "transform:translateY(0)"), ("50%", f"transform:translateY(-{ampl}px)")), duree, delai)
+
+
+# ------------------------------------------------------------------ mini-animations des cartes (boîte 130 × 78)
+def illus(d: Doc, nom: str, x: float, y: float):
+    A, AB, L, C2, I2 = d.c("acc"), d.c("accbg"), d.c("line"), d.c("card2"), d.c("ink2")
+    d.add(f'<g transform="translate({x:.1f} {y:.1f})">')
+    d.add(f'<rect x="0" y="0" width="130" height="78" rx="10" fill="{C2}" stroke="{L}"/>')
+    if nom == "site":  # une page qui se monte
+        d.add(f'<circle cx="10" cy="9" r="2.4" fill="{L}"/><circle cx="18" cy="9" r="2.4" fill="{L}"/><circle cx="26" cy="9" r="2.4" fill="{L}"/>'
+              f'<line x1="0" y1="17" x2="130" y2="17" stroke="{L}"/>')
+        for i, (bx, by, bw, bh, col) in enumerate([(10, 24, 70, 8, d.c("ink")), (10, 37, 50, 5, I2), (10, 47, 34, 10, A), (86, 24, 34, 33, AB),
+                                                   (10, 63, 110, 7, d.c("chip"))]):
+            a = d.anim(kf(("0%", "opacity:0;transform:translateY(6px)"), (f"{8 + i * 8}%,85%", "opacity:1;transform:translateY(0)"),
+                          ("95%,100%", "opacity:0")), 7)
+            d.add(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="2.5" fill="{col}" class="{a}"/>')
+    elif nom == "boutique":  # un article tombe dans le panier
+        d.add(f'<path d="M30 26 h10 l8 30 h40 l8 -22 H46" fill="none" stroke="{I2}" stroke-width="3" stroke-linejoin="round"/>'
+              f'<circle cx="54" cy="64" r="4" fill="{I2}"/><circle cx="82" cy="64" r="4" fill="{I2}"/>')
+        a = d.anim(kf(("0%,15%", "transform:translateY(-34px);opacity:0"), ("40%,80%", "transform:translateY(0);opacity:1"),
+                      ("95%,100%", "transform:translateY(0);opacity:0")), 4)
+        d.add(f'<rect x="58" y="34" width="20" height="16" rx="3" fill="{A}" class="{a}"/>')
+        b = d.anim(kf(("0%,40%", "transform:scale(0)"), ("50%", "transform:scale(1.25)"), ("58%,85%", "transform:scale(1)"),
+                      ("95%,100%", "transform:scale(0)")), 4, 0, "ease-out", "center")
+        d.add(f'<g class="{b}"><circle cx="100" cy="24" r="9" fill="{d.c("orange")}"/>'
+              f'<text x="100" y="28" text-anchor="middle" font-size="11" class="fort" fill="#fff">1</text></g>')
+        d.chars["fort"].add("1")
+    elif nom == "seo":  # un résultat monte en première position
+        d.add(f'<rect x="10" y="9" width="110" height="14" rx="7" fill="{d.c("chip")}"/><circle cx="20" cy="16" r="3.5" fill="none" '
+              f'stroke="{I2}" stroke-width="1.6"/>')
+        for i, yy in enumerate((30, 44, 58)):
+            d.add(f'<rect x="10" y="{yy}" width="{100 - i * 14}" height="9" rx="3" fill="{d.c("chip")}"/>')
+        a = d.anim(kf(("0%,20%", "transform:translateY(28px)"), ("45%,85%", "transform:translateY(0)"), ("100%", "transform:translateY(28px)")),
+                   5)
+        d.add(f'<g class="{a}"><rect x="10" y="30" width="110" height="9" rx="3" fill="{A}"/>'
+              f'<text x="124" y="38" text-anchor="end" font-size="8" class="mono" fill="{C2}">#1</text></g>')
+        d.chars["mono"].update("#1")
+    elif nom in ("data", "barres"):  # des barres qui poussent et une courbe qui se trace
+        for i in range(7):
+            hh = [22, 34, 28, 44, 38, 52, 60][i]
+            a = d.anim(kf(("0%", "transform:scaleY(.05)"), (f"{10 + i * 5}%,85%", "transform:scaleY(1)"), ("100%", "transform:scaleY(.05)")),
+                       6, 0, "ease-out", "bottom")
+            d.add(f'<rect x="{12 + i * 16}" y="{70 - hh}" width="10" height="{hh}" rx="2" fill="{A if i == 6 else AB}" class="{a}"/>')
+        if nom == "data":
+            ln = d.anim(kf(("0%", "stroke-dashoffset:170"), ("45%,85%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:170")), 6)
+            d.add(f'<polyline points="14,52 30,44 46,48 62,32 78,36 94,22 112,14" fill="none" stroke="{d.c("orange")}" stroke-width="2.5" '
+                  f'stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="170" class="{ln}"/>')
+    elif nom == "collecte":  # des données voyagent des sites vers un tableau
+        for i, yy in enumerate((18, 39, 60)):
+            d.add(f'<circle cx="18" cy="{yy}" r="7" fill="{AB}" stroke="{A}"/><line x1="25" y1="{yy}" x2="86" y2="39" stroke="{L}" stroke-dasharray="3 3"/>')
+            a = d.anim(kf(("0%", "transform:translate(0,0);opacity:0"), ("10%", "opacity:1"), ("70%", f"transform:translate(60px,{39 - yy}px);opacity:1"),
+                          ("75%,100%", f"transform:translate(60px,{39 - yy}px);opacity:0")), 3, i * 0.6)
+            d.add(f'<circle cx="26" cy="{yy}" r="3" fill="{A}" class="{a}"/>')
+        d.add(f'<rect x="88" y="20" width="32" height="38" rx="4" fill="{C2}" stroke="{I2}"/><line x1="88" y1="30" x2="120" y2="30" stroke="{L}"/>'
+              f'<line x1="88" y1="39" x2="120" y2="39" stroke="{L}"/><line x1="88" y1="48" x2="120" y2="48" stroke="{L}"/><line x1="102" y1="20" x2="102" y2="58" stroke="{L}"/>')
+    elif nom == "formation":  # des points de cours cochés un à un
+        for i, yy in enumerate((20, 39, 58)):
+            d.add(f'<rect x="38" y="{yy - 4}" width="{76 - i * 12}" height="8" rx="3" fill="{d.c("chip")}"/>'
+                  f'<rect x="14" y="{yy - 8}" width="16" height="16" rx="4" fill="none" stroke="{L}" stroke-width="2"/>')
+            a = d.anim(kf(("0%", "stroke-dashoffset:24"), (f"{15 + i * 20}%,85%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:24")), 6)
+            d.add(f'<path d="M17 {yy} l4 4 l7 -8" fill="none" stroke="{A}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" '
+                  f'stroke-dasharray="24" class="{a}"/>')
+    elif nom == "roc":  # une courbe de prédiction se trace
+        d.add(f'<path d="M14 66 H118 M14 66 V10" stroke="{L}" stroke-width="1.5" fill="none"/>'
+              f'<line x1="14" y1="66" x2="118" y2="10" stroke="{L}" stroke-dasharray="3 3"/>')
+        a = d.anim(kf(("0%", "stroke-dashoffset:190"), ("50%,85%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:190")), 6)
+        d.add(f'<path d="M14 66 C20 22, 44 14, 118 10" fill="none" stroke="{A}" stroke-width="3" stroke-linecap="round" stroke-dasharray="190" class="{a}"/>')
+    elif nom == "batterie":  # l'état de santé d'une batterie baisse
+        d.add(f'<rect x="16" y="22" width="78" height="34" rx="6" fill="none" stroke="{I2}" stroke-width="2.5"/>'
+              f'<rect x="95" y="32" width="6" height="14" rx="2" fill="{I2}"/>')
+        a = d.anim(kf(("0%,10%", "transform:scaleX(1)"), ("70%,90%", "transform:scaleX(.38)"), ("100%", "transform:scaleX(1)")), 6, 0, "ease-in-out", "left")
+        d.add(f'<rect x="21" y="27" width="68" height="24" rx="3" fill="{A}" class="{a}"/>')
+        b = d.anim(kf(("0%,60%", "opacity:0"), ("70%,90%", "opacity:1"), ("100%", "opacity:0")), 6)
+        d.add(f'<rect x="21" y="27" width="26" height="24" rx="3" fill="{d.c("orange")}" class="{b}"/>')
+    elif nom == "kpi":  # deux indicateurs et un anneau qui tourne
+        d.add(f'<rect x="10" y="12" width="52" height="24" rx="5" fill="{d.c("chip")}"/><rect x="10" y="42" width="52" height="24" rx="5" fill="{d.c("chip")}"/>')
+        for i, yy in enumerate((20, 50)):
+            a = d.anim(kf(("0%", "transform:scaleX(.2)"), ("40%,85%", "transform:scaleX(1)"), ("100%", "transform:scaleX(.2)")), 5, i * .4, "ease-out", "left")
+            d.add(f'<rect x="16" y="{yy}" width="{34 - i * 8}" height="7" rx="3" fill="{A}" class="{a}"/>')
+        d.add(f'<circle cx="96" cy="39" r="20" fill="none" stroke="{AB}" stroke-width="8"/>')
+        r = d.anim(kf(("0%", "transform:rotate(0)"), ("100%", "transform:rotate(360deg)")), 6, 0, "linear", "center")
+        d.add(f'<circle cx="96" cy="39" r="20" fill="none" stroke="{A}" stroke-width="8" stroke-dasharray="80 46" stroke-linecap="round" class="{r}"/>')
+    elif nom in ("chat", "bulles"):  # une conversation s'écrit
+        bulles = [(10, 10, 66, AB), (54, 30, 66, A), (10, 50, 48, AB)]
+        for i, (bx, by, bw, col) in enumerate(bulles):
+            a = d.anim(kf(("0%", "opacity:0;transform:translateY(5px)"), (f"{8 + i * 22}%,86%", "opacity:1;transform:translateY(0)"),
+                          ("96%,100%", "opacity:0")), 6)
+            d.add(f'<rect x="{bx}" y="{by}" width="{bw}" height="16" rx="8" fill="{col}" class="{a}"/>')
+        for j in range(3):
+            a = d.anim(kf(("0%,60%,100%", "transform:translateY(0)"), ("30%", "transform:translateY(-3px)")), 1, j * .15)
+            d.add(f'<circle cx="{70 + j * 8}" cy="58" r="2.6" fill="{I2}" class="{a}"/>')
+        if nom == "bulles":
+            for j, col in enumerate((d.c("wa"), d.c("tg"), A)):
+                d.add(f'<circle cx="{102 + j * 9}" cy="66" r="3.5" fill="{col}"/>')
+    elif nom == "carte":  # des épingles tombent sur une carte
+        d.add(f'<rect x="8" y="8" width="114" height="62" rx="6" fill="{d.c("chip")}"/>')
+        for k_ in range(1, 4):
+            d.add(f'<line x1="8" y1="{8 + k_ * 15.5}" x2="122" y2="{8 + k_ * 15.5}" stroke="{L}"/><line x1="{8 + k_ * 28.5}" y1="8" x2="{8 + k_ * 28.5}" y2="70" stroke="{L}"/>')
+        for i, (px_, py_) in enumerate([(30, 40), (58, 26), (84, 50), (104, 30)]):
+            a = d.anim(kf(("0%", "transform:translateY(-30px);opacity:0"), (f"{6 + i * 12}%", "opacity:1"), (f"{12 + i * 12}%,86%", "transform:translateY(0);opacity:1"),
+                          ("96%,100%", "opacity:0")), 6, 0, "cubic-bezier(.3,1.6,.5,1)")
+            d.add(f'<path d="M{px_} {py_} c-6 -8 -6 -14 0 -14 c6 0 6 6 0 14z" fill="{A if i % 2 else d.c("orange")}" class="{a}"/>')
+    elif nom == "radar":  # le radar balaie et repère des offres
+        for r_ in (12, 22, 32):
+            d.add(f'<circle cx="65" cy="39" r="{r_}" fill="none" stroke="{L}"/>')
+        a = d.anim(kf(("0%", "transform:rotate(0)"), ("100%", "transform:rotate(360deg)")), 3, 0, "linear")  # centre fixé ci-dessous
+        d.add(f'<g class="{a}" style="transform-origin:65px 39px"><path d="M65 39 L97 39 A32 32 0 0 0 87.6 16.4 Z" fill="{A}" opacity=".35"/>'
+              f'<line x1="65" y1="39" x2="97" y2="39" stroke="{A}" stroke-width="2"/></g>')
+        for i, (bx, by) in enumerate([(80, 26), (52, 50), (88, 52)]):
+            b = d.anim(kf(("0%,100%", "opacity:.2"), ("50%", "opacity:1")), 3, i * .9)
+            d.add(f'<circle cx="{bx}" cy="{by}" r="3.5" fill="{d.c("orange")}" class="{b}"/>')
+    elif nom == "crawler":  # un robot lit des pages et remplit un tableau
+        for i in range(3):
+            d.add(f'<rect x="10" y="{10 + i * 21}" width="34" height="16" rx="3" fill="{d.c("chip")}" stroke="{L}"/>')
+            a = d.anim(kf(("0%", "transform:translateX(0);opacity:0"), ("15%", "opacity:1"), ("70%", "transform:translateX(56px);opacity:1"),
+                          ("80%,100%", "transform:translateX(56px);opacity:0")), 2.4, i * .5)
+            d.add(f'<rect x="46" y="{15 + i * 21}" width="10" height="6" rx="2" fill="{A}" class="{a}"/>')
+        d.add(f'<rect x="104" y="10" width="18" height="58" rx="3" fill="{C2}" stroke="{I2}"/>')
+        for j in range(4):
+            d.add(f'<line x1="104" y1="{22 + j * 11}" x2="122" y2="{22 + j * 11}" stroke="{L}"/>')
+    elif nom == "blocs":  # des briques s'empilent en site
+        for i, (bx, by, bw) in enumerate([(20, 52, 90), (20, 34, 56), (80, 34, 30), (20, 16, 90)]):
+            a = d.anim(kf(("0%", "transform:translateY(-20px);opacity:0"), (f"{10 + i * 15}%,85%", "transform:translateY(0);opacity:1"),
+                          ("95%,100%", "opacity:0")), 6, 0, "cubic-bezier(.3,1.4,.5,1)")
+            d.add(f'<rect x="{bx}" y="{by}" width="{bw}" height="14" rx="3" fill="{A if i == 3 else AB}" stroke="{A}" class="{a}"/>')
+    elif nom == "kanban":  # une fiche passe de prospect à client
+        for i in range(3):
+            d.add(f'<rect x="{8 + i * 40}" y="8" width="34" height="62" rx="4" fill="{d.c("chip")}"/>')
+        a = d.anim(kf(("0%,20%", "transform:translateX(0)"), ("40%,55%", "transform:translateX(40px)"), ("75%,92%", "transform:translateX(80px)"),
+                      ("100%", "transform:translateX(0)")), 6)
+        d.add(f'<rect x="12" y="16" width="26" height="14" rx="3" fill="{A}" class="{a}"/>'
+              f'<rect x="12" y="36" width="26" height="10" rx="3" fill="{C2}"/><rect x="92" y="16" width="26" height="10" rx="3" fill="{C2}"/>')
+    elif nom == "mail":  # un e-mail part et arrive
+        a = d.anim(kf(("0%", "transform:translateX(-10px);opacity:0"), ("15%", "opacity:1"), ("60%", "transform:translateX(56px);opacity:1"),
+                      ("70%,100%", "transform:translateX(56px);opacity:0")), 3.5)
+        d.add(f'<g class="{a}"><rect x="14" y="26" width="34" height="24" rx="3" fill="{C2}" stroke="{A}" stroke-width="2"/>'
+              f'<path d="M14 26 l17 13 l17 -13" fill="none" stroke="{A}" stroke-width="2"/></g>')
+        b = d.anim(kf(("0%,62%", "transform:scale(0)"), ("70%,92%", "transform:scale(1)"), ("100%", "transform:scale(0)")), 3.5, 0, "ease-out", "center")
+        d.add(f'<g class="{b}"><circle cx="102" cy="38" r="13" fill="{A}"/><path d="M96 38 l4 4 l8 -8" fill="none" stroke="#fff" '
+              f'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    elif nom == "bombe":  # Tic Tac Boum : la mèche brûle, la bombe tremble
+        s = d.anim(kf(("0%,100%", "transform:rotate(-4deg)"), ("50%", "transform:rotate(4deg)")), .35, 0, "ease-in-out", "center")
+        d.add(f'<g class="{s}"><circle cx="58" cy="46" r="20" fill="{d.c("ink")}"/><rect x="52" y="22" width="12" height="7" rx="2" fill="{d.c("ink")}"/>'
+              f'<path d="M58 22 q6 -12 18 -10" fill="none" stroke="{I2}" stroke-width="2.5"/></g>')
+        e = d.anim(kf(("0%,100%", "transform:scale(.6);opacity:.6"), ("50%", "transform:scale(1.3);opacity:1")), .5, 0, "ease-in-out", "center")
+        d.add(f'<circle cx="77" cy="12" r="5" fill="{d.c("orange")}" class="{e}"/>')
+        d.add(f'<circle cx="104" cy="46" r="15" fill="none" stroke="{AB}" stroke-width="5"/>')
+        m = d.anim(kf(("0%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:94")), 4, 0, "linear")
+        d.add(f'<circle cx="104" cy="46" r="15" fill="none" stroke="{A}" stroke-width="5" stroke-dasharray="94" class="{m}" '
+              f'transform="rotate(-90 104 46)"/>')
+    elif nom == "code":  # ce CV : du code qui s'écrit
+        d.t(12, 30, "</>", "mono", 18, "acc")
+        for i, (lx, lw_) in enumerate([(14, 70), (24, 84), (24, 56), (14, 40)]):
+            a = d.anim(kf(("0%", "transform:scaleX(0)"), (f"{8 + i * 14}%,85%", "transform:scaleX(1)"), ("100%", "transform:scaleX(0)")), 6, 0,
+                       "ease-out", "left")
+            d.add(f'<rect x="{lx + 40}" y="{14 + i * 15}" width="{lw_ - 20}" height="7" rx="3" fill="{AB if i % 2 else A}" class="{a}"/>')
+    d.add("</g>")
+
+
 # ------------------------------------------------------------------ contenu (FR d'abord, EN dans les blocs dépliants)
 NOM = ("Mario-Giovani", "ADUAYI-AKUE")
 CONTENU = {
     "banniere": {
         "kicker": "PHLORISSE · DAKAR, SÉNÉGAL",
-        "role": "Développeur Front-End & Data Analyst",
-        "poste": "Formateur · chef de projet digital chez Wiicode",
+        "roles": ["Développeur Front-End", "Data Analyst", "Formateur web & no-code"],
+        "poste": "Chef de projet digital chez Wiicode",
         "phrase": "Des sites rapides, bien référencés, et des données qui aident à décider ; et j'apprends aux autres à les construire.",
+        "pastilles": ["Next.js", "WordPress", "SEO & IA", "Python · Data", "Flutter"],
         "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
                 "chez Wiicode, à Dakar (Sénégal)."),
     },
+    # Les sites que le téléphone de la bannière fait défiler (captures mobiles).
+    "telephone": ["wiicode.org", "dekkel-site.vercel.app", "jelifrance.com", "cliniqmax.com", "firoisport.com", "leplatdujour.ch"],
     # Le nom, les métiers et la ville en texte (pas seulement dans les images) : c'est ce que Google et les IA lisent.
     "intro": ("Je suis Mario-Giovani ADUAYI-AKUE, dit Phlorisse, développeur Front-End et Data Analyst à Dakar, au Sénégal. "
               "Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les "
@@ -195,35 +451,49 @@ CONTENU = {
                  "in web development and no-code."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("28", "sites livrés depuis 2018, dont 16 en ligne à visiter ci-dessous", "websites shipped since 2018, 16 of them live below"),
+        ("30+", "sites livrés depuis 2018, dont 19 en ligne à visiter ci-dessous", "websites shipped since 2018, 19 of them live below"),
+        ("10+", "sites maintenus après leur création par d'autres équipes", "websites maintained after other teams built them"),
         ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
-        ("10+", "clients pilotés chez Wiicode : sites, applications métiers, CRM", "clients led at Wiicode: websites, business apps, CRM"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
         ("−30 %", "de temps de livraison, environ, grâce aux outils d'IA dans l'équipe", "delivery time, roughly, thanks to AI tools in the team's workflow"),
     ],
     "services": [
         ("Sites premium en Next.js", "Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.",
-         ["Next.js", "React", "TypeScript", "Tailwind"],
+         ["Next.js", "React", "TypeScript", "Tailwind"], "site",
          "Premium Next.js websites", "Fast, multilingual, tastefully animated: GSAP, Motion, 3D, light and dark themes."),
         ("WordPress & WooCommerce", "Thèmes enfants, plugins et blocs sur mesure ; paiements Stripe, PayPal et mobile money.",
-         ["WordPress", "WooCommerce", "Elementor", "PHP"],
+         ["WordPress", "WooCommerce", "Elementor", "PHP"], "boutique",
          "WordPress & WooCommerce", "Child themes, custom plugins and blocks; Stripe, PayPal and mobile money payments."),
         ("Référencement Google et IA", "Audit SEO noté sur 100, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.",
-         ["SEO", "Schema", "Lighthouse", "llms.txt"],
+         ["SEO", "Schema", "Lighthouse", "llms.txt"], "seo",
          "Google and AI search visibility", "SEO audit scored out of 100, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini."),
         ("Data et tableaux de bord", "Analyse et visualisation de données, tableaux de bord interactifs, modèles de prédiction : des chiffres qui aident à décider.",
-         ["Python", "Streamlit", "Machine learning", "Next.js"],
+         ["Python", "Streamlit", "Machine learning", "Next.js"], "data",
          "Data and dashboards", "Data analysis and visualisation, interactive dashboards, predictive models: numbers that help decide."),
         ("Collecte et automatisation", "Collecte automatisée de données web, chatbots sur le site, WhatsApp, Telegram et SMS, rapports Excel et PDF.",
-         ["Python", "Playwright", "Chatbots", "Excel"],
+         ["Python", "Playwright", "Chatbots", "Excel"], "collecte",
          "Data collection and automation", "Automated web data collection, chatbots on websites, WhatsApp, Telegram and SMS, Excel and PDF reports."),
         ("Formation web et no-code", "Étudiants, freelances, porteurs de projet : on apprend en construisant un vrai site, avec un suivi individuel.",
-         ["WordPress", "Webflow", "Framer", "Bubble"],
+         ["WordPress", "Webflow", "Framer", "Bubble"], "formation",
          "Web and no-code training", "Students, freelancers, founders: we learn by building a real website, with one-to-one follow-up."),
     ],
     "aussi": ("Back-offices avec rôles et permissions, applications mobiles en Flutter, pages légales conformes (Sénégal, OHADA, "
               "France, Canada)."),
     "aussi_en": "Back-offices with roles and permissions, Flutter mobile apps, compliant legal pages (Senegal, OHADA, France, Canada).",
+    # Dëkkël : le projet mis en avant (FICHE-PROJET.md du dépôt DEKKEL).
+    "dekkel": {
+        "domaine": "dekkel-site.vercel.app",
+        "type": "PLATEFORME IMMOBILIÈRE · DAKAR",
+        "devise": [("Trouvez votre ", "fort", "ink"), ("place", "fort", "orange"), (". Vivez votre histoire.", "fort", "ink")],
+        "desc": ("Louer ou acheter un logement à Dakar sans les pièges habituels : un site, une application Android et un tableau de "
+                 "bord, reliés à la même base."),
+        "points": ["Biens vérifiés avant publication", "Visite accompagnée, sur rendez-vous", "Courtage à 50 % sur une location",
+                   "Coût d'entrée affiché avant la visite", "Aucune donnée personnelle avant la réservation"],
+        "briques": ["Site web · Next.js 16", "Appli Android · Flutter", "Tableau de bord · Supabase"],
+        "desc_en": ("Renting or buying a home in Dakar without the usual traps: a website, an Android app and a dashboard sharing "
+                    "one database. Verified listings, accompanied visits, 50% brokerage on rentals, entry cost shown before the "
+                    "visit, no personal data until a visit is booked."),
+    },
     # (domaine, nom, type, pile, texte de la carte, description complète, description anglaise)
     "sites": [
         ("wiicode.org", "Wiicode", "SITE", "Next.js", "Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l'arabe.",
@@ -238,6 +508,12 @@ CONTENU = {
         ("firoisport.com", "FIROI Sport Management", "SITE", "Next.js 16", "Agence de footballeurs à Lomé et à Dakar : site bilingue français et anglais.",
          "Site de FIROI Sport Management, agence qui représente des footballeurs africains à Lomé et à Dakar, en français et en anglais.",
          "Website of FIROI Sport Management, an agency representing African footballers from Lomé and Dakar, in French and English."),
+        ("leplatdujour.ch", "Plat du Jour", "APPLICATION WEB", "Next.js", "Les plats du jour des restaurants près de chez soi, en Suisse ; installable sur le téléphone.",
+         "Application web mobile-first : les plats du jour des restaurants près de chez soi, en Suisse, recherche par ville ou « autour de moi », installable sur l'écran d'accueil du téléphone.",
+         "Mobile-first web app: today's dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone's home screen."),
+        ("directcolis.vercel.app", "Direct Colis", "SITE", "React · Vite", "Livraison et suivi de colis au Sénégal, avec une traçabilité complète.",
+         "Site de Direct Colis, service de livraison et de suivi de colis au Sénégal, avec une traçabilité complète.",
+         "Website of Direct Colis, a parcel delivery and tracking service in Senegal, with full traceability."),
         ("aemesn.com", "AEME", "PORTAIL", "", "Agence de l'énergie du Sénégal : actualités, textes réglementaires, appels d'offres, médiathèque.",
          "Portail institutionnel de l'Agence pour l'Économie et la Maîtrise de l'Énergie du Sénégal. Le site présente l'agence (historique, missions, organigramme) et ses projets. Il publie les actualités, la documentation réglementaire (lois, décrets, normes, rapports), les appels d'offres et les offres d'emploi. Il comprend aussi une médiathèque et une inscription à la newsletter.",
          "Institutional portal of Senegal's Agency for Energy Economy and Management: the agency (history, missions, organisation chart) and its projects, news, regulatory documents (laws, decrees, standards, reports), tenders and job offers, a media library and a newsletter sign-up."),
@@ -276,48 +552,54 @@ CONTENU = {
          "Website of the Yatouze platform, with a landing page presenting the service."),
     ],
     "hors_ligne": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
-                   "Ideal Groupe, Wiicar, 221 Care Sale."),
-    "applis": ("Plat du Jour (foodtech mobile-first, Next.js), Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), "
-               "Gueye Real Estate (promoteur immobilier, Next.js), Kilama Shoes et E-cantine, Direct Colis (logistique), "
-               "Hypnotime (Paris)."),
-    "applis_en": ("Plat du Jour (mobile-first foodtech, Next.js), Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), "
-                  "Gueye Real Estate (real estate developer, Next.js), Kilama Shoes and E-cantine, Direct Colis (logistics), "
-                  "Hypnotime (Paris)."),
-    # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais) — le métier de Data Analyst
+                   "Ideal Groupe, Wiicar, 221 Care Sale, et d'autres sites que je ne gère plus."),
+    "hors_ligne_en": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
+                      "Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage."),
+    "maintenance": "plus de 10 sites créés par d'autres équipes, que j'ai repris et maintenus.",
+    "maintenance_en": "10+ websites built by other teams that I took over and maintained.",
+    "applis": ("Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
+               "Kilama Shoes et E-cantine, Hypnotime (Paris)."),
+    "applis_en": ("Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
+                  "Kilama Shoes and E-cantine, Hypnotime (Paris)."),
+    # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais, illustration) — le métier de Data Analyst
     "data": [
         ("PRÉDICTION", "Attrition client", "Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.",
-         "Python · Streamlit", "Customer churn", "A neural network predicts which customers will leave; results shown in a Streamlit app."),
+         "Python · Streamlit", "Customer churn", "A neural network predicts which customers will leave; results shown in a Streamlit app.", "roc"),
         ("DEEP LEARNING", "Santé des batteries", "Prédiction de l'état de santé de batteries à partir de leurs mesures.",
-         "Python · deep learning", "Battery health", "Predicting the state of health of batteries from their measurements."),
+         "Python · deep learning", "Battery health", "Predicting the state of health of batteries from their measurements.", "batterie"),
         ("VISUALISATION", "Données bancaires", "Analyse et visualisation de données du secteur bancaire sénégalais.",
-         "Python", "Banking data", "Analysis and visualisation of Senegal's banking sector data."),
+         "Python", "Banking data", "Analysis and visualisation of Senegal's banking sector data.", "barres"),
         ("TABLEAUX DE BORD", "Tableaux de bord interactifs", "Projet de fin d'études du Master Big Data : visualisation de données en Next.js et React.",
-         "Next.js · React", "Interactive dashboards", "Big Data master's final project: data visualisation in Next.js and React."),
+         "Next.js · React", "Interactive dashboards", "Big Data master's final project: data visualisation in Next.js and React.", "kpi"),
         ("IA", "Chatbot de service client", "Assistant de service client pour un opérateur télécom sénégalais.",
-         "LangChain · Gemini · Streamlit", "Customer service chatbot", "Customer service assistant for a Senegalese telecom operator."),
+         "LangChain · Gemini · Streamlit", "Customer service chatbot", "Customer service assistant for a Senegalese telecom operator.", "chat"),
         ("COLLECTE", "Annuaire des promoteurs immobiliers", "Promoteurs de 10 pays collectés, classés et illustrés, livrés en Excel et en PDF.",
-         "Python · Playwright", "Real estate developers directory", "Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF."),
+         "Python · Playwright", "Real estate developers directory", "Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF.", "carte"),
     ],
     # Projets et outils construits pour le travail (dépôts privés : aucun lien publié)
     "projets": [
-        ("OUTIL", "Radar", "Repère chaque matin les offres ouvertes, les note sur 100, suit les candidatures et prépare CV, lettres, relances et devis.",
-         "Next.js · SQLite", "Radar", "Spots open offers every morning, scores them out of 100, tracks applications and drafts CVs, letters, follow-ups and quotes."),
+        ("OUTIL", "Radar", "Veille des appels d'offres et des missions : collecte chaque matin, note sur 100, suit les réponses, prépare dossiers et devis.",
+         "Next.js · SQLite", "Radar", "Tenders and missions watch: collects every morning, scores out of 100, tracks answers, drafts files and quotes.", "radar"),
         ("MOTEUR", "Scrapping", "Lit n'importe quel site et liste les structures d'un secteur dans un pays : contacts, audit du site, captures, rapports.",
-         "Python · Playwright · Scrapling", "Scrapping", "Reads any website and lists the organisations of a sector in a country: contacts, site audit, screenshots, reports."),
+         "Python · Playwright · Scrapling", "Scrapping", "Reads any website and lists the organisations of a sector in a country: contacts, site audit, screenshots, reports.", "crawler"),
         ("IA", "Chatbots multicanaux", "Un assistant qui répond seul sur le site, WhatsApp, Telegram et par SMS, avec une IA gratuite.",
-         "Node.js · Hono", "Multichannel chatbots", "An assistant that answers on its own on the website, WhatsApp, Telegram and SMS, with a free AI."),
+         "Node.js · Hono", "Multichannel chatbots", "An assistant that answers on its own on the website, WhatsApp, Telegram and SMS, with a free AI.", "bulles"),
         ("MÉTHODE", "Wiicode Atelier", "Méthode et modèle de site premium : un nouveau site client prêt en une commande.",
-         "Next.js · Tailwind · GSAP", "Wiicode Atelier", "Method and premium website template: a new client site ready in one command."),
+         "Next.js · Tailwind · GSAP", "Wiicode Atelier", "Method and premium website template: a new client site ready in one command.", "blocs"),
         ("PRODUIT", "Sargal", "Page de présentation du CRM SaaS multi-entreprises de Wiicode, en 3D.",
-         "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D."),
+         "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D.", "kanban"),
         ("PROSPECTION", "Mailing", "Boîte à outils de prospection conforme : modèles d'e-mails, formules de vente, règles de la loi sénégalaise.",
-         "Python", "Mailing", "Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules."),
+         "Python", "Mailing", "Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules.", "mail"),
+        ("JEU MOBILE", "Boum Party", "Six jeux de soirée sur un seul téléphone qu'on se passe : Tic Tac Boum, Duel de réflexes, Qui suis-je ?, Agents secrets…",
+         "Flutter · Android", "Boum Party", "Six party games on a single phone passed around: Tic Tac Boum, reflex duel, Who am I?, secret agents…", "bombe"),
+        ("CODE", "Ce CV", "Généré par un script Python : images SVG animées, vraies captures des sites, thème clair et sombre.",
+         "Python · SVG · Playwright", "This CV", "Generated by a Python script: animated SVG images, real site screenshots, light and dark themes.", "code"),
     ],
     "outils": [
         ("FRONT-END", "Front-end", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "GSAP", "Motion", "React Three Fiber"]),
         ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop"]),
-        ("BACK-END", "Back-end & data", ["Node.js", "PHP", "Laravel", "MySQL", "REST", "GraphQL", "NextAuth"]),
-        ("MOBILE", "Mobile", ["Flutter"]),
+        ("BACK-END", "Back-end & data", ["Node.js", "PHP", "Laravel", "MySQL", "Supabase", "REST", "GraphQL", "NextAuth"]),
+        ("MOBILE", "Mobile", ["Flutter", "Android"]),
         ("DESIGN", "Design", ["Figma", "Illustrator", "Photoshop", "Design system", "Accessibilité"]),
         ("SEO", "SEO & performance", ["Yoast", "RankMath", "Schema", "Web Vitals", "Lighthouse", "llms.txt"]),
         ("NO-CODE", "No-code (taught)", ["Webflow", "Framer", "Bubble", "Notion", "Airtable", "Make", "Zapier"]),
@@ -362,71 +644,163 @@ CONTENU = {
 }
 
 
-# ------------------------------------------------------------------ images
+# ------------------------------------------------------------------ la bannière : un site vivant
+def telephone(d: Doc, px, py, pw, ph, ecrans, duree, ombre=True):
+    """Un téléphone qui fait défiler des captures mobiles l'une après l'autre ; renvoie les classes de visibilité par écran.
+    ecrans : [(b64, largeur, hauteur, hauteur_utile, libellé de la barre d'adresse ou None)]."""
+    if ombre:
+        d.add(f'<rect x="{px + 8}" y="{py + 12}" width="{pw}" height="{ph}" rx="34" fill="{d.c("cadre")}" opacity=".18"/>')
+    d.r(px, py, pw, ph, rx=34, fill="cadre")
+    sx, sy, sw, sh = px + 9, py + 9, pw - 18, ph - 18
+    cid = d.uid("ec")
+    d.defs.append(f'<clipPath id="{cid}"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="26"/></clipPath>')
+    d.add(f'<g clip-path="url(#{cid})"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{d.c("blanc")}"/>')
+    barre = any(e[4] for e in ecrans)
+    haut = 24 + (24 if barre else 0)
+    vis, n = [], len(ecrans)
+    for i, (b64, w, h, utile, lib) in enumerate(ecrans):
+        a, b = i / n * 100, (i + 1) / n * 100
+        if i == 0:
+            v = d.anim(kf(("0%", "opacity:1"), (f"{b - 1.2:.1f}%", "opacity:1"), (f"{b:.1f}%,{100 - 1.2:.1f}%", "opacity:0"), ("100%", "opacity:1")), duree, 0, "linear")
+        else:
+            v = d.anim(kf((f"0%,{a - 1.2:.1f}%", "opacity:0"), (f"{a:.1f}%,{b - 1.2:.1f}%", "opacity:1"), (f"{b:.1f}%,100%", "opacity:0")), duree, 0, "linear")
+        vis.append(v)
+        ih = sw * h / w
+        course = max(0.0, min(ih, sw * utile / w) - (sh - haut))
+        defile = d.anim(kf((f"0%,{a + 3:.1f}%", "transform:translateY(0)"), (f"{b - 4:.1f}%,100%", f"transform:translateY(-{course:.0f}px)")), duree, 0,
+                        "cubic-bezier(.45,0,.35,1)")
+        d.add(f'<g class="{v}" opacity="{1 if i == 0 else 0}"><image href="data:image/jpeg;base64,{b64}" x="{sx}" y="{sy + haut}" width="{sw}" '
+              f'height="{ih:.0f}" class="{defile}" preserveAspectRatio="none"/>')
+        if lib:
+            d.add(f'<rect x="{sx + 6}" y="{sy + 26}" width="{sw - 12}" height="18" rx="9" fill="#EEF1F5"/>')
+            d.t(sx + sw / 2, sy + 38.5, lib, "mono", 8.8, "#3D4859", a="middle")
+        d.add("</g>")
+    # barre d'état
+    d.add(f'<rect x="{sx}" y="{sy}" width="{sw}" height="24" fill="{d.c("blanc")}" opacity=".96"/>')
+    d.t(sx + 18, sy + 16, "9:41", "fort", 10, "#151B24")
+    d.add(f'<rect x="{px + pw / 2 - 26}" y="{sy + 5}" width="52" height="13" rx="6.5" fill="{d.c("cadre")}"/>'
+          f'<rect x="{sx + sw - 34}" y="{sy + 8}" width="18" height="8" rx="2" fill="none" stroke="#151B24" stroke-width="1.2"/>'
+          f'<rect x="{sx + sw - 32.5}" y="{sy + 9.5}" width="12" height="5" rx="1" fill="#151B24"/>')
+    for j in range(3):
+        d.add(f'<rect x="{sx + sw - 52 + j * 4}" y="{sy + 15 - j * 3}" width="2.6" height="{3 + j * 3}" rx="1" fill="#151B24"/>')
+    # un doigt qui touche l'écran au milieu de chaque page
+    tape = d.anim(kf(("0%,38%", "transform:scale(0);opacity:0"), ("44%", "opacity:.45"), ("62%,100%", "transform:scale(1);opacity:0")),
+                  duree / n, 0, "ease-out", "center")
+    d.add(f'<circle cx="{sx + sw * .62:.0f}" cy="{sy + sh * .55:.0f}" r="24" fill="{d.c("acc")}" class="{tape}" opacity="0"/>')
+    d.add(f'<rect x="{px + pw / 2 - 30}" y="{sy + sh - 9}" width="60" height="4" rx="2" fill="#151B24" opacity=".55"/>')
+    d.add("</g>")
+    return vis
+
+
 def banniere(theme: str) -> Doc:
     b = CONTENU["banniere"]
-    d = Doc(500, theme)
-    d.r(0.5, 0.5, W - 1, 499, rx=24, fill="card", stroke="line")
-    # la barre de l'éditeur : le CV est un fichier ouvert
+    H = 560
+    d = Doc(H, theme)
+    cid, fid, pid = d.uid("cl"), d.uid("fl"), d.uid("pt")
+    d.defs.append(f'<clipPath id="{cid}"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24"/></clipPath>')
+    d.defs.append(f'<filter id="{fid}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="55"/></filter>')
+    d.defs.append(f'<pattern id="{pid}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="{d.c("line")}"/></pattern>')
+    d.r(0.5, 0.5, W - 1, H - 1, rx=24, fill="card", stroke="line")
+    d.add(f'<g clip-path="url(#{cid})">')
+    for cx, cy, r, col, op, dur, dx, dy in [(800, 150, 200, "lueur", .9, 22, -140, 70), (520, 500, 170, "lueur", .55, 27, 120, -60),
+                                            (990, 470, 150, "acc", .16, 19, -80, -100)]:
+        a = d.anim(kf(("0%,100%", "transform:translate(0,0)"), ("50%", f"transform:translate({dx}px,{dy}px)")), dur)
+        d.add(f'<g class="{a}"><circle cx="{cx}" cy="{cy}" r="{r}" fill="{d.c(col)}" opacity="{op}" filter="url(#{fid})"/></g>')
+    d.add(f'<rect x="0" y="46" width="{W}" height="{H - 46}" fill="url(#{pid})" opacity=".55"/></g>')
+    # barre de l'éditeur et pastille de lieu
     points(d, 28, 23)
     d.t(84, 27, "magi22 / README.md", "mono", 12, "mute")
     d.add(f'<line x1="0" y1="46" x2="{W}" y2="46" stroke="{d.c("line")}"/>')
+    d.r(W - 168, 11, 146, 24, rx=12, fill="card2", stroke="line")
+    ping = d.anim(kf(("0%", "transform:scale(1);opacity:.8"), ("70%,100%", "transform:scale(2.8);opacity:0")), 2.2, 0, "ease-out", "center")
+    d.add(f'<circle cx="{W - 152}" cy="23" r="4" fill="{d.c("acc")}" class="{ping}"/><circle cx="{W - 152}" cy="23" r="4" fill="{d.c("acc")}"/>')
+    d.t(W - 141, 27, "Dakar · GMT+0", "mono", 11, "ink2")
+    # nom : un reflet le traverse
     x0 = 52
     d.t(x0, 104, b["kicker"], "mono", 14, "acc", ls=2)
-    z = min(80, 570 / max(largeur(n, "titre", 1) for n in NOM))
-    d.t(x0, 126 + z * 0.84, NOM[0], "titre", z, "ink")
-    d.t(x0, 126 + z * 1.84, NOM[1], "titre", z, "ink")
-    y = 126 + z * 1.84 + 54
-    d.t(x0, y, b["role"], "fort", 22, "ink")
-    d.t(x0, y + 30, b["poste"], "texte", 19, "acc")
-    paragraphe(d, x0, y + 70, b["phrase"], "texte", 17, "mute", 540, 25)
-
-    # Le téléphone : une page qui passe de la maquette au site, bloc par bloc (le métier, en une image).
-    px, py, pw, ph = 748, 92, 196, 372
-    d.add(f'<line x1="{px}" y1="72" x2="{px + pw}" y2="72" stroke="{d.c("acc")}" stroke-width="1.5"/>'
-          f'<line x1="{px}" y1="66" x2="{px}" y2="78" stroke="{d.c("acc")}" stroke-width="1.5"/>'
-          f'<line x1="{px + pw}" y1="66" x2="{px + pw}" y2="78" stroke="{d.c("acc")}" stroke-width="1.5"/>')
-    d.r(px + pw / 2 - 30, 63, 60, 18, rx=9, fill="card")
-    d.t(px + pw / 2, 76, "375 px", "mono", 11, "acc", a="middle")
-    d.r(px, py, pw, ph, rx=30, fill="card2", stroke="line", extra=' stroke-width="2"')
-    d.r(px + pw / 2 - 28, py + 12, 56, 8, rx=4, fill="chip")
-    ix, iy, iw = px + 16, py + 34, pw - 32
-    blocs = [  # (x, y, w, h, rx, couleur)
-        (ix, iy, iw, 16, 6, "chip"),
-        (ix + 6, iy + 34, iw - 30, 16, 4, "ink"),
-        (ix + 6, iy + 56, iw - 70, 16, 4, "ink"),
-        (ix + 6, iy + 82, iw - 20, 7, 3, "mute"),
-        (ix + 6, iy + 95, iw - 44, 7, 3, "mute"),
-        (ix + 6, iy + 114, 78, 26, 13, "acc"),
-        (ix, iy + 154, iw, 80, 10, "accbg"),
-        (ix, iy + 246, iw / 2 - 5, 66, 10, "chip"),
-        (ix + iw / 2 + 5, iy + 246, iw / 2 - 5, 66, 10, "chip"),
-    ]
-    css = []
-    for i, (x, y_, w, h, rx, col) in enumerate(blocs):
-        d.r(x, y_, w, h, rx=rx, fill="none", stroke="line", extra=' stroke-dasharray="4 3"')
-        d.r(x, y_, w, h, rx=rx, fill=col, extra=f' class="f f{i}"')
-        p = 3 + i * 4  # la page se monte en 4 s, reste complète 5 s, puis recommence
-        css.append(f"@keyframes k{i}{{0%,{p}%{{opacity:0}}{p + 4}%,90%{{opacity:1}}97%,100%{{opacity:0}}}}.f{i}{{animation:k{i} 10s infinite}}")
-    d.add(f'<circle cx="{ix + iw - 34}" cy="{iy + 180}" r="12" fill="{d.c("acc")}" class="f f6"/>')
-    # L'anneau Lighthouse : 90+ (chiffre du CV, projets clés).
-    cx, cy, rr = 706, 386, 40
+    z = min(78, 560 / max(largeur(n, "titre", 1) for n in NOM))
+    y1, y2 = 128 + z * 0.84, 128 + z * 1.84
+    d.t(x0, y1, NOM[0], "titre", z, "ink")
+    d.t(x0, y2, NOM[1], "titre", z, "ink")
+    tid, gid = d.uid("nm"), d.uid("gr")
+    d.chars["titre"].update(NOM[0] + NOM[1])
+    d.defs.append(f'<clipPath id="{tid}"><text x="{x0}" y="{y1:.1f}" class="titre" font-size="{z:.1f}">{NOM[0]}</text>'
+                  f'<text x="{x0}" y="{y2:.1f}" class="titre" font-size="{z:.1f}">{NOM[1]}</text></clipPath>')
+    d.defs.append(f'<linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    reflet = d.anim(kf(("0%,55%", "transform:translateX(-160px)"), ("80%,100%", "transform:translateX(720px)")), 7, 1)
+    d.add(f'<g clip-path="url(#{tid})"><rect x="{x0}" y="{y1 - z:.0f}" width="120" height="{z * 2.1:.0f}" fill="url(#{gid})" class="{reflet}" '
+          f'transform="translate(720 0)" transform-origin="0 0"/></g>')
+    # rôles qui défilent
+    yr = y2 + 54
+    rid = d.uid("ro")
+    d.defs.append(f'<clipPath id="{rid}"><rect x="{x0}" y="{yr - 26:.0f}" width="580" height="36"/></clipPath>')
+    roles = b["roles"] + [b["roles"][0]]
+    tour = d.anim(kf(("0%,28%", "transform:translateY(0)"), ("33%,61%", "transform:translateY(-40px)"), ("66%,94%", "transform:translateY(-80px)"),
+                     ("100%", "transform:translateY(-120px)")), 9, 0, "cubic-bezier(.65,0,.35,1)")
+    d.add(f'<rect x="{x0}" y="{yr - 21:.0f}" width="4" height="26" rx="2" fill="{d.c("acc")}"/>')
+    d.add(f'<g clip-path="url(#{rid})"><g class="{tour}">')
+    for i, role in enumerate(roles):
+        d.t(x0 + 16, yr + i * 40, role, "fort", 25, "ink")
+    d.add("</g></g>")
+    d.t(x0, yr + 36, b["poste"], "texte", 19, "acc")
+    paragraphe(d, x0, yr + 76, b["phrase"], "texte", 17, "mute", 520, 25)
+    px_ = x0
+    for i, p in enumerate(b["pastilles"]):
+        a = d.anim(kf(("0%,100%", "transform:translateY(0)"), ("50%", "transform:translateY(-3px)")), 4, i * .35)
+        w = largeur(fr(p), "mono", 12) + 24
+        d.add(f'<g class="{a}">')
+        puce(d, px_, H - 62, p, "mono", 12, "card2", "ink2", h=28, pad=12, bord="line")
+        d.add("</g>")
+        px_ += w + 8
+    # le téléphone : de vraies pages de Phlorisse, qui défilent
+    ecrans = []
+    for dom in CONTENU["telephone"]:
+        f = CAPTURES / f"{dom}-mobile.jpg"
+        b64, w, h = jpeg(f, 390, 62)
+        ecrans.append((b64, w, h, hauteur_utile(f), dom))
+    vis = telephone(d, 700, 64, 200, 432, ecrans, 30)
+    # cartes flottantes autour du téléphone
+    a = flotte(d, 6, 0)
+    d.add(f'<g transform="translate(628 376)"><g class="{a}">')
+    d.r(0, 0, 118, 124, rx=16, fill="card2", stroke="line")
+    cx_, cy_, rr = 59, 56, 34
     circ = 2 * 3.14159 * rr
-    fin = circ * 0.08
-    d.add(f'<circle cx="{cx}" cy="{cy}" r="{rr + 14}" fill="{d.c("card")}" stroke="{d.c("line")}"/>'
-          f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{d.c("chip")}" stroke-width="8"/>'
-          f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{d.c("acc")}" stroke-width="8" stroke-linecap="round" '
-          f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{fin:.1f}" transform="rotate(-90 {cx} {cy})" class="arc"/>')
-    d.t(cx, cy + 9, "90+", "titre", 24, "ink", a="middle", cls="n")
-    d.t(cx, cy + rr + 34, "LIGHTHOUSE", "mono", 11, "mute", a="middle", ls=1.5)
-    css.append(f"@keyframes arc{{0%,38%{{stroke-dashoffset:{circ:.1f}}}50%,90%{{stroke-dashoffset:{fin:.1f}}}97%,100%{{stroke-dashoffset:{circ:.1f}}}}}"
-               f".arc{{animation:arc 10s infinite ease-out}}"
-               f"@keyframes n{{0%,46%{{opacity:0}}50%,90%{{opacity:1}}97%,100%{{opacity:0}}}}.n{{animation:n 10s infinite}}"
-               f"@media (prefers-reduced-motion:reduce){{.f,.n{{animation:none!important;opacity:1}}.arc{{animation:none!important}}}}")
-    d.css = "".join(css)
+    anneau = d.anim(kf(("0%", f"stroke-dashoffset:{circ:.1f}"), ("28%,86%", f"stroke-dashoffset:{circ * .08:.1f}"), ("100%", f"stroke-dashoffset:{circ:.1f}")),
+                    8, 0, "cubic-bezier(.3,.7,.3,1)")
+    d.add(f'<circle cx="{cx_}" cy="{cy_}" r="{rr}" fill="none" stroke="{d.c("chip")}" stroke-width="8"/>'
+          f'<circle cx="{cx_}" cy="{cy_}" r="{rr}" fill="none" stroke="{d.c("acc")}" stroke-width="8" stroke-linecap="round" '
+          f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{circ * .08:.1f}" transform="rotate(-90 {cx_} {cy_})" class="{anneau}"/>')
+    d.t(cx_, cy_ + 8, "90+", "titre", 22, "ink", a="middle")
+    d.t(cx_, 112, "LIGHTHOUSE", "mono", 9.5, "mute", a="middle", ls=1.2)
+    d.add("</g></g>")
+    a = flotte(d, 7, 1.2)
+    d.add(f'<g transform="translate(846 112)"><g class="{a}">')
+    d.r(0, 0, 140, 92, rx=14, fill="card2", stroke="line")
+    d.t(14, 22, "DATA", "mono", 10, "acc", ls=1.5)
+    for i in range(6):
+        hh = [14, 22, 18, 30, 26, 38][i]
+        g = d.anim(kf(("0%", "transform:scaleY(.1)"), (f"{12 + i * 5}%,86%", "transform:scaleY(1)"), ("100%", "transform:scaleY(.1)")), 7, 0, "ease-out", "bottom")
+        d.add(f'<rect x="{16 + i * 19}" y="{80 - hh}" width="11" height="{hh}" rx="2" fill="{d.c("accbg")}" class="{g}"/>')
+    ln = d.anim(kf(("0%", "stroke-dashoffset:140"), ("45%,86%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:140")), 7)
+    d.add(f'<polyline points="20,64 39,56 58,60 77,44 96,48 116,32" fill="none" stroke="{d.c("orange")}" stroke-width="2.5" stroke-linecap="round" '
+          f'stroke-linejoin="round" stroke-dasharray="140" class="{ln}"/>')
+    d.add("</g></g>")
+    a = flotte(d, 5.5, 2.4, 4)
+    d.add(f'<g transform="translate(812 452)"><g class="{a}">')
+    d.r(0, 0, 180, 44, rx=22, fill="card2", stroke="line")
+    d.add(f'<circle cx="22" cy="22" r="11" fill="{d.c("acc")}"/><path d="M17 22 l3.5 3.5 l7 -7" fill="none" stroke="#fff" stroke-width="2.4" '
+          f'stroke-linecap="round" stroke-linejoin="round"/>')
+    d.t(42, 19, "En ligne", "fort", 12, "ink")
+    for i, dom in enumerate(CONTENU["telephone"]):
+        d.add(f'<g class="{vis[i]}" opacity="{1 if i == 0 else 0}">')
+        d.t(42, 34, dom, "mono", 9.5, "mute")
+        d.add("</g>")
+    d.add("</g></g>")
     return d
 
 
+# ------------------------------------------------------------------ sections
 def chiffres(theme: str) -> Doc:
     d = Doc(174 + 2 * 172 + 20, theme)
     y0 = entete(d, 0, "01", "chiffres.json", "En chiffres", "Ce que disent les projets livrés, pas des promesses.")
@@ -435,8 +809,14 @@ def chiffres(theme: str) -> Doc:
         x, y = (i % 3) * (tw + 20), y0 + (i // 3) * 192
         d.r(x + 0.5, y + 0.5, tw - 1, 171, rx=16, fill="card", stroke="line")
         d.add(f'<rect x="{x + 0.5}" y="{y + 20}" width="3" height="56" fill="{d.c("acc")}"/>')
-        d.t(x + 26, y + 70, n, "titre", 46, "acc")
+        nombre_roulant(d, x + 26, y + 70, n, 46, "acc", i * 0.3)
         paragraphe(d, x + 26, y + 110, fr_, "texte", 16, "ink2", tw - 52, 22)
+        # un reflet passe sur la tuile
+        rid = d.uid("rt")
+        d.defs.append(f'<clipPath id="{rid}"><rect x="{x + 1}" y="{y + 1}" width="{tw - 2}" height="169" rx="15"/></clipPath>')
+        r = d.anim(kf(("0%,70%", f"transform:translateX(-{tw:.0f}px)"), ("100%", f"transform:translateX({tw * 1.4:.0f}px)")), 9, i * 0.8)
+        d.add(f'<g clip-path="url(#{rid})"><rect x="{x}" y="{y}" width="70" height="171" fill="{d.c("blanc")}" opacity=".08" class="{r}" '
+              f'transform="translate(-{tw:.0f} 0)"/></g>')
     return d
 
 
@@ -444,20 +824,23 @@ def services(theme: str) -> Doc:
     lignes_aussi = couper(CONTENU["aussi"], "texte", 16, W - 150)
     hb = 40 + len(lignes_aussi) * 23
     rangs = (len(CONTENU["services"]) + 1) // 2
-    d = Doc(174 + rangs * 256 + 22 + hb, theme)
+    pas, haut = 300, 280
+    d = Doc(174 + rangs * pas + 22 + hb, theme)
     y0 = entete(d, 0, "02", "services.tsx", "Ce que je livre", "Six métiers, une même exigence : rapide, lisible, utile.")
     cw = (W - 20) / 2
     balises = ["Site", "Boutique", "Seo", "Data", "Collecte", "Formation"]
-    for i, (titre, desc, puces, *_) in enumerate(CONTENU["services"]):
-        x, y = (i % 2) * (cw + 20), y0 + (i // 2) * 256
-        d.r(x + 0.5, y + 0.5, cw - 1, 235, rx=16, fill="card", stroke="line")
+    for i, (titre, desc, puces, ill, *_) in enumerate(CONTENU["services"]):
+        x, y = (i % 2) * (cw + 20), y0 + (i // 2) * pas
+        d.r(x + 0.5, y + 0.5, cw - 1, haut - 1, rx=16, fill="card", stroke="line")
         d.t(x + 28, y + 40, f"<{balises[i]} />", "mono", 13, "acc")
-        d.t(x + 28, y + 82, titre, "titre", 24, "ink")
-        paragraphe(d, x + 28, y + 116, desc, "texte", 16, "ink2", cw - 56, 23)
+        illus(d, ill, x + cw - 158, y + 18)
+        zt = 24 if largeur(titre, "titre", 24) < cw - 60 else 21
+        d.t(x + 28, y + 130, titre, "titre", zt, "ink")
+        paragraphe(d, x + 28, y + 164, desc, "texte", 16, "ink2", cw - 56, 23)
         px = x + 28
         for p in puces:
-            px += puce(d, px, y + 235 - 52, p) + 8
-    yb = y0 + rangs * 256 + 2
+            px += puce(d, px, y + haut - 50, p) + 8
+    yb = y0 + rangs * pas + 2
     d.r(0.5, yb + 0.5, W - 1, hb - 1, rx=14, fill="accbg")
     d.t(28, yb + 32, "ET AUSSI", "mono", 12, "acc", ls=1.5)
     for i, l in enumerate(lignes_aussi):
@@ -465,29 +848,90 @@ def services(theme: str) -> Doc:
     return d
 
 
-def carte_site(theme: str, site: tuple) -> Doc:
-    """Un site en ligne : sa vraie capture dans une fenêtre de navigateur, puis son nom et ce qu'il fait."""
+def dekkel(theme: str) -> Doc:
+    """Le projet mis en avant : le site qui défile dans un navigateur, l'application qui change d'écran dans un téléphone."""
+    k = CONTENU["dekkel"]
+    H = 174 + 500
+    d = Doc(H, theme)
+    y0 = entete(d, 0, "03", "dekkel.app", "Dëkkël, mon application", "Un produit complet, du site à l'application mobile.")
+    d.r(0.5, y0 + 0.5, W - 1, 480, rx=20, fill="card", stroke="line")
+    x0 = 32
+    puce(d, x0, y0 + 26, k["type"], "mono", 11, "accbg", "acc", h=24, pad=10)
+    d.t(x0, y0 + 98, "Dëkkël", "titre", 46, "ink")
+    d.tspans(x0, y0 + 132, k["devise"], 19)
+    yy = paragraphe(d, x0, y0 + 168, k["desc"], "texte", 16, "ink2", 440, 23)
+    for i, p in enumerate(k["points"]):
+        py_ = yy + 22 + i * 30
+        d.add(f'<circle cx="{x0 + 10}" cy="{py_ - 5}" r="10" fill="{d.c("accbg")}"/>')
+        a = d.anim(kf(("0%", "stroke-dashoffset:18"), (f"{6 + i * 7}%,88%", "stroke-dashoffset:0"), ("100%", "stroke-dashoffset:18")), 9)
+        d.add(f'<path d="M{x0 + 5} {py_ - 5} l3.5 3.5 l7 -7" fill="none" stroke="{d.c("acc")}" stroke-width="2.4" stroke-linecap="round" '
+              f'stroke-linejoin="round" stroke-dasharray="18" class="{a}"/>')
+        d.t(x0 + 30, py_, p, "texte", 15.5, "ink")
+    bx = x0
+    for p in k["briques"]:
+        bx += puce(d, bx, y0 + 430, p, "mono", 11.5, "card2", "ink2", h=28, pad=11, bord="line") + 8
+    # navigateur : le site qui défile
+    nx, ny, nw, nh = 520, y0 + 30, 450, 300
+    d.r(nx, ny, nw, nh, rx=14, fill="card2", stroke="line")
+    points(d, nx + 20, ny + 18)
+    d.r(nx + 76, ny + 8, nw - 96, 20, rx=10, fill="card", stroke="line")
+    d.t(nx + 92, ny + 22, k["domaine"], "mono", 11, "ink2")
+    f = CAPTURES / f"{k['domaine']}-long.jpg"
+    b64, w, h = jpeg(f, 640, 60)
+    iw = nw - 2
+    ih = iw * h / w
+    course = max(0, min(ih, iw * hauteur_utile(f) / w) - (nh - 37))
+    cid = d.uid("nv")
+    d.defs.append(f'<clipPath id="{cid}"><rect x="{nx + 1}" y="{ny + 36}" width="{iw}" height="{nh - 37}" rx="0"/></clipPath>')
+    a = d.anim(kf(("0%,8%", "transform:translateY(0)"), ("46%,58%", f"transform:translateY(-{course:.0f}px)"), ("94%,100%", "transform:translateY(0)")),
+               20, 0, "cubic-bezier(.45,0,.35,1)")
+    d.add(f'<g clip-path="url(#{cid})"><image href="data:image/jpeg;base64,{b64}" x="{nx + 1}" y="{ny + 36}" width="{iw}" height="{ih:.0f}" '
+          f'class="{a}" preserveAspectRatio="none"/></g>')
+    d.add(f'<line x1="{nx}" y1="{ny + 36}" x2="{nx + nw}" y2="{ny + 36}" stroke="{d.c("line")}"/>')
+    # téléphone : l'application qui change d'écran
+    ecrans = []
+    for f in sorted(DEKKEL_ECRANS.glob("*.png"))[:6]:
+        b64, w, h = jpeg(f, 300, 72)
+        ecrans.append((b64, w, h, h, None))
+    a = flotte(d, 6.5, 0.6, 5)
+    d.add(f'<g class="{a}">')
+    telephone(d, 800, y0 + 126, 172, 340, ecrans, 18)
+    d.add("</g>")
+    d.t(nx, y0 + 352, "Captures réelles du site et de l'appli.", "texte", 12.5, "mute")
+    return d
+
+
+def carte_site(theme: str, site: tuple, rang: int) -> Doc:
+    """Un site en ligne : sa vraie capture dans une fenêtre de navigateur, qui défile comme une visite."""
     domaine, nom, typ, pile, court = site[:5]
-    cw, img_h, zt, lh = 600, 375, 19, 26  # affichée à moitié de largeur : texte plus grand que dans les autres images
+    cw, img_h, zt, lh = 600, 375, 19, 26
     lignes = couper(court, "texte", zt, cw - 48)
-    nmax = max(len(couper(s[4], "texte", zt, cw - 48)) for s in CONTENU["sites"])  # toutes les cartes à la même hauteur
+    nmax = max(len(couper(s[4], "texte", zt, cw - 48)) for s in CONTENU["sites"])
     h = 44 + img_h + 22 + 100 + (nmax - 1) * lh + 28
     d = Doc(h, theme, cw)
-    jpg = base64.b64encode((CAPTURES / f"{domaine}.jpg").read_bytes()).decode()
-    d.add(f'<clipPath id="c"><rect x="1" y="1" width="{cw - 2}" height="{h - 2}" rx="15"/></clipPath>')
+    f = CAPTURES / f"{domaine}-long.jpg"
+    b64, w, hh = jpeg(f, 640, 58)
+    ih = (cw - 2) * hh / w
+    course = max(0, min(ih, (cw - 2) * hauteur_utile(f) / w) - img_h)
+    d.defs.append(f'<clipPath id="c"><rect x="1" y="1" width="{cw - 2}" height="{h - 2}" rx="15"/></clipPath>'
+                  f'<clipPath id="i"><rect x="1" y="44" width="{cw - 2}" height="{img_h}"/></clipPath>')
     d.r(0.5, 0.5, cw - 1, h - 1, rx=16, fill="card", stroke="line")
     points(d, 22, 22)
     d.r(84, 10, cw - 104, 24, rx=12, fill="card2", stroke="line")
     d.add(f'<path d="M100 20 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="{d.c("mute")}" stroke-width="1.6"/>'
           f'<rect x="98" y="20" width="12" height="9" rx="2" fill="{d.c("mute")}"/>')
     d.t(118, 28, domaine, "mono", 15, "ink2")
-    d.add(f'<g clip-path="url(#c)"><image href="data:image/jpeg;base64,{jpg}" x="1" y="44" width="{cw - 2}" height="{img_h}" '
-          f'preserveAspectRatio="xMidYMin slice"/></g>')
+    ping = d.anim(kf(("0%", "transform:scale(1);opacity:.8"), ("70%,100%", "transform:scale(2.6);opacity:0")), 2.2, rang * .3, "ease-out", "center")
+    d.add(f'<circle cx="{cw - 34}" cy="22" r="4" fill="{d.c("acc")}" class="{ping}"/><circle cx="{cw - 34}" cy="22" r="4" fill="{d.c("acc")}"/>')
+    a = d.anim(kf(("0%,10%", "transform:translateY(0)"), ("48%,60%", f"transform:translateY(-{course:.0f}px)"), ("94%,100%", "transform:translateY(0)")),
+               18, -rang * 2.3, "cubic-bezier(.45,0,.35,1)")
+    d.add(f'<g clip-path="url(#i)"><image href="data:image/jpeg;base64,{b64}" x="1" y="44" width="{cw - 2}" height="{ih:.0f}" class="{a}" '
+          f'preserveAspectRatio="none"/></g>')
     d.add(f'<line x1="0" y1="44" x2="{cw}" y2="44" stroke="{d.c("line")}"/><line x1="0" y1="{44 + img_h}" x2="{cw}" y2="{44 + img_h}" stroke="{d.c("line")}"/>')
     y = 44 + img_h + 22
-    w = puce(d, 24, y, typ, "mono", 13, "accbg", "acc", h=28, pad=11)
+    wp = puce(d, 24, y, typ, "mono", 13, "accbg", "acc", h=28, pad=11)
     if pile:
-        d.t(24 + w + 12, y + 19, pile, "mono", 14, "mute")
+        d.t(24 + wp + 12, y + 19, pile, "mono", 14, "mute")
     zn = 28 if largeur(nom, "titre", 28) < cw - 48 else 21
     d.t(24, y + 68, nom, "titre", zn, "ink")
     for i, l in enumerate(lignes):
@@ -496,19 +940,22 @@ def carte_site(theme: str, site: tuple) -> Doc:
 
 
 def cartes(theme: str, num: str, fichier: str, titre: str, sous: str, items: list[tuple]) -> Doc:
-    """Projets en cartes de texte, deux par ligne, toutes à la même hauteur : type, nom, ce qu'il fait, pile."""
+    """Projets en cartes de texte, deux par ligne, chacune avec sa mini-animation."""
     cw, gap = (W - 20) / 2, 20
-    nmax = max(len(couper(it[2], "texte", 16, cw - 56)) for it in items)
-    ch = 164 + (nmax - 1) * 23
+    nmax = max(len(couper(it[2], "texte", 16, cw - 48)) for it in items)
+    ch = 128 + nmax * 23 + 34
     rangs = (len(items) + 1) // 2
     d = Doc(174 + rangs * (ch + gap), theme)
     y0 = entete(d, 0, num, fichier, titre, sous)
-    for i, (typ, nom, desc, pile, *_) in enumerate(items):
+    for i, (typ, nom, desc, pile, *_, ill) in enumerate(items):
         x, y = (i % 2) * (cw + gap), y0 + (i // 2) * (ch + gap)
         d.r(x + 0.5, y + 0.5, cw - 1, ch - 1, rx=16, fill="card", stroke="line")
         puce(d, x + 24, y + 20, typ, "mono", 11, "accbg", "acc", h=24, pad=10)
-        d.t(x + 24, y + 78, nom, "titre", 22 if largeur(nom, "titre", 22) < cw - 48 else 18, "ink")
-        paragraphe(d, x + 24, y + 106, desc, "texte", 16, "ink2", cw - 48, 23)
+        illus(d, ill, x + cw - 154, y + 18)
+        place = cw - 48 - 140
+        zn = 22 if largeur(nom, "titre", 22) < place else 18 if largeur(nom, "titre", 18) < place else 15
+        d.t(x + 24, y + 80, nom, "titre", zn, "ink")
+        paragraphe(d, x + 24, y + 124, desc, "texte", 16, "ink2", cw - 48, 23)
         d.t(x + 24, y + ch - 20, pile, "mono", 12, "mute")
     return d
 
@@ -516,20 +963,34 @@ def cartes(theme: str, num: str, fichier: str, titre: str, sous: str, items: lis
 def outils(theme: str) -> Doc:
     gx, maxx, ph, g = 200, W, 32, 8
     rangs = []
-    for lab, _, puces in CONTENU["outils"]:
+    for lab, _, puces_ in CONTENU["outils"]:
         lignes, x = 1, gx
-        for p in puces:
+        for p in puces_:
             w = largeur(fr(p), "texte", 15) + 26
             if x + w > maxx:
                 lignes, x = lignes + 1, gx
             x += w + g
         rangs.append(lignes)
-    d = Doc(174 + sum(n * (ph + 10) + 22 for n in rangs), theme)
-    y = entete(d, 0, "06", "outils.config.ts", "Boîte à outils", "Ce qui tourne en production, et ce que j'enseigne.")
-    for (lab, _, puces), n in zip(CONTENU["outils"], rangs):
+    bande = 64
+    d = Doc(174 + bande + sum(n * (ph + 10) + 22 for n in rangs), theme)
+    y = entete(d, 0, "07", "outils.config.ts", "Boîte à outils", "Ce qui tourne en production, et ce que j'enseigne.")
+    # un bandeau qui défile, comme sur un site
+    tous = [p for _, _, ps in CONTENU["outils"] for p in ps]
+    cid = d.uid("bd")
+    d.defs.append(f'<clipPath id="{cid}"><rect x="0" y="{y}" width="{W}" height="44"/></clipPath>')
+    largeur_rang = sum(largeur(fr(p), "mono", 13) + 26 + 10 for p in tous)
+    defile = d.anim(kf(("0%", "transform:translateX(0)"), ("100%", f"transform:translateX(-{largeur_rang:.0f}px)")), 70, 0, "linear")
+    d.add(f'<g clip-path="url(#{cid})"><g class="{defile}">')
+    px = 0
+    for tour in range(2):
+        for p in tous:
+            px += puce(d, px, y + 7, p, "mono", 13, "accbg", "acc", h=30, pad=13) + 10
+    d.add("</g></g>")
+    y += bande
+    for (lab, _, puces_), n in zip(CONTENU["outils"], rangs):
         d.t(0, y + 21, lab, "mono", 12, "acc", ls=1.5)
         x, yy = gx, y
-        for p in puces:
+        for p in puces_:
             w = largeur(fr(p), "texte", 15) + 26
             if x + w > maxx:
                 x, yy = gx, yy + ph + 10
@@ -541,19 +1002,29 @@ def outils(theme: str) -> Doc:
 
 
 def frise(theme: str, num: str, fichier: str, titre: str, sous: str, entrees: list[tuple]) -> Doc:
-    """Parcours ou formation, écrits comme un historique de commits : la date, le point, ce qui a été livré."""
+    """Parcours ou formation : la ligne se dessine, chaque étape apparaît, la plus récente bat comme un signal."""
     cx, tx, maxw = 196, 228, W - 228
     hauteurs = [70 + (len(couper(e[3], "texte", 15.5, maxw)) if e[3] else 0) * 22 + 26 for e in entrees]
     d = Doc(174 + sum(hauteurs) + 6, theme)
     y = entete(d, 0, num, fichier, titre, sous)
-    d.add(f'<line x1="{cx}" y1="{y + 8}" x2="{cx}" y2="{y + sum(hauteurs) - 30}" stroke="{d.c("line")}" stroke-width="2"/>')
-    for e, h in zip(entrees, hauteurs):
+    long_ = sum(hauteurs) - 38
+    trace = d.anim(kf(("0%", f"stroke-dashoffset:{long_:.0f}"), ("28%,100%", "stroke-dashoffset:0")), 14, 0, "ease-out")
+    d.add(f'<line x1="{cx}" y1="{y + 8}" x2="{cx}" y2="{y + 8 + long_}" stroke="{d.c("line")}" stroke-width="2" '
+          f'stroke-dasharray="{long_:.0f}" class="{trace}"/>')
+    debut = y
+    for i, (e, h) in enumerate(zip(entrees, hauteurs)):
         periode, poste, lieu, desc = e[:4]
         en_cours = "aujourd'hui" in periode
         if periode:
             d.t(0, y + 24, periode, "mono", 13.5, "acc" if en_cours else "ink2")
+        part = (y - debut) / max(1, long_) * 28
+        pop = d.anim(kf(("0%", "transform:scale(0)"), (f"{part:.0f}%", "transform:scale(0)"), (f"{part + 4:.0f}%,100%", "transform:scale(1)")),
+                     14, 0, "cubic-bezier(.3,1.6,.5,1)", "center")
+        if en_cours:
+            ping = d.anim(kf(("0%", "transform:scale(1);opacity:.7"), ("75%,100%", "transform:scale(2.6);opacity:0")), 2.4, i * .5, "ease-out", "center")
+            d.add(f'<circle cx="{cx}" cy="{y + 19}" r="8" fill="{d.c("acc")}" class="{ping}"/>')
         d.add(f'<circle cx="{cx}" cy="{y + 19}" r="{8 if en_cours else 6}" fill="{d.c("acc" if en_cours else "card2")}" '
-              f'stroke="{d.c("acc")}" stroke-width="2.5"/>')
+              f'stroke="{d.c("acc")}" stroke-width="2.5" class="{pop}"/>')
         d.t(tx, y + 26, poste, "fort", 20, "ink")
         d.t(tx, y + 52, lieu, "texte", 16, "acc")
         if desc:
@@ -562,10 +1033,16 @@ def frise(theme: str, num: str, fichier: str, titre: str, sous: str, entrees: li
     return d
 
 
-def bouton(theme: str, cle: str, libelle: str) -> Doc:
+def bouton(theme: str, cle: str, libelle: str, rang: int) -> Doc:
     bw = 270
     d = Doc(64, theme, bw)
+    cid, gid = d.uid("bt"), d.uid("bg")
+    d.defs.append(f'<clipPath id="{cid}"><rect x="1" y="1" width="{bw - 2}" height="62" rx="14"/></clipPath>'
+                  f'<linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="{d.c("acc")}" stop-opacity="0"/>'
+                  f'<stop offset=".5" stop-color="{d.c("acc")}" stop-opacity=".18"/><stop offset="1" stop-color="{d.c("acc")}" stop-opacity="0"/></linearGradient>')
     d.r(1, 1, bw - 2, 62, rx=14, fill="card", stroke="line", extra=' stroke-width="2"')
+    reflet = d.anim(kf(("0%,60%", "transform:translateX(-90px)"), ("100%", f"transform:translateX({bw + 20}px)")), 4.5, rang * .6)
+    d.add(f'<g clip-path="url(#{cid})"><rect x="0" y="0" width="80" height="64" fill="url(#{gid})" class="{reflet}" transform="translate(-90 0)"/></g>')
     icones = {
         "linkedin": '<rect x="34" y="18" width="28" height="28" rx="6" fill="{a}"/><text x="48" y="39" text-anchor="middle" font-size="17" class="fort" fill="{b}">in</text>',
         "email": '<rect x="34" y="20" width="30" height="22" rx="4" fill="none" stroke="{a}" stroke-width="2.5"/><path d="M36 23 L49 33 L62 23" fill="none" stroke="{a}" stroke-width="2.5" stroke-linejoin="round"/>',
@@ -576,8 +1053,9 @@ def bouton(theme: str, cle: str, libelle: str) -> Doc:
         d.chars["fort"].update("in")
     d.add(icones[cle].format(a=d.c("acc"), b=d.c("card")))
     d.t(80, 39, libelle, "fort", 20, "ink")
-    d.add(f'<path d="M{bw - 58} 32 H{bw - 34} M{bw - 43} 23 L{bw - 34} 32 L{bw - 43} 41" fill="none" stroke="{d.c("acc")}" '
-          f'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    pousse = d.anim(kf(("0%,100%", "transform:translateX(0)"), ("50%", "transform:translateX(5px)")), 1.6, rang * .2)
+    d.add(f'<g class="{pousse}"><path d="M{bw - 58} 32 H{bw - 34} M{bw - 43} 23 L{bw - 34} 32 L{bw - 43} 41" fill="none" stroke="{d.c("acc")}" '
+          f'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>')
     return d
 
 
@@ -602,7 +1080,8 @@ def details(resume: str, corps: str) -> str:
 
 def readme(local: str | None = None) -> str:
     C = CONTENU
-    im = lambda n, a, w=None: image(n, a, w, local)
+    K = C["dekkel"]
+    im = lambda n, a, w=None: image(n, a, w, local)  # noqa: E731
     p = ["<!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->", ""]
     p += [im("banniere", C["banniere"]["alt"]), "", f"> {fr(C['intro'])}", "", details("English version", f"> {C['intro_en']}"), ""]
     p += [im("chiffres", "En chiffres : " + " ; ".join(f"{n} {t}" for n, t, _ in C["chiffres"])), "",
@@ -611,19 +1090,22 @@ def readme(local: str | None = None) -> str:
     p += [im("services", "Ce que je livre : " + " ; ".join(s[0] for s in C["services"])), "",
           details("En texte · English",
                   "\n".join(f"- **{fr(s[0])}** — {fr(s[1])}" for s in C["services"]) + f"\n- **Et aussi** — {fr(C['aussi'])}\n\n" +
-                  "\n".join(f"- **{s[3]}** — {s[4]}" for s in C["services"]) + f"\n- **Also** — {C['aussi_en']}"), ""]
-    # Les sites en ligne : deux cartes par ligne, chacune mène au site.
+                  "\n".join(f"- **{s[4]}** — {s[5]}" for s in C["services"]) + f"\n- **Also** — {C['aussi_en']}"), ""]
+    p += [f'<a href="https://{K["domaine"]}">{im("dekkel", "Dëkkël : " + K["desc"])}</a>', "",
+          details("En texte · English",
+                  f"**Dëkkël** · [{K['domaine']}](https://{K['domaine']}) — {fr(K['desc'])} " + fr(" ; ".join(K["points"])) + ". " +
+                  fr(" · ".join(K["briques"])) + ".\n\n---\n\n" + K["desc_en"]), ""]
     p += [im("sites", "Sites en ligne"), ""]
     vignettes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
     for i in range(0, len(vignettes), 2):
         p += ["<p>", *vignettes[i:i + 2], "</p>", ""]
     p += [fr(f"**Aussi réalisés, aujourd'hui hors ligne :** {C['hors_ligne']}"), "",
+          fr(f"**Maintenance :** {C['maintenance']}"), "",
           fr(f"**Applications :** {C['applis']}"), "",
           details("En texte · English",
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {fr(s[5])}" for s in C["sites"]) + "\n\n---\n\n" +
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {s[6]}" for s in C["sites"]) +
-                  f"\n\n**Also built, now offline:** {C['hors_ligne']}\n\n**Apps:** {C['applis_en']}"), ""]
-    # Data et projets : le texte complet aussi, pour Google et les IA (les images ne sont pas lues).
+                  f"\n\n**Also built, now offline:** {C['hors_ligne_en']}\n\n**Maintenance:** {C['maintenance_en']}\n\n**Apps:** {C['applis_en']}"), ""]
     for cle, titre_fr in (("data", "Data et IA"), ("projets", "Projets et outils")):
         p += [im(cle, f"{titre_fr} : " + " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), "",
               details("En texte · English",
@@ -643,8 +1125,8 @@ def readme(local: str | None = None) -> str:
     p += [im("contact", "Me joindre"), "", "<p>"]
     p += [f'<a href="{u}">{im("bouton-" + k, lib, "210")}</a>' for k, lib, u, _ in C["contacts"]]
     p += ["</p>", "", fr(" · ".join(f"[{v}]({u})" for _, _, u, v in C["contacts"])), "",
-          "<p><sub>" + fr("Profil fabriqué par un script : images en code, vraies captures des sites, polices Archivo, Geist et Geist Mono. "
-                          "Thème clair et sombre suivant le réglage de GitHub.") + "</sub></p>", ""]
+          "<p><sub>" + fr("Profil fabriqué par un script : images SVG animées, vraies captures des sites et de l'application, polices "
+                          "Archivo, Geist et Geist Mono. Thème clair et sombre suivant le réglage de GitHub.") + "</sub></p>", ""]
     return "\n".join(p)
 
 
@@ -670,7 +1152,7 @@ def apercu(theme: str) -> str:
     return (f'<!doctype html><html lang="fr"><meta charset="utf-8"><title>Aperçu {theme}</title><style>'
             f'body{{background:{fond};color:{texte};font:16px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;margin:0}}'
             f'main{{max-width:880px;margin:32px auto;padding:32px;border:1px solid {bord};border-radius:8px}}'
-            f'img{{max-width:100%;height:auto}}main>img{{display:block;margin:16px 0}}a{{color:#4493f8}}'
+            f'img{{max-width:100%;height:auto}}main>img,main>a>img{{display:block;margin:16px 0}}a{{color:#4493f8}}'
             f'blockquote{{margin:0;padding:0 1em;border-left:.25em solid {bord};color:#9198a1}}details{{margin:8px 0}}'
             f'summary{{cursor:pointer}}p{{margin:0 0 12px}}p a img{{display:inline;vertical-align:top}}</style><main>{"".join(corps)}</main></html>')
 
@@ -685,22 +1167,24 @@ def main():
             "banniere": (banniere(theme), C["banniere"]["alt"]),
             "chiffres": (chiffres(theme), "En chiffres"),
             "services": (services(theme), "Ce que je livre"),
-            "sites": (seul_entete(theme, "03", "sites-en-ligne/", "Sites en ligne",
-                                  "Seize sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
-            "data": (cartes(theme, "04", "data/", "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.",
+            "dekkel": (dekkel(theme), "Dëkkël"),
+            "sites": (seul_entete(theme, "04", "sites-en-ligne/", "Sites en ligne",
+                                  "Dix-neuf sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+            "data": (cartes(theme, "05", "data/", "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.",
                             C["data"]), "Data et IA"),
-            "projets": (cartes(theme, "05", "projets/", "Projets et outils",
+            "projets": (cartes(theme, "06", "projets/", "Projets et outils",
                                "Les outils que je construis pour travailler plus vite, en équipe et pour les clients.", C["projets"]),
                         "Projets et outils"),
             "outils": (outils(theme), "Boîte à outils"),
-            "parcours": (frise(theme, "07", "parcours.md", "Parcours", "Du plus récent au plus ancien.", C["parcours"]), "Parcours"),
-            "formation": (frise(theme, "08", "formation.md", "Formation", "Diplômes et certifications.", C["formation"]), "Formation"),
-            "contact": (seul_entete(theme, "09", "contact.vcf", "Me joindre", "Pour un site, une refonte, un audit SEO ou une formation."), "Me joindre"),
+            "parcours": (frise(theme, "08", "parcours.md", "Parcours", "Du plus récent au plus ancien.", C["parcours"]), "Parcours"),
+            "formation": (frise(theme, "09", "formation.md", "Formation", "Diplômes et certifications.", C["formation"]), "Formation"),
+            "contact": (seul_entete(theme, "10", "contact.vcf", "Me joindre", "Pour un site, une refonte, un audit SEO, des données ou une formation."),
+                        "Me joindre"),
         }
-        for s in C["sites"]:
-            images[f"site-{s[0].replace('.', '-')}"] = (carte_site(theme, s), f"{s[1]} ({s[0]})")
-        for k, lib, _, _ in C["contacts"]:
-            images[f"bouton-{k}"] = (bouton(theme, k, lib), lib)
+        for rang, s in enumerate(C["sites"]):
+            images[f"site-{s[0].replace('.', '-')}"] = (carte_site(theme, s, rang), f"{s[1]} ({s[0]})")
+        for rang, (k, lib, _, _) in enumerate(C["contacts"]):
+            images[f"bouton-{k}"] = (bouton(theme, k, lib, rang), lib)
         for nom, (doc, titre) in images.items():
             (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
         (RACINE / f"apercu-{theme}.html").write_text(apercu(theme), encoding="utf-8", newline="\n")
