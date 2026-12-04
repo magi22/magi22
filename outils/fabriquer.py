@@ -24,7 +24,7 @@ ASSETS = RACINE / "assets"
 POL = Path(__file__).resolve().parent / "polices"
 CAPTURES = Path(__file__).resolve().parent / "captures"
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
-V = "2"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "3"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = " "
 
@@ -191,11 +191,11 @@ CONTENU = {
                  "development and no-code."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("13", "sites en ligne à visiter, plus d'autres livrés depuis 2018", "live websites to visit, plus others shipped since 2018"),
+        ("25", "sites livrés depuis 2018, dont 13 en ligne à visiter ci-dessous", "websites shipped since 2018, 13 of them live below"),
+        ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
+        ("10+", "clients pilotés chez Wiicode : sites, applications métiers, CRM", "clients led at Wiicode: websites, business apps, CRM"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
         ("−30 %", "de temps de livraison, environ, grâce aux outils d'IA dans l'équipe", "delivery time, roughly, thanks to AI tools in the team's workflow"),
-        ("7", "langues sur wiicode.org, dont l'arabe, en thème clair et sombre", "languages on wiicode.org, Arabic included, light and dark themes"),
-        ("4–5", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
     ],
     "services": [
         ("Sites premium en Next.js", "Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.",
@@ -284,8 +284,8 @@ CONTENU = {
     ],
     "parcours": [
         ("2025 – aujourd'hui", "Chef de projet digital", "Wiicode · Dakar",
-         "Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l'agence ; encadrement de 4 à 5 juniors.",
-         "2025 – now", "Digital project lead", "Web projects and business apps for 10+ clients; Lighthouse from 60–70 to 90+; wiicode.org rebuild; agency tooling; mentoring 4–5 juniors."),
+         "Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l'agence ; encadrement de 16 juniors et alternants.",
+         "2025 – now", "Digital project lead", "Web projects and business apps for 10+ clients; Lighthouse from 60–70 to 90+; wiicode.org rebuild; agency tooling; mentoring 16 juniors and interns."),
         ("2024 – 2025", "Développeur web", "Wiicode · Dakar",
          "Maquettes Figma en composants React au pixel près ; temps de chargement réduit d'environ 40 % ; thèmes et plugins WordPress sur mesure.",
          "2024 – 2025", "Web developer", "Pixel-perfect React components from Figma; load time cut by about 40%; custom WordPress themes and plugins."),

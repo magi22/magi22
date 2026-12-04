@@ -1,6 +1,6 @@
 <!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-dark.svg?v=2"><img alt="Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et formateur, chef de projet digital chez Wiicode, à Dakar." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-dark.svg?v=3"><img alt="Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et formateur, chef de projet digital chez Wiicode, à Dakar." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-light.svg?v=3"></picture>
 
 > Je conçois et je livre des sites et des applications web qui tiennent leurs promesses : rapides, lisibles sur mobile, bien référencés. Chez Wiicode, je pilote les projets et j'encadre les plus jeunes ; à côté, je forme étudiants et professionnels au web et au no-code.
 
@@ -11,28 +11,28 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=2"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 13 sites en ligne à visiter, plus d&#x27;autres livrés depuis 2018 ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d&#x27;IA dans l&#x27;équipe ; 7 langues sur wiicode.org, dont l&#x27;arabe, en thème clair et sombre ; 4–5 juniors et alternants encadrés : revue de code, mentorat, ateliers" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=3"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 25 sites livrés depuis 2018, dont 13 en ligne à visiter ci-dessous ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 10+ clients pilotés chez Wiicode : sites, applications métiers, CRM ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d&#x27;IA dans l&#x27;équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=3"></picture>
 
 <details>
 <summary>En texte · English</summary>
 
 - **7+** ans à concevoir et livrer des sites et des applications
-- **13** sites en ligne à visiter, plus d'autres livrés depuis 2018
+- **25** sites livrés depuis 2018, dont 13 en ligne à visiter ci-dessous
+- **16** juniors et alternants encadrés : revue de code, mentorat, ateliers
+- **10+** clients pilotés chez Wiicode : sites, applications métiers, CRM
 - **90+** de score Lighthouse sur les projets clés, contre 60 à 70 au départ
 - **−30 %** de temps de livraison, environ, grâce aux outils d'IA dans l'équipe
-- **7** langues sur wiicode.org, dont l'arabe, en thème clair et sombre
-- **4–5** juniors et alternants encadrés : revue de code, mentorat, ateliers
 
 - **7+** years designing and shipping websites and applications
-- **13** live websites to visit, plus others shipped since 2018
+- **25** websites shipped since 2018, 13 of them live below
+- **16** juniors and interns mentored: code review, coaching, workshops
+- **10+** clients led at Wiicode: websites, business apps, CRM
 - **90+** Lighthouse score on key projects, up from 60–70
 - **−30%** delivery time, roughly, thanks to AI tools in the team's workflow
-- **7** languages on wiicode.org, Arabic included, light and dark themes
-- **4–5** juniors and interns mentored: code review, coaching, workshops
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/services-dark.svg?v=2"><img alt="Ce que je livre : Sites premium en Next.js ; WordPress &amp; WooCommerce ; Référencement Google et IA ; Formation web et no-code" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/services-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/services-dark.svg?v=3"><img alt="Ce que je livre : Sites premium en Next.js ; WordPress &amp; WooCommerce ; Référencement Google et IA ; Formation web et no-code" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/services-light.svg?v=3"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -51,40 +51,40 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-dark.svg?v=2"><img alt="Sites en ligne" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-dark.svg?v=3"><img alt="Sites en ligne" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-light.svg?v=3"></picture>
 
 <p>
-<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-dark.svg?v=2"><img alt="Wiicode (wiicode.org) : Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l&#x27;arabe." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-light.svg?v=2" width="49%"></picture></a>
-<a href="https://aemesn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-dark.svg?v=2"><img alt="AEME (aemesn.com) : Agence de l&#x27;énergie du Sénégal : actualités, textes réglementaires, appels d&#x27;offres, médiathèque." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-light.svg?v=2" width="49%"></picture></a>
+<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-dark.svg?v=3"><img alt="Wiicode (wiicode.org) : Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l&#x27;arabe." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-light.svg?v=3" width="49%"></picture></a>
+<a href="https://aemesn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-dark.svg?v=3"><img alt="AEME (aemesn.com) : Agence de l&#x27;énergie du Sénégal : actualités, textes réglementaires, appels d&#x27;offres, médiathèque." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://cnod-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-dark.svg?v=2"><img alt="CNOD (cnod-sn.com) : Services, actualités et prise de rendez-vous en ligne pour les usagers." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-light.svg?v=2" width="49%"></picture></a>
-<a href="https://ssoophtalmo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-dark.svg?v=2"><img alt="Société Sénégalaise d&#x27;Ophtalmologie (ssoophtalmo.com) : La société savante des ophtalmologistes : l&#x27;association, ses membres, le public." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-light.svg?v=2" width="49%"></picture></a>
+<a href="https://cnod-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-dark.svg?v=3"><img alt="CNOD (cnod-sn.com) : Services, actualités et prise de rendez-vous en ligne pour les usagers." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-light.svg?v=3" width="49%"></picture></a>
+<a href="https://ssoophtalmo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-dark.svg?v=3"><img alt="Société Sénégalaise d&#x27;Ophtalmologie (ssoophtalmo.com) : La société savante des ophtalmologistes : l&#x27;association, ses membres, le public." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://juanines.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-juanines-com-dark.svg?v=2"><img alt="Juanines (juanines.com) : Mode féminine haut de gamme : catalogue, panier et tunnel de commande." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-juanines-com-light.svg?v=2" width="49%"></picture></a>
-<a href="https://afrikati.store"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-afrikati-store-dark.svg?v=2"><img alt="Afrikati (afrikati.store) : Décoration et mobilier africain : catalogue, fiches produits, panier." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-afrikati-store-light.svg?v=2" width="49%"></picture></a>
+<a href="https://juanines.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-juanines-com-dark.svg?v=3"><img alt="Juanines (juanines.com) : Mode féminine haut de gamme : catalogue, panier et tunnel de commande." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-juanines-com-light.svg?v=3" width="49%"></picture></a>
+<a href="https://afrikati.store"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-afrikati-store-dark.svg?v=3"><img alt="Afrikati (afrikati.store) : Décoration et mobilier africain : catalogue, fiches produits, panier." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-afrikati-store-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://wiicar-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-dark.svg?v=2"><img alt="Autolink (wiicar-sn.com) : « Votre lien vers la voiture idéale » : acheteurs et vendeurs de véhicules au Sénégal." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-light.svg?v=2" width="49%"></picture></a>
-<a href="https://mla-consulting.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-dark.svg?v=2"><img alt="MLA Consulting (mla-consulting.org) : Cabinet de conseil à Dakar : domaines d&#x27;expertise et services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-light.svg?v=2" width="49%"></picture></a>
+<a href="https://wiicar-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-dark.svg?v=3"><img alt="Autolink (wiicar-sn.com) : « Votre lien vers la voiture idéale » : acheteurs et vendeurs de véhicules au Sénégal." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-light.svg?v=3" width="49%"></picture></a>
+<a href="https://mla-consulting.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-dark.svg?v=3"><img alt="MLA Consulting (mla-consulting.org) : Cabinet de conseil à Dakar : domaines d&#x27;expertise et services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://birdes.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-dark.svg?v=2"><img alt="Birdes (birdes.org) : Cabinet-conseil : ses activités et ses services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-light.svg?v=2" width="49%"></picture></a>
-<a href="https://faseya.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-dark.svg?v=2"><img alt="Faseya (faseya.com) : Développement logiciel et intelligence artificielle pour les PME." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-light.svg?v=2" width="49%"></picture></a>
+<a href="https://birdes.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-dark.svg?v=3"><img alt="Birdes (birdes.org) : Cabinet-conseil : ses activités et ses services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-light.svg?v=3" width="49%"></picture></a>
+<a href="https://faseya.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-dark.svg?v=3"><img alt="Faseya (faseya.com) : Développement logiciel et intelligence artificielle pour les PME." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://wiishoot.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-dark.svg?v=2"><img alt="Wiishoot (wiishoot.com) : Maison de production audiovisuelle (Film House) : ses réalisations en vitrine." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-light.svg?v=2" width="49%"></picture></a>
-<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=2"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l&#x27;offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=2" width="49%"></picture></a>
+<a href="https://wiishoot.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-dark.svg?v=3"><img alt="Wiishoot (wiishoot.com) : Maison de production audiovisuelle (Film House) : ses réalisations en vitrine." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-light.svg?v=3" width="49%"></picture></a>
+<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=3"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l&#x27;offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://yatouze.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-dark.svg?v=2"><img alt="Yatouze (yatouze.com) : La plateforme de gestion d&#x27;entreprise et sa page de présentation." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-light.svg?v=2" width="49%"></picture></a>
+<a href="https://yatouze.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-dark.svg?v=3"><img alt="Yatouze (yatouze.com) : La plateforme de gestion d&#x27;entreprise et sa page de présentation." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-light.svg?v=3" width="49%"></picture></a>
 </p>
 
 **Aussi réalisés, aujourd'hui hors ligne :** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale.
@@ -134,7 +134,7 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-dark.svg?v=2"><img alt="Boîte à outils : front-end : React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, GSAP, Motion, React Three Fiber ; wordpress : WordPress, WooCommerce, Gutenberg, Elementor, Divi, Bricks, PrestaShop ; back-end : Node.js, PHP, Laravel, MySQL, REST, GraphQL, NextAuth ; mobile : Flutter ; design : Figma, Illustrator, Photoshop, Design system, Accessibilité ; seo : Yoast, RankMath, Schema, Web Vitals, Lighthouse, llms.txt ; no-code : Webflow, Framer, Bubble, Notion, Airtable, Make, Zapier ; data &amp; ia : Python, Streamlit, Playwright, Machine learning, Claude Code, Cursor, Copilot ; déploiement : Git, GitHub Actions, Vercel, Docker, cPanel" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-dark.svg?v=3"><img alt="Boîte à outils : front-end : React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS, GSAP, Motion, React Three Fiber ; wordpress : WordPress, WooCommerce, Gutenberg, Elementor, Divi, Bricks, PrestaShop ; back-end : Node.js, PHP, Laravel, MySQL, REST, GraphQL, NextAuth ; mobile : Flutter ; design : Figma, Illustrator, Photoshop, Design system, Accessibilité ; seo : Yoast, RankMath, Schema, Web Vitals, Lighthouse, llms.txt ; no-code : Webflow, Framer, Bubble, Notion, Airtable, Make, Zapier ; data &amp; ia : Python, Streamlit, Playwright, Machine learning, Claude Code, Cursor, Copilot ; déploiement : Git, GitHub Actions, Vercel, Docker, cPanel" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/outils-light.svg?v=3"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -151,12 +151,12 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/parcours-dark.svg?v=2"><img alt="Parcours, du plus récent au plus ancien" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/parcours-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/parcours-dark.svg?v=3"><img alt="Parcours, du plus récent au plus ancien" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/parcours-light.svg?v=3"></picture>
 
 <details>
 <summary>En texte · English</summary>
 
-- **2025 – aujourd'hui** · Chef de projet digital, Wiicode · Dakar — Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l'agence ; encadrement de 4 à 5 juniors.
+- **2025 – aujourd'hui** · Chef de projet digital, Wiicode · Dakar — Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l'agence ; encadrement de 16 juniors et alternants.
 - **2024 – 2025** · Développeur web, Wiicode · Dakar — Maquettes Figma en composants React au pixel près ; temps de chargement réduit d'environ 40 % ; thèmes et plugins WordPress sur mesure.
 - **2022 – 2024** · Développeur web, Faseya Pro · Paris, en télétravail — Plus de 10 plateformes et sites pour des clients européens et africains : intégration, UX, mise en ligne, maintenance.
 - **2019 – aujourd'hui** · Formateur WordPress et no-code, Indépendant · Dakar — Étudiants, freelances, porteurs de projet : sites WordPress, boutiques WooCommerce, Webflow, Framer, Bubble ; pédagogie par projet.
@@ -164,7 +164,7 @@
 
 ---
 
-- **2025 – now** · Digital project lead, Wiicode · Dakar — Web projects and business apps for 10+ clients; Lighthouse from 60–70 to 90+; wiicode.org rebuild; agency tooling; mentoring 4–5 juniors.
+- **2025 – now** · Digital project lead, Wiicode · Dakar — Web projects and business apps for 10+ clients; Lighthouse from 60–70 to 90+; wiicode.org rebuild; agency tooling; mentoring 16 juniors and interns.
 - **2024 – 2025** · Web developer, Wiicode · Dakar — Pixel-perfect React components from Figma; load time cut by about 40%; custom WordPress themes and plugins.
 - **2022 – 2024** · Web developer (remote), Faseya Pro · Paris, en télétravail — 10+ platforms and websites for European and African clients: build, UX, launch, maintenance.
 - **2019 – now** · WordPress and no-code trainer, Indépendant · Dakar — Students, freelancers, founders: WordPress sites, WooCommerce stores, Webflow, Framer, Bubble; project-based teaching.
@@ -172,7 +172,7 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/formation-dark.svg?v=2"><img alt="Formation" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/formation-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/formation-dark.svg?v=3"><img alt="Formation" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/formation-light.svg?v=3"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -193,13 +193,13 @@
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/contact-dark.svg?v=2"><img alt="Me joindre" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/contact-light.svg?v=2"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/contact-dark.svg?v=3"><img alt="Me joindre" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/contact-light.svg?v=3"></picture>
 
 <p>
-<a href="https://www.linkedin.com/in/phlorisse"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-linkedin-dark.svg?v=2"><img alt="LinkedIn" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-linkedin-light.svg?v=2" width="210"></picture></a>
-<a href="mailto:magiphlorisse@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-email-dark.svg?v=2"><img alt="E-mail" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-email-light.svg?v=2" width="210"></picture></a>
-<a href="https://wa.me/221785421733"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-whatsapp-dark.svg?v=2"><img alt="WhatsApp" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-whatsapp-light.svg?v=2" width="210"></picture></a>
-<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-site-dark.svg?v=2"><img alt="wiicode.org" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-site-light.svg?v=2" width="210"></picture></a>
+<a href="https://www.linkedin.com/in/phlorisse"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-linkedin-dark.svg?v=3"><img alt="LinkedIn" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-linkedin-light.svg?v=3" width="210"></picture></a>
+<a href="mailto:magiphlorisse@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-email-dark.svg?v=3"><img alt="E-mail" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-email-light.svg?v=3" width="210"></picture></a>
+<a href="https://wa.me/221785421733"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-whatsapp-dark.svg?v=3"><img alt="WhatsApp" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-whatsapp-light.svg?v=3" width="210"></picture></a>
+<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-site-dark.svg?v=3"><img alt="wiicode.org" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bouton-site-light.svg?v=3" width="210"></picture></a>
 </p>
 
 [linkedin.com/in/phlorisse](https://www.linkedin.com/in/phlorisse) · [magiphlorisse@gmail.com](mailto:magiphlorisse@gmail.com) · [+221 78 542 17 33](https://wa.me/221785421733) · [wiicode.org](https://wiicode.org)
