@@ -103,7 +103,7 @@ async function appareils() {
   });
 
   anim.push((p) => {
-    const a = 0.5 + 0.3 * Math.sin(TAU * p), e = 0.36 + 0.05 * Math.sin(TAU * p + 0.7), r = 10.2;
+    const a = 0.5 + 0.3 * Math.sin(TAU * p), e = 0.36 + 0.05 * Math.sin(TAU * p + 0.7), r = 11.4;
     camera.position.set(Math.sin(a) * Math.cos(e) * r, 0.75 + Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r);
     camera.lookAt(-0.1, 0.85, 0);
   });
