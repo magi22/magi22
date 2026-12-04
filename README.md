@@ -239,26 +239,28 @@ Sixteen party games in one Android app, for 2 to 20 players: one tablet passed a
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/data-dark.svg?v=11"><img alt="Data et IA : Attrition client (Python · Streamlit) ; Santé des batteries (Python · deep learning) ; Données bancaires (Python) ; Tableaux de bord interactifs (Next.js · React) ; Chatbot de service client (LangChain · Groq · Streamlit) ; Annuaire des promoteurs immobiliers (Python · Playwright)" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/data-light.svg?v=11"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/data-dark.svg?v=11"><img alt="Data et IA : Attrition client (Python · Streamlit) ; Santé des batteries (Python · deep learning) ; Données bancaires (Python · Dash) ; Tableaux de bord interactifs (Next.js · React) ; Chatbot de service client (LangChain · Groq · Streamlit) ; Annuaire des promoteurs immobiliers (Python · Playwright) ; E-Cantine (Python · Streamlit · Plotly)" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/data-light.svg?v=11"></picture>
 
 <details>
 <summary>En texte · English</summary>
 
 - **Attrition client** · Python · Streamlit — Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.
 - **Santé des batteries** · Python · deep learning — Prédiction de l'état de santé de batteries à partir de leurs mesures.
-- **Données bancaires** · Python — Analyse et visualisation de données du secteur bancaire sénégalais.
+- **Données bancaires** · Python · Dash — Analyse et visualisation de données du secteur bancaire sénégalais.
 - **Tableaux de bord interactifs** · Next.js · React — Projet de fin d'études du Master Big Data : visualisation de données en Next.js et React.
 - **Chatbot de service client** · LangChain · Groq · Streamlit — Assistant de service client pour un opérateur télécom sénégalais.
 - **Annuaire des promoteurs immobiliers** · Python · Playwright — Promoteurs de 10 pays collectés, classés et illustrés, livrés en Excel et en PDF.
+- **E-Cantine** · Python · Streamlit · Plotly — Le business plan d'une plateforme de repas à Dakar : 5 ans simulés, 3 scénarios et 1 000 tirages Monte Carlo, dans un tableau de bord.
 
 ---
 
 - **Customer churn** · Python · Streamlit — A neural network predicts which customers will leave; results shown in a Streamlit app.
 - **Battery health** · Python · deep learning — Predicting the state of health of batteries from their measurements.
-- **Banking data** · Python — Analysis and visualisation of Senegal's banking sector data.
+- **Banking data** · Python · Dash — Analysis and visualisation of Senegal's banking sector data.
 - **Interactive dashboards** · Next.js · React — Big Data master's final project: data visualisation in Next.js and React.
 - **Customer service chatbot** · LangChain · Groq · Streamlit — Customer service assistant for a Senegalese telecom operator.
 - **Real estate developers directory** · Python · Playwright — Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF.
+- **E-Cantine** · Python · Streamlit · Plotly — Business plan of a meal platform in Dakar: 5 years simulated, 3 scenarios and 1,000 Monte Carlo draws, in a dashboard.
 
 </details>
 

@@ -344,6 +344,16 @@ def logo(d: Doc, nom: str, x: float, y: float, taille: float = 24, couleur: str 
 
 # ------------------------------------------------------------------ mini-animations des cartes (boîte 130 × 78)
 def illus(d: Doc, nom: str, x: float, y: float):
+    if nom.startswith("photo:"):  # une vraie capture de l'appli, recadrée, avec un lent mouvement de caméra
+        b64, _, _ = jpeg(CAPTURES / "projets" / f"{nom[6:]}.jpg", 320, 80)
+        cid = d.uid("ph")
+        d.defs.append(f'<clipPath id="{cid}"><rect x="{x:.1f}" y="{y:.1f}" width="130" height="78" rx="10"/></clipPath>')
+        pan = d.anim(kf(("0%,100%", "transform:translate(0px,0px) scale(1)"), ("50%", "transform:translate(-7px,-4px) scale(1.07)")), 14)
+        d.add(f'<g clip-path="url(#{cid})"><rect x="{x:.1f}" y="{y:.1f}" width="130" height="78" fill="{d.c("card2")}"/>'
+              f'<image href="data:image/jpeg;base64,{b64}" x="{x:.1f}" y="{y:.1f}" width="130" height="78" preserveAspectRatio="xMidYMid slice" '
+              f'class="{pan}" style="transform-origin:{x + 65:.0f}px {y + 39:.0f}px"/></g>'
+              f'<rect x="{x:.1f}" y="{y:.1f}" width="130" height="78" rx="10" fill="none" stroke="{d.c("line")}"/>')
+        return
     A, AB, L, C2, I2 = d.c("acc"), d.c("accbg"), d.c("line"), d.c("card2"), d.c("ink2")
     d.add(f'<g transform="translate({x:.1f} {y:.1f})">')
     d.add(f'<rect x="0" y="0" width="130" height="78" rx="10" fill="{C2}" stroke="{L}"/>')
@@ -706,17 +716,20 @@ CONTENU = {
     # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais, illustration) — le métier de Data Analyst
     "data": [
         ("PRÉDICTION", "Attrition client", "Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.",
-         "Python · Streamlit", "Customer churn", "A neural network predicts which customers will leave; results shown in a Streamlit app.", "roc"),
+         "Python · Streamlit", "Customer churn", "A neural network predicts which customers will leave; results shown in a Streamlit app.", "photo:churn"),
         ("DEEP LEARNING", "Santé des batteries", "Prédiction de l'état de santé de batteries à partir de leurs mesures.",
-         "Python · deep learning", "Battery health", "Predicting the state of health of batteries from their measurements.", "batterie"),
+         "Python · deep learning", "Battery health", "Predicting the state of health of batteries from their measurements.", "photo:batteries"),
         ("VISUALISATION", "Données bancaires", "Analyse et visualisation de données du secteur bancaire sénégalais.",
-         "Python", "Banking data", "Analysis and visualisation of Senegal's banking sector data.", "barres"),
+         "Python · Dash", "Banking data", "Analysis and visualisation of Senegal's banking sector data.", "photo:banques"),
         ("TABLEAUX DE BORD", "Tableaux de bord interactifs", "Projet de fin d'études du Master Big Data : visualisation de données en Next.js et React.",
          "Next.js · React", "Interactive dashboards", "Big Data master's final project: data visualisation in Next.js and React.", "kpi"),
         ("IA", "Chatbot de service client", "Assistant de service client pour un opérateur télécom sénégalais.",
-         "LangChain · Groq · Streamlit", "Customer service chatbot", "Customer service assistant for a Senegalese telecom operator.", "chat"),
+         "LangChain · Groq · Streamlit", "Customer service chatbot", "Customer service assistant for a Senegalese telecom operator.", "photo:yas"),
         ("COLLECTE", "Annuaire des promoteurs immobiliers", "Promoteurs de 10 pays collectés, classés et illustrés, livrés en Excel et en PDF.",
          "Python · Playwright", "Real estate developers directory", "Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF.", "carte"),
+        ("SIMULATION", "E-Cantine", "Le business plan d'une plateforme de repas à Dakar : 5 ans simulés, 3 scénarios et 1 000 tirages Monte Carlo, dans un tableau de bord.",
+         "Python · Streamlit · Plotly", "E-Cantine", "Business plan of a meal platform in Dakar: 5 years simulated, 3 scenarios and 1,000 Monte Carlo draws, in a dashboard.",
+         "photo:ecantine"),
     ],
     # Projets et outils construits pour le travail (dépôts privés : aucun lien publié)
     "projets": [
@@ -729,11 +742,11 @@ CONTENU = {
         ("MÉTHODE", "Wiicode Atelier", "Méthode et modèle de site premium : un nouveau site client prêt en une commande.",
          "Next.js · Tailwind · GSAP", "Wiicode Atelier", "Method and premium website template: a new client site ready in one command.", "blocs"),
         ("PRODUIT", "Sargal", "Page de présentation du CRM SaaS multi-entreprises de Wiicode, en 3D.",
-         "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D.", "kanban"),
+         "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D.", "photo:sargal"),
         ("PROSPECTION", "Mailing", "Boîte à outils de prospection conforme : modèles d'e-mails, formules de vente, règles de la loi sénégalaise.",
          "Python", "Mailing", "Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules.", "mail"),
         ("JEU MOBILE", "Boum Party", "Seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone : La Mèche, L'Intrus, Dégaine, Pleine Lune…",
-         "Flutter · Wi-Fi local", "Boum Party", "Sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…", "bombe"),
+         "Flutter · Wi-Fi local", "Boum Party", "Sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…", "photo:boum"),
         ("CODE", "Ce CV", "Généré par un script Python : images SVG animées, vraies captures des sites, thème clair et sombre.",
          "Python · SVG · Playwright", "This CV", "Generated by a Python script: animated SVG images, real site screenshots, light and dark themes.", "code"),
     ],
