@@ -14,6 +14,8 @@ V6 (4 décembre 2026) : couverture calme avec le portrait (seul le téléphone b
 V7 (même soir) : le haut se lit comme une lettre (« Bonjour », À propos, En ce moment, devise) ; « Mon établi » pour le
 mur de logos ; carte d'activité retirée pour l'instant. V8 : un avatar de Phlorisse dessiné en code (il cligne des yeux,
 fait coucou, joue à Boum Party) remplace les gravures ; « En ce moment » parle de Radar, Scrapping et Boum Party.
+V9 : à la place des avatars, deux chefs-d'œuvre du domaine public passés au numérique (outils/oeuvres/) : La Création
+d'Adam, dont la main de Dieu devient pixels, et La Grande Vague, qui se change en données.
 Polices sous licence OFL (outils/polices/, hors git) ; chaque SVG embarque seulement les lettres qu'il utilise.
 Logos : outils/logos.json, copiés de simple-icons (CC0). Portrait : outils/portrait.jpg, tiré du CV de Phlorisse.
 Captures : outils/captures.py (Playwright). Contenu tiré du CV de Phlorisse et de ses projets : rien d'inventé.
@@ -21,6 +23,7 @@ Captures : outils/captures.py (Playwright). Contenu tiré du CV de Phlorisse et 
 import base64
 import io
 import json
+import random
 import re
 from html import escape
 from pathlib import Path
@@ -29,7 +32,7 @@ import numpy as np
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
-from PIL import Image
+from PIL import Image, ImageDraw, ImageOps
 
 RACINE = Path(__file__).resolve().parent.parent
 ASSETS = RACINE / "assets"
@@ -40,7 +43,7 @@ RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 DIRECT = "https://cv-en-direct.vercel.app/api/"  # horloge et activité, servies en direct (dossier direct/)
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
 PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "8"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "9"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -490,115 +493,42 @@ def illus(d: Doc, nom: str, x: float, y: float):
     d.add("</g>")
 
 
-# ------------------------------------------------------------------ l'avatar de Phlorisse (dessiné en code)
-PEAU, PEAU2, CHEVEUX, TRAIT, PULL, PULL2 = "#7A4A33", "#5F3725", "#1C1512", "#1A1F29", "#D7DBE1", "#B9C1CC"
+# ------------------------------------------------------------------ chefs-d'œuvre passés au numérique
+OEUVRES = Path(__file__).resolve().parent / "oeuvres"  # recadrages d'œuvres du domaine public (Wikimedia Commons)
 
 
-def avatar(d: Doc, regard: float = 0.0):
-    """Phlorisse en dessin (d'après son portrait : peau brune, cheveux courts, bouc, pull gris), dessiné dans une boîte de
-    400 × 400 ; le buste occupe le bas. Les yeux clignent ; regard décale les pupilles vers le bas (il regarde son téléphone)."""
-    T = f'stroke="{TRAIT}" stroke-width="3" stroke-linejoin="round"'
-    d.add(f'<path d="M182 226 L182 268 Q200 278 218 268 L218 226 Z" fill="{PEAU2}" {T}/>'
-          f'<path d="M92 400 C96 330 120 292 172 272 Q200 292 228 272 C280 292 304 330 308 400 Z" fill="{PULL}" {T}/>'
-          f'<path d="M170 271 Q200 297 230 271" fill="none" {T}/><path d="M177 275 Q200 290 223 275" fill="none" stroke="{PULL2}" stroke-width="2.5"/>')
-    for cx in (141, 259):
-        d.add(f'<ellipse cx="{cx}" cy="172" rx="11" ry="17" fill="{PEAU}" {T}/>'
-              f'<path d="M{cx + (4 if cx < 200 else -4)} 164 q{-6 if cx < 200 else 6} 8 0 16" fill="none" stroke="{PEAU2}" stroke-width="3" stroke-linecap="round"/>')
-    d.add(f'<path d="M200 96 C241 96 262 125 261 164 C260 204 236 240 200 243 C164 240 140 204 139 164 C138 125 159 96 200 96 Z" fill="{PEAU}" {T}/>'
-          f'<path d="M139 158 C136 116 162 86 200 86 C238 86 264 116 261 158 C255 136 244 124 230 119 C212 113 188 113 170 119 C156 124 145 136 139 158 Z" '
-          f'fill="{CHEVEUX}" {T}/>')
-    for x1, x2, x3 in ((162, 176, 190), (210, 224, 238)):
-        d.add(f'<path d="M{x1} {148 if x1 < 200 else 145} Q{x2} 139 {x3} {145 if x1 < 200 else 148}" fill="none" stroke="{CHEVEUX}" stroke-width="5.5" stroke-linecap="round"/>')
-    cligne = d.anim(kf(("0%,92%,100%", "transform:scaleY(1)"), ("95%", "transform:scaleY(.1)")), 4.6, 0, "ease-in-out", "center")
-    d.add(f'<g class="{cligne}">')
-    for cx in (177, 223):
-        d.add(f'<ellipse cx="{cx}" cy="164" rx="5.6" ry="6.8" fill="{TRAIT}"/><circle cx="{cx + 1.8}" cy="{161.5 + regard}" r="1.8" fill="#fff"/>')
-    d.add("</g>")
-    d.add(f'<ellipse cx="162" cy="193" rx="9" ry="5" fill="#B0684A" opacity=".45"/><ellipse cx="238" cy="193" rx="9" ry="5" fill="#B0684A" opacity=".45"/>'
-          f'<path d="M196 172 Q191 186 194 191 Q200 196 207 191" fill="none" stroke="{TRAIT}" stroke-width="2.6" stroke-linecap="round"/>'
-          f'<path d="M187 202 Q200 196 213 202" fill="none" stroke="{CHEVEUX}" stroke-width="4" stroke-linecap="round"/>'
-          f'<path d="M184 207 Q200 225 216 207 Q200 213 184 207 Z" fill="#3B1D18" stroke="{TRAIT}" stroke-width="2.4" stroke-linejoin="round"/>'
-          f'<path d="M188 209.5 Q200 214 212 209.5 L210.5 212.5 Q200 216.5 189.5 212.5 Z" fill="#fff"/>'
-          f'<path d="M190 223 Q200 230 210 223 L208 236 Q200 243 192 236 Z" fill="{CHEVEUX}"/>')
+def numeriser(chemin: Path, frontiere, bloc: int, graine: int, taille=(640, 512)) -> bytes:
+    """Un chef-d'œuvre qui passe au numérique : au-delà d'une frontière irrégulière, la peinture devient des pixels
+    (couleurs réduites, fin quadrillage), avec quelques blocs bleus comme des données. frontiere(x, y, hasard) -> bool,
+    x et y entre 0 et 1. Hasard à graine fixe : la même image à chaque génération."""
+    im = ImageOps.fit(Image.open(chemin).convert("RGB"), taille, Image.LANCZOS)
+    W, H = taille
+    nx, ny = W // bloc + 1, H // bloc + 1
+    petit = im.resize((nx, ny), Image.BOX).quantize(48, method=Image.Quantize.MEDIANCUT).convert("RGB")
+    d = ImageDraw.Draw(im)
+    hasard = random.Random(graine)
+    for j in range(ny):
+        for i in range(nx):
+            x, y = i * bloc, j * bloc
+            if not frontiere((x + bloc / 2) / W, (y + bloc / 2) / H, hasard):
+                continue
+            c = (46, 94, 158) if hasard.random() < .018 else petit.getpixel((i, j))
+            d.rectangle((x, y, x + bloc - 1, y + bloc - 1), fill=c)
+            ombre = tuple(max(0, v - 22) for v in c)
+            d.line((x, y + bloc - 1, x + bloc - 1, y + bloc - 1), fill=ombre)
+            d.line((x + bloc - 1, y, x + bloc - 1, y + bloc - 1), fill=ombre)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=84, optimize=True, progressive=True)
+    return b.getvalue()
 
 
-def main_qui_salue(d: Doc):
-    """L'avant-bras levé qui fait coucou, avec deux traits de mouvement."""
-    T = f'stroke="{TRAIT}" stroke-width="3" stroke-linejoin="round"'
-    coucou = d.anim(kf(("0%,40%,100%", "transform:rotate(0)"), ("50%", "transform:rotate(-14deg)"), ("60%", "transform:rotate(9deg)"),
-                       ("70%", "transform:rotate(-12deg)"), ("80%", "transform:rotate(6deg)"), ("90%", "transform:rotate(0)")),
-                    4, 0, "ease-in-out", "26% 98%")
-    d.add(f'<g class="{coucou}"><path d="M258 342 L288 238 L324 248 L300 350 Z" fill="{PULL}" {T}/>'
-          f'<path d="M285 246 L322 256" stroke="{PULL2}" stroke-width="3"/>')
-    for i, h in enumerate((27, 31, 30, 24)):
-        d.add(f'<rect x="{293 + i * 9.5}" y="{205 - h}" width="9" height="{h + 12}" rx="4.5" fill="{PEAU}" {T}/>')
-    d.add(f'<rect x="279" y="206" width="22" height="10" rx="5" fill="{PEAU}" {T} transform="rotate(-38 290 211)"/>'
-          f'<path d="M290 200 Q289 238 307 240 Q329 240 333 214 L333 198 Z" fill="{PEAU}" {T}/></g>')
-    traits = d.anim(kf(("0%,42%,92%,100%", "opacity:0"), ("52%,82%", "opacity:1")), 4)
-    d.add(f'<g class="{traits}" fill="none" stroke="{TRAIT}" stroke-width="3" stroke-linecap="round">'
-          f'<path d="M344 170 q10 12 6 28"/><path d="M356 160 q14 18 8 42"/></g>')
-
-
-def avatar_apropos(theme: str) -> Doc:
-    d = Doc(400, theme, 400)
-    d.r(0.5, 0.5, 399, 399, rx=24, fill="accbg", stroke="line")
-    cid = d.uid("av")
-    d.defs.append(f'<clipPath id="{cid}"><rect x="1" y="1" width="398" height="398" rx="23"/></clipPath>')
-    d.add(f'<g clip-path="url(#{cid})"><circle cx="200" cy="262" r="150" fill="{d.c("lueur")}"/>')
-    avatar(d)
-    main_qui_salue(d)
-    d.add("</g>")
-    d.add(f'<path d="M36 46 h138 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-74 l-22 20 l4 -20 h-46 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18 z" '
-          f'fill="{d.c("card2")}" stroke="{TRAIT}" stroke-width="3" stroke-linejoin="round"/>')
-    d.t(105, 89, "Salut !", "titre", 26, "ink", a="middle")
-    return d
-
-
-def avatar_maintenant(theme: str) -> Doc:
-    """Il joue à Boum Party sur son téléphone pendant que Radar balaie et que Scrapping remplit son tableau."""
-    d = Doc(400, theme, 400)
-    d.r(0.5, 0.5, 399, 399, rx=24, fill="accbg", stroke="line")
-    cid = d.uid("av")
-    d.defs.append(f'<clipPath id="{cid}"><rect x="1" y="1" width="398" height="398" rx="23"/></clipPath>')
-    d.add(f'<g clip-path="url(#{cid})"><circle cx="200" cy="272" r="140" fill="{d.c("lueur")}"/>')
-    # Radar, en haut à gauche
-    d.r(16, 18, 124, 118, rx=14, fill="card2", stroke=TRAIT, extra=' stroke-width="2.5"')
-    d.t(28, 38, "RADAR", "mono", 10.5, "acc", ls=1.2)
-    for r_ in (14, 26, 38):
-        d.add(f'<circle cx="78" cy="92" r="{r_}" fill="none" stroke="{d.c("line")}" stroke-width="1.5"/>')
-    tour = d.anim(kf(("0%", "transform:rotate(0)"), ("100%", "transform:rotate(360deg)")), 3, 0, "linear")
-    d.add(f'<g class="{tour}" style="transform-origin:78px 92px"><path d="M78 92 L116 92 A38 38 0 0 0 104.9 65.1 Z" fill="{d.c("acc")}" opacity=".35"/>'
-          f'<line x1="78" y1="92" x2="116" y2="92" stroke="{d.c("acc")}" stroke-width="2.5"/></g>')
-    for i, (bx, by) in enumerate([(98, 76), (62, 110), (100, 112)]):
-        b = d.anim(kf(("0%,100%", "opacity:.25"), ("50%", "opacity:1")), 3, i * .9)
-        d.add(f'<circle cx="{bx}" cy="{by}" r="4" fill="{d.c("orange")}" class="{b}"/>')
-    # Scrapping, en haut à droite : les lignes du tableau se remplissent
-    d.r(260, 18, 124, 118, rx=14, fill="card2", stroke=TRAIT, extra=' stroke-width="2.5"')
-    d.t(272, 38, "SCRAPPING", "mono", 10.5, "acc", ls=1.2)
-    for i in range(5):
-        y = 52 + i * 15
-        d.add(f'<rect x="272" y="{y}" width="100" height="9" rx="3" fill="{d.c("chip")}"/>')
-        a = d.anim(kf(("0%", "transform:scaleX(0)"), (f"{8 + i * 12}%,86%", "transform:scaleX(1)"), ("100%", "transform:scaleX(0)")), 6, 0, "ease-out", "left")
-        d.add(f'<rect x="272" y="{y}" width="{100 - (i % 3) * 18}" height="9" rx="3" fill="{d.c("acc") if i % 2 == 0 else d.c("accbg")}" class="{a}"/>')
-    # lui, qui regarde son téléphone
-    d.add('<g transform="translate(200 400) scale(.86) translate(-200 -400)">')
-    avatar(d, regard=3)
-    d.add("</g>")
-    # le téléphone et la bombe de Tic Tac Boum, tenus à deux mains
-    d.add(f'<rect x="164" y="302" width="72" height="112" rx="13" fill="#151B24" stroke="{TRAIT}" stroke-width="3"/>'
-          f'<rect x="170" y="310" width="60" height="96" rx="8" fill="{d.c("orange")}"/>')
-    tremble = d.anim(kf(("0%,100%", "transform:rotate(-5deg)"), ("50%", "transform:rotate(5deg)")), .4, 0, "ease-in-out", "center")
-    d.add(f'<g class="{tremble}"><circle cx="200" cy="350" r="15" fill="#151B24"/><rect x="194" y="331" width="12" height="7" rx="2" fill="#151B24"/>'
-          f'<path d="M200 331 q5 -10 15 -8" fill="none" stroke="#151B24" stroke-width="2.5"/></g>')
-    etincelle = d.anim(kf(("0%,100%", "transform:scale(.6);opacity:.6"), ("50%", "transform:scale(1.3);opacity:1")), .5, 0, "ease-in-out", "center")
-    d.add(f'<circle cx="216" cy="322" r="4.5" fill="#FFE08A" class="{etincelle}"/>')
-    T = f'stroke="{TRAIT}" stroke-width="3" stroke-linejoin="round"'
-    d.add(f'<path d="M140 400 C142 372 150 356 166 352 C176 350 180 362 176 374 L170 400 Z" fill="{PEAU}" {T}/>'
-          f'<path d="M260 400 C258 372 250 356 234 352 C224 350 220 362 224 374 L230 400 Z" fill="{PEAU}" {T}/>'
-          f'<rect x="163" y="338" width="16" height="11" rx="5.5" fill="{PEAU}" {T} transform="rotate(-20 171 343)"/>'
-          f'<rect x="221" y="338" width="16" height="11" rx="5.5" fill="{PEAU}" {T} transform="rotate(20 229 343)"/>')
-    d.add("</g>")
-    return d
+def oeuvres_numeriques():
+    """La Création d'Adam : la main de Dieu devient pixels à partir de l'écart entre les doigts. La Grande Vague : la vague
+    se change en données, le long d'une frontière en biais."""
+    (ASSETS / "oeuvre-adam.jpg").write_bytes(
+        numeriser(OEUVRES / "creation-adam.jpg", lambda x, y, h: x > .47 + (h.random() - .5) * .10, 12, 7))
+    (ASSETS / "oeuvre-vague.jpg").write_bytes(
+        numeriser(OEUVRES / "grande-vague.jpg", lambda x, y, h: x > .50 + (y - .5) * .35 + (h.random() - .5) * .12, 14, 3))
 
 
 # ------------------------------------------------------------------ contenu (FR d'abord, EN dans les blocs dépliants)
@@ -1316,18 +1246,19 @@ def readme(local: str | None = None) -> str:
         img = im(nom_badge(etiq), f"{noms.get(etiq, etiq.capitalize())} : {val}")
         badges.append(f'<a href="{lien}">{img}</a>' if lien else img)
     p += ["<p>", *badges, "</p>", ""]
-    # le haut se lit comme une lettre : du vrai texte à côté de l'avatar dessiné (le reste du CV est en images)
+    # le haut se lit comme une lettre : du vrai texte à côté de deux chefs-d'œuvre passés au numérique
+    oeuvre = lambda n, a: f'<img src="{f"assets/{n}.jpg" if local else f"{RAW}{n}.jpg?v={V}"}" alt="{escape(a)}" width="100%">'  # noqa: E731
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
     p += ['<h2 align="center">Bonjour 👋 je suis Phlorisse</h2>', "", "### À propos", "",
           "<table><tr>",
-          f'<td width="36%">{im("avatar-apropos", "Phlorisse en dessin, qui fait coucou : « Salut ! »", "100%")}</td>',
+          f'<td width="36%">{oeuvre("oeuvre-adam", "La Création d’Adam (Michel-Ange, vers 1512), version informatique : la main de Dieu se change en pixels")}</td>',
           "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
           "</tr></table>", "", details("English version", f"> {C['intro_en']}"), ""]
     p += [im("pile", "Mon établi : " + ", ".join(NOMS_PILE.get(s, LOGOS[s]["titre"]) for s in C["pile"])), ""]
     lien = lambda nom, url: f'<a href="{url}">{nom}</a>' if url else nom  # noqa: E731
     p += ["### En ce moment", "", "<table><tr>",
           "<td><ul>" + "".join(f"<li><b>{lien(n, u)}</b> — {fr(t)}</li>" for n, u, t, _ in C["maintenant"]) + "</ul></td>",
-          f'<td width="36%">{im("avatar-maintenant", "Phlorisse en dessin, qui joue à Boum Party pendant que Radar balaie et que Scrapping remplit son tableau", "100%")}</td>',
+          f'<td width="36%">{oeuvre("oeuvre-vague", "La Grande Vague de Kanagawa (Hokusai, vers 1831), version informatique : la vague se change en données")}</td>',
           "</tr></table>", "", f"> {fr(C['devise'])}", "",
           details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), ""]
     p += [im("chiffres", "En chiffres : " + " ; ".join(f"{n} {t}" for n, t, _ in C["chiffres"])), "",
@@ -1371,9 +1302,10 @@ def readme(local: str | None = None) -> str:
     p += [im("contact", "Me joindre"), "", "<p>"]
     p += [f'<a href="{u}">{im("bouton-" + k, lib, "24%")}</a>' for k, lib, u, _ in C["contacts"]]
     p += ["</p>", "", fr(" · ".join(f"[{v}]({u})" for _, _, u, v in C["contacts"])), "",
-          "<p><sub>" + fr("Profil fabriqué par un script : images SVG animées, avatar dessiné en code, vraies captures des sites et de "
-                          "l'application, horloge servie en direct, logos de simple-icons, polices Archivo, Geist et Geist Mono. Thème "
-                          "clair et sombre suivant le réglage de GitHub.")
+          "<p><sub>" + fr("Profil fabriqué par un script : images SVG animées, vraies captures des sites et de "
+                          "l'application, La Création d'Adam (Michel-Ange) et La Grande Vague (Hokusai) passées au numérique (domaine "
+                          "public, Wikimedia Commons), horloge servie en direct, logos de simple-icons, polices Archivo, Geist et "
+                          "Geist Mono. Thème clair et sombre suivant le réglage de GitHub.")
           + "</sub></p>", ""]
     return "\n".join(p)
 
@@ -1438,11 +1370,10 @@ def main():
         for etiq, val, coul, ico, _ in C["badges"]:
             images[nom_badge(etiq)] = (badge(theme, etiq, val, coul, ico), f"{etiq} : {val}")
         images["pile"] = (pile(theme), "Mon établi")
-        images["avatar-apropos"] = (avatar_apropos(theme), "Phlorisse en dessin, qui fait coucou")
-        images["avatar-maintenant"] = (avatar_maintenant(theme), "Phlorisse en dessin, qui joue à Boum Party pendant que Radar et Scrapping travaillent")
         for nom, (doc, titre) in images.items():
             (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
         (RACINE / f"apercu-{theme}.html").write_text(apercu(theme), encoding="utf-8", newline="\n")
+    oeuvres_numeriques()
     (RACINE / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
     polices_direct()
     tailles = sorted((p.stat().st_size // 1024, p.name) for p in ASSETS.glob("*.svg"))
