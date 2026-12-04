@@ -24,7 +24,7 @@ ASSETS = RACINE / "assets"
 POL = Path(__file__).resolve().parent / "polices"
 CAPTURES = Path(__file__).resolve().parent / "captures"
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
-V = "3"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "4"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = " "
 
@@ -178,20 +178,24 @@ NOM = ("Mario-Giovani", "ADUAYI-AKUE")
 CONTENU = {
     "banniere": {
         "kicker": "PHLORISSE · DAKAR, SÉNÉGAL",
-        "role": "Développeur Front-End & formateur",
-        "poste": "Chef de projet digital chez Wiicode",
-        "phrase": "Des sites qui chargent vite, se lisent bien sur mobile et se trouvent sur Google ; et j'apprends aux autres à les construire.",
-        "alt": "Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et formateur, chef de projet digital chez Wiicode, à Dakar.",
+        "role": "Développeur Front-End & Data Analyst",
+        "poste": "Formateur · chef de projet digital chez Wiicode",
+        "phrase": "Des sites rapides, bien référencés, et des données qui aident à décider ; et j'apprends aux autres à les construire.",
+        "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
+                "chez Wiicode, à Dakar (Sénégal)."),
     },
-    "intro": ("Je conçois et je livre des sites et des applications web qui tiennent leurs promesses : rapides, lisibles sur mobile, "
-              "bien référencés. Chez Wiicode, je pilote les projets et j'encadre les plus jeunes ; à côté, je forme étudiants et "
-              "professionnels au web et au no-code."),
-    "intro_en": ("I design and ship websites and web apps that keep their promises: fast, readable on mobile, easy to find on Google. "
-                 "At Wiicode I lead the projects and mentor the juniors; on the side, I train students and professionals in web "
-                 "development and no-code."),
+    # Le nom, les métiers et la ville en texte (pas seulement dans les images) : c'est ce que Google et les IA lisent.
+    "intro": ("Je suis Mario-Giovani ADUAYI-AKUE, dit Phlorisse, développeur Front-End et Data Analyst à Dakar, au Sénégal. "
+              "Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les "
+              "données en analyses et en tableaux de bord utiles. Chez Wiicode, je pilote les projets et j'encadre les plus jeunes ; "
+              "à côté, je forme étudiants et professionnels au web et au no-code."),
+    "intro_en": ("I am Mario-Giovani ADUAYI-AKUE, known as Phlorisse, a Front-End developer and Data Analyst based in Dakar, Senegal. "
+                 "I design fast, mobile-friendly, search-optimised websites and web apps, and I turn data into useful analyses and "
+                 "dashboards. At Wiicode I lead the projects and mentor the juniors; on the side, I train students and professionals "
+                 "in web development and no-code."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("25", "sites livrés depuis 2018, dont 13 en ligne à visiter ci-dessous", "websites shipped since 2018, 13 of them live below"),
+        ("28", "sites livrés depuis 2018, dont 16 en ligne à visiter ci-dessous", "websites shipped since 2018, 16 of them live below"),
         ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
         ("10+", "clients pilotés chez Wiicode : sites, applications métiers, CRM", "clients led at Wiicode: websites, business apps, CRM"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
@@ -207,19 +211,33 @@ CONTENU = {
         ("Référencement Google et IA", "Audit SEO noté sur 100, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.",
          ["SEO", "Schema", "Lighthouse", "llms.txt"],
          "Google and AI search visibility", "SEO audit scored out of 100, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini."),
+        ("Data et tableaux de bord", "Analyse et visualisation de données, tableaux de bord interactifs, modèles de prédiction : des chiffres qui aident à décider.",
+         ["Python", "Streamlit", "Machine learning", "Next.js"],
+         "Data and dashboards", "Data analysis and visualisation, interactive dashboards, predictive models: numbers that help decide."),
+        ("Collecte et automatisation", "Collecte automatisée de données web, chatbots sur le site, WhatsApp, Telegram et SMS, rapports Excel et PDF.",
+         ["Python", "Playwright", "Chatbots", "Excel"],
+         "Data collection and automation", "Automated web data collection, chatbots on websites, WhatsApp, Telegram and SMS, Excel and PDF reports."),
         ("Formation web et no-code", "Étudiants, freelances, porteurs de projet : on apprend en construisant un vrai site, avec un suivi individuel.",
          ["WordPress", "Webflow", "Framer", "Bubble"],
          "Web and no-code training", "Students, freelancers, founders: we learn by building a real website, with one-to-one follow-up."),
     ],
-    "aussi": ("Chatbots multicanaux (site, WhatsApp, Telegram, SMS), tableaux de bord et back-offices, collecte automatisée de données, "
-              "pages légales conformes (Sénégal, OHADA, France, Canada)."),
-    "aussi_en": ("Multichannel chatbots (website, WhatsApp, Telegram, SMS), dashboards and back-offices, automated data collection, "
-                 "compliant legal pages (Senegal, OHADA, France, Canada)."),
+    "aussi": ("Back-offices avec rôles et permissions, applications mobiles en Flutter, pages légales conformes (Sénégal, OHADA, "
+              "France, Canada)."),
+    "aussi_en": "Back-offices with roles and permissions, Flutter mobile apps, compliant legal pages (Senegal, OHADA, France, Canada).",
     # (domaine, nom, type, pile, texte de la carte, description complète, description anglaise)
     "sites": [
         ("wiicode.org", "Wiicode", "SITE", "Next.js", "Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l'arabe.",
          "Site de Wiicode, agence de développement web et de logiciels sur mesure à Dakar, qui présente ses services et ses réalisations. Refonte en Next.js : 7 langues dont l'arabe, thème sombre, visibilité dans les IA.",
          "Website of Wiicode, a web and custom software agency in Dakar, presenting its services and work. Rebuilt in Next.js: 7 languages including Arabic, dark theme, AI search visibility."),
+        ("jelifrance.com", "JELI France", "SITE", "Next.js 16", "Plateforme financière pour les entrepreneurs de l'UEMOA : présentation, tarifs, contact.",
+         "Site de JELI FRANCE SAS : présentation de la plateforme qui rend l'activité des entrepreneurs lisible pour les financeurs, tarifs et formulaire de contact.",
+         "Website of JELI FRANCE SAS: presentation of the platform that makes entrepreneurs' activity readable for lenders, pricing and contact form."),
+        ("cliniqmax.com", "CliniqMax", "SITE PRODUIT", "Next.js", "Logiciel de gestion des cliniques et hôpitaux : dossier patient et gestion de l'établissement.",
+         "Site de CliniqMax, solution de gestion pour cliniques et hôpitaux : dossier patient, consultations, laboratoire, pharmacie, facturation et gestion de l'établissement.",
+         "Website of CliniqMax, a management solution for clinics and hospitals: patient records, consultations, laboratory, pharmacy, billing and facility management."),
+        ("firoisport.com", "FIROI Sport Management", "SITE", "Next.js 16", "Agence de footballeurs à Lomé et à Dakar : site bilingue français et anglais.",
+         "Site de FIROI Sport Management, agence qui représente des footballeurs africains à Lomé et à Dakar, en français et en anglais.",
+         "Website of FIROI Sport Management, an agency representing African footballers from Lomé and Dakar, in French and English."),
         ("aemesn.com", "AEME", "PORTAIL", "", "Agence de l'énergie du Sénégal : actualités, textes réglementaires, appels d'offres, médiathèque.",
          "Portail institutionnel de l'Agence pour l'Économie et la Maîtrise de l'Énergie du Sénégal. Le site présente l'agence (historique, missions, organigramme) et ses projets. Il publie les actualités, la documentation réglementaire (lois, décrets, normes, rapports), les appels d'offres et les offres d'emploi. Il comprend aussi une médiathèque et une inscription à la newsletter.",
          "Institutional portal of Senegal's Agency for Energy Economy and Management: the agency (history, missions, organisation chart) and its projects, news, regulatory documents (laws, decrees, standards, reports), tenders and job offers, a media library and a newsletter sign-up."),
@@ -261,16 +279,40 @@ CONTENU = {
                    "Ideal Groupe, Wiicar, 221 Care Sale."),
     "applis": ("Plat du Jour (foodtech mobile-first, Next.js), Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), "
                "Gueye Real Estate (promoteur immobilier, Next.js), Kilama Shoes et E-cantine, Direct Colis (logistique), "
-               "Hypnotime (Paris), Radar (veille des offres et suivi des candidatures), un annuaire des promoteurs immobiliers "
-               "de 10 pays (Python, Playwright) et un modèle de chatbot multicanal."),
+               "Hypnotime (Paris)."),
     "applis_en": ("Plat du Jour (mobile-first foodtech, Next.js), Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), "
                   "Gueye Real Estate (real estate developer, Next.js), Kilama Shoes and E-cantine, Direct Colis (logistics), "
-                  "Hypnotime (Paris), Radar (job watch and application tracking), a directory of real estate developers in "
-                  "10 countries (Python, Playwright) and a multichannel chatbot template."),
-    "etudes": ("prédiction de l'attrition client (Streamlit), santé de batteries (deep learning), chatbot de service client pour "
-               "un opérateur télécom, visualisation de données bancaires."),
-    "etudes_en": ("customer churn prediction (Streamlit), battery health (deep learning), customer service chatbot for a telecom "
-                  "operator, banking data visualisation."),
+                  "Hypnotime (Paris)."),
+    # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais) — le métier de Data Analyst
+    "data": [
+        ("PRÉDICTION", "Attrition client", "Un réseau de neurones prédit le départ des clients ; les résultats sont présentés dans une application Streamlit.",
+         "Python · Streamlit", "Customer churn", "A neural network predicts which customers will leave; results shown in a Streamlit app."),
+        ("DEEP LEARNING", "Santé des batteries", "Prédiction de l'état de santé de batteries à partir de leurs mesures.",
+         "Python · deep learning", "Battery health", "Predicting the state of health of batteries from their measurements."),
+        ("VISUALISATION", "Données bancaires", "Analyse et visualisation de données du secteur bancaire sénégalais.",
+         "Python", "Banking data", "Analysis and visualisation of Senegal's banking sector data."),
+        ("TABLEAUX DE BORD", "Tableaux de bord interactifs", "Projet de fin d'études du Master Big Data : visualisation de données en Next.js et React.",
+         "Next.js · React", "Interactive dashboards", "Big Data master's final project: data visualisation in Next.js and React."),
+        ("IA", "Chatbot de service client", "Assistant de service client pour un opérateur télécom sénégalais.",
+         "LangChain · Gemini · Streamlit", "Customer service chatbot", "Customer service assistant for a Senegalese telecom operator."),
+        ("COLLECTE", "Annuaire des promoteurs immobiliers", "Promoteurs de 10 pays collectés, classés et illustrés, livrés en Excel et en PDF.",
+         "Python · Playwright", "Real estate developers directory", "Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF."),
+    ],
+    # Projets et outils construits pour le travail (dépôts privés : aucun lien publié)
+    "projets": [
+        ("OUTIL", "Radar", "Repère chaque matin les offres ouvertes, les note sur 100, suit les candidatures et prépare CV, lettres, relances et devis.",
+         "Next.js · SQLite", "Radar", "Spots open offers every morning, scores them out of 100, tracks applications and drafts CVs, letters, follow-ups and quotes."),
+        ("MOTEUR", "Scrapping", "Lit n'importe quel site et liste les structures d'un secteur dans un pays : contacts, audit du site, captures, rapports.",
+         "Python · Playwright · Scrapling", "Scrapping", "Reads any website and lists the organisations of a sector in a country: contacts, site audit, screenshots, reports."),
+        ("IA", "Chatbots multicanaux", "Un assistant qui répond seul sur le site, WhatsApp, Telegram et par SMS, avec une IA gratuite.",
+         "Node.js · Hono", "Multichannel chatbots", "An assistant that answers on its own on the website, WhatsApp, Telegram and SMS, with a free AI."),
+        ("MÉTHODE", "Wiicode Atelier", "Méthode et modèle de site premium : un nouveau site client prêt en une commande.",
+         "Next.js · Tailwind · GSAP", "Wiicode Atelier", "Method and premium website template: a new client site ready in one command."),
+        ("PRODUIT", "Sargal", "Page de présentation du CRM SaaS multi-entreprises de Wiicode, en 3D.",
+         "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D."),
+        ("PROSPECTION", "Mailing", "Boîte à outils de prospection conforme : modèles d'e-mails, formules de vente, règles de la loi sénégalaise.",
+         "Python", "Mailing", "Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules."),
+    ],
     "outils": [
         ("FRONT-END", "Front-end", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "GSAP", "Motion", "React Three Fiber"]),
         ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop"]),
@@ -279,7 +321,8 @@ CONTENU = {
         ("DESIGN", "Design", ["Figma", "Illustrator", "Photoshop", "Design system", "Accessibilité"]),
         ("SEO", "SEO & performance", ["Yoast", "RankMath", "Schema", "Web Vitals", "Lighthouse", "llms.txt"]),
         ("NO-CODE", "No-code (taught)", ["Webflow", "Framer", "Bubble", "Notion", "Airtable", "Make", "Zapier"]),
-        ("DATA & IA", "Data & AI", ["Python", "Streamlit", "Playwright", "Machine learning", "Claude Code", "Cursor", "Copilot"]),
+        ("DATA", "Data", ["Python", "Streamlit", "Machine learning", "Deep learning", "Visualisation de données", "SQLite", "Excel"]),
+        ("IA & COLLECTE", "AI & collection", ["LangChain", "Gemini", "Playwright", "Scrapling", "Claude Code", "Cursor", "Copilot"]),
         ("DÉPLOIEMENT", "Shipping", ["Git", "GitHub Actions", "Vercel", "Docker", "cPanel"]),
     ],
     "parcours": [
@@ -400,19 +443,21 @@ def chiffres(theme: str) -> Doc:
 def services(theme: str) -> Doc:
     lignes_aussi = couper(CONTENU["aussi"], "texte", 16, W - 150)
     hb = 40 + len(lignes_aussi) * 23
-    d = Doc(174 + 2 * 236 + 20 + 22 + hb, theme)
-    y0 = entete(d, 0, "02", "services.tsx", "Ce que je livre", "Quatre métiers, une même exigence : vite, lisible, trouvable.")
+    rangs = (len(CONTENU["services"]) + 1) // 2
+    d = Doc(174 + rangs * 256 + 22 + hb, theme)
+    y0 = entete(d, 0, "02", "services.tsx", "Ce que je livre", "Six métiers, une même exigence : rapide, lisible, utile.")
     cw = (W - 20) / 2
+    balises = ["Site", "Boutique", "Seo", "Data", "Collecte", "Formation"]
     for i, (titre, desc, puces, *_) in enumerate(CONTENU["services"]):
         x, y = (i % 2) * (cw + 20), y0 + (i // 2) * 256
         d.r(x + 0.5, y + 0.5, cw - 1, 235, rx=16, fill="card", stroke="line")
-        d.t(x + 28, y + 40, f"<{['Site', 'Boutique', 'Seo', 'Formation'][i]} />", "mono", 13, "acc")
+        d.t(x + 28, y + 40, f"<{balises[i]} />", "mono", 13, "acc")
         d.t(x + 28, y + 82, titre, "titre", 24, "ink")
         paragraphe(d, x + 28, y + 116, desc, "texte", 16, "ink2", cw - 56, 23)
         px = x + 28
         for p in puces:
             px += puce(d, px, y + 235 - 52, p) + 8
-    yb = y0 + 2 * 256 + 2
+    yb = y0 + rangs * 256 + 2
     d.r(0.5, yb + 0.5, W - 1, hb - 1, rx=14, fill="accbg")
     d.t(28, yb + 32, "ET AUSSI", "mono", 12, "acc", ls=1.5)
     for i, l in enumerate(lignes_aussi):
@@ -450,6 +495,24 @@ def carte_site(theme: str, site: tuple) -> Doc:
     return d
 
 
+def cartes(theme: str, num: str, fichier: str, titre: str, sous: str, items: list[tuple]) -> Doc:
+    """Projets en cartes de texte, deux par ligne, toutes à la même hauteur : type, nom, ce qu'il fait, pile."""
+    cw, gap = (W - 20) / 2, 20
+    nmax = max(len(couper(it[2], "texte", 16, cw - 56)) for it in items)
+    ch = 164 + (nmax - 1) * 23
+    rangs = (len(items) + 1) // 2
+    d = Doc(174 + rangs * (ch + gap), theme)
+    y0 = entete(d, 0, num, fichier, titre, sous)
+    for i, (typ, nom, desc, pile, *_) in enumerate(items):
+        x, y = (i % 2) * (cw + gap), y0 + (i // 2) * (ch + gap)
+        d.r(x + 0.5, y + 0.5, cw - 1, ch - 1, rx=16, fill="card", stroke="line")
+        puce(d, x + 24, y + 20, typ, "mono", 11, "accbg", "acc", h=24, pad=10)
+        d.t(x + 24, y + 78, nom, "titre", 22 if largeur(nom, "titre", 22) < cw - 48 else 18, "ink")
+        paragraphe(d, x + 24, y + 106, desc, "texte", 16, "ink2", cw - 48, 23)
+        d.t(x + 24, y + ch - 20, pile, "mono", 12, "mute")
+    return d
+
+
 def outils(theme: str) -> Doc:
     gx, maxx, ph, g = 200, W, 32, 8
     rangs = []
@@ -462,7 +525,7 @@ def outils(theme: str) -> Doc:
             x += w + g
         rangs.append(lignes)
     d = Doc(174 + sum(n * (ph + 10) + 22 for n in rangs), theme)
-    y = entete(d, 0, "04", "outils.config.ts", "Boîte à outils", "Ce qui tourne en production, et ce que j'enseigne.")
+    y = entete(d, 0, "06", "outils.config.ts", "Boîte à outils", "Ce qui tourne en production, et ce que j'enseigne.")
     for (lab, _, puces), n in zip(CONTENU["outils"], rangs):
         d.t(0, y + 21, lab, "mono", 12, "acc", ls=1.5)
         x, yy = gx, y
@@ -551,17 +614,21 @@ def readme(local: str | None = None) -> str:
                   "\n".join(f"- **{s[3]}** — {s[4]}" for s in C["services"]) + f"\n- **Also** — {C['aussi_en']}"), ""]
     # Les sites en ligne : deux cartes par ligne, chacune mène au site.
     p += [im("sites", "Sites en ligne"), ""]
-    cartes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
-    for i in range(0, len(cartes), 2):
-        p += ["<p>", *cartes[i:i + 2], "</p>", ""]
+    vignettes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
+    for i in range(0, len(vignettes), 2):
+        p += ["<p>", *vignettes[i:i + 2], "</p>", ""]
     p += [fr(f"**Aussi réalisés, aujourd'hui hors ligne :** {C['hors_ligne']}"), "",
-          fr(f"**Applications et outils :** {C['applis']}"), "",
-          fr(f"**Projets d'étude en data et IA :** {C['etudes']}"), "",
+          fr(f"**Applications :** {C['applis']}"), "",
           details("En texte · English",
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {fr(s[5])}" for s in C["sites"]) + "\n\n---\n\n" +
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {s[6]}" for s in C["sites"]) +
-                  f"\n\n**Also built, now offline:** {C['hors_ligne']}\n\n**Apps and tools:** {C['applis_en']}"
-                  f"\n\n**Data and AI study projects:** {C['etudes_en']}"), ""]
+                  f"\n\n**Also built, now offline:** {C['hors_ligne']}\n\n**Apps:** {C['applis_en']}"), ""]
+    # Data et projets : le texte complet aussi, pour Google et les IA (les images ne sont pas lues).
+    for cle, titre_fr in (("data", "Data et IA"), ("projets", "Projets et outils")):
+        p += [im(cle, f"{titre_fr} : " + " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), "",
+              details("En texte · English",
+                      "\n".join(f"- **{fr(x[1])}** · {x[3]} — {fr(x[2])}" for x in C[cle]) + "\n\n---\n\n" +
+                      "\n".join(f"- **{x[4]}** · {x[3]} — {x[5]}" for x in C[cle])), ""]
     p += [im("outils", "Boîte à outils : " + " ; ".join(f"{o[0].lower()} : {', '.join(o[2])}" for o in C["outils"])), "",
           details("En texte · English", "\n".join(f"- **{o[1]}** — {' · '.join(o[2])}" for o in C["outils"])), ""]
     p += [im("parcours", "Parcours, du plus récent au plus ancien"), "",
@@ -619,11 +686,16 @@ def main():
             "chiffres": (chiffres(theme), "En chiffres"),
             "services": (services(theme), "Ce que je livre"),
             "sites": (seul_entete(theme, "03", "sites-en-ligne/", "Sites en ligne",
-                                  "Treize sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+                                  "Seize sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+            "data": (cartes(theme, "04", "data/", "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.",
+                            C["data"]), "Data et IA"),
+            "projets": (cartes(theme, "05", "projets/", "Projets et outils",
+                               "Les outils que je construis pour travailler plus vite, en équipe et pour les clients.", C["projets"]),
+                        "Projets et outils"),
             "outils": (outils(theme), "Boîte à outils"),
-            "parcours": (frise(theme, "05", "parcours.md", "Parcours", "Du plus récent au plus ancien.", C["parcours"]), "Parcours"),
-            "formation": (frise(theme, "06", "formation.md", "Formation", "Diplômes et certifications.", C["formation"]), "Formation"),
-            "contact": (seul_entete(theme, "07", "contact.vcf", "Me joindre", "Pour un site, une refonte, un audit SEO ou une formation."), "Me joindre"),
+            "parcours": (frise(theme, "07", "parcours.md", "Parcours", "Du plus récent au plus ancien.", C["parcours"]), "Parcours"),
+            "formation": (frise(theme, "08", "formation.md", "Formation", "Diplômes et certifications.", C["formation"]), "Formation"),
+            "contact": (seul_entete(theme, "09", "contact.vcf", "Me joindre", "Pour un site, une refonte, un audit SEO ou une formation."), "Me joindre"),
         }
         for s in C["sites"]:
             images[f"site-{s[0].replace('.', '-')}"] = (carte_site(theme, s), f"{s[1]} ({s[0]})")
