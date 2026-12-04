@@ -1,7 +1,7 @@
-"""Rend une scène 3D (scene.html, Three.js) image par image dans Chromium, puis assemble une image animée WebP.
-Boucle de 6 s ; rendu en double résolution puis réduit (bords nets). Usage :
-  uv run python rendre.py <bureau|robot> [images=150] [sortie.webp]
-Les textures (site-wiicode.jpg, boum-nuit.jpg) sont à côté de la page ; Three.js est recopié depuis wiicode-site."""
+"""Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble un WebP animé.
+Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur> [images par seconde=15] [sortie.webp, défaut assets/<nom>.webp]
+La durée de la boucle vient de la page (window.duree) ; rendu en double résolution, recadré au plus près de la scène
+(union de huit images de la boucle), puis réduit. Three.js est recopié depuis wiicode-site (hors git)."""
 import asyncio
 import base64
 import io
@@ -14,22 +14,21 @@ from playwright.async_api import async_playwright
 
 ICI = Path(__file__).parent
 THREE = Path(r"C:\Users\magip\Downloads\WIICODE\wiicode-site\output\wiicode\node_modules\three")
-W, H, DUREE = 520, 416, 6.0
+W, H = 520, 416          # taille du rendu (avant recadrage)
+SORTIE = (440, 352)      # taille de l'image animée publiée
 
 
 def preparer():
-    """Copie le strict nécessaire de Three.js à côté de la page (modules chargés en file://)."""
-    for rel in ("build/three.module.js", "build/three.core.js", "examples/jsm/geometries/RoundedBoxGeometry.js"):
+    for rel in ("build/three.module.js", "build/three.core.js", "examples/jsm/geometries/RoundedBoxGeometry.js",
+                "examples/jsm/environments/RoomEnvironment.js"):
         cible = ICI / "three" / rel
         if not cible.exists():
             cible.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(THREE / rel, cible)
 
 
-def recadrage(sondes: list[Image.Image], marge: float = 0.05) -> tuple[int, int, int, int]:
-    """Cadre fixe au plus près de la maquette (union des zones non transparentes de quelques images de la boucle : les
-    ondes et les pages qui volent comptent), au format W:H, avec une petite marge : la scène remplit sa case sans être coupée."""
-    boites = [s.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox() for s in sondes]
+def recadrage(sondes: list[Image.Image], marge: float = 0.04) -> tuple[int, int, int, int]:
+    boites = [s.getchannel("A").point(lambda a: 255 if a > 10 else 0).getbbox() for s in sondes]
     x0, y0 = min(b[0] for b in boites), min(b[1] for b in boites)
     x1, y1 = max(b[2] for b in boites), max(b[3] for b in boites)
     im = sondes[0]
@@ -45,8 +44,8 @@ def recadrage(sondes: list[Image.Image], marge: float = 0.05) -> tuple[int, int,
 
 async def main():
     nom = sys.argv[1]
-    n = int(sys.argv[2]) if len(sys.argv) > 2 else 150
-    sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI / f"{nom}-3d.webp"
+    ips = int(sys.argv[2]) if len(sys.argv) > 2 else 15
+    sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI.parents[2] / "assets" / f"{nom}.webp"   # publié tel quel
     preparer()
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=["--allow-file-access-from-files", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
@@ -55,20 +54,24 @@ async def main():
         erreurs = []
         pg.on("pageerror", lambda e: erreurs.append(str(e)))
         pg.on("console", lambda m: erreurs.append(m.text) if m.type == "error" else None)
-        await pg.goto((ICI / "scene.html").as_uri() + f"?scene={nom}")
-        await pg.wait_for_function("window.pret === true", timeout=120_000)
+        await pg.goto((ICI / "pro.html").as_uri() + f"?scene={nom}")
+        await pg.wait_for_function("window.pret === true", timeout=180_000)
+        duree = await pg.evaluate("window.duree")
+        n = round(duree * ips)
+
         async def image(t: float) -> Image.Image:
             url = await pg.evaluate(f"rendre({t})")
             return Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGBA")
-        cadre = recadrage([await image(k * DUREE / 8) for k in range(8)])
-        images = [(await image(i * DUREE / n)).crop(cadre).resize((W, H), Image.LANCZOS) for i in range(n)]
+        cadre = recadrage([await image(k * duree / 8) for k in range(8)])
+        images = [(await image(i * duree / n)).crop(cadre).resize(SORTIE, Image.LANCZOS) for i in range(n)]
         await nav.close()
     if erreurs:
         print("erreurs de la page :", erreurs[:5])
-    images[0].save(sortie, save_all=True, append_images=images[1:], duration=round(DUREE * 1000 / n), loop=0, quality=74, method=4)
-    planche = Image.new("RGBA", (W * 2, H * 2), (200, 205, 214, 255))
+    images[0].save(sortie, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=68, method=4)
+    sw, sh = SORTIE
+    planche = Image.new("RGBA", (sw * 2, sh * 2), (214, 219, 226, 255))
     for k, j in enumerate((0, n // 4, n // 2, 3 * n // 4)):
-        planche.alpha_composite(images[j], ((k % 2) * W, (k // 2) * H))
+        planche.alpha_composite(images[j], ((k % 2) * sw, (k // 2) * sh))
     planche.save(ICI / f"{nom}-planche.png")
     print(nom, n, "images ->", sortie.name, round(sortie.stat().st_size / 1024), "Ko")
 

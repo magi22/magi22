@@ -7,3 +7,6 @@ direct/.vercel
 # copie locale de Three.js pour le rendu des scènes 3D (refaite par rendre.py)
 outils/scenes3d/three/
 outils/scenes3d/*-planche.png
+outils/scenes3d/pro/three/
+outils/scenes3d/pro/*-planche.png
+outils/scenes3d/pro/essai-*.webp
