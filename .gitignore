@@ -3,3 +3,4 @@ outils/polices/
 # Aperçus locaux
 apercu-*.html
 __pycache__/
+direct/.vercel
