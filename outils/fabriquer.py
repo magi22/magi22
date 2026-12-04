@@ -1,0 +1,584 @@
+"""Fabrique le CV GitHub de Phlorisse : images SVG (thème clair et sombre), README.md et deux aperçus locaux.
+
+Lancer depuis la racine du dépôt :  python outils/fabriquer.py
+Le README est généré : on modifie ce script (CONTENU plus bas), jamais le README à la main.
+Polices (licence OFL) : Bricolage Grotesque, Geist et Geist Mono, celles de wiicode.org, rangées dans outils/polices/ (hors git) ;
+chaque SVG embarque seulement les lettres qu'il utilise.
+Contenu tiré du CV de Phlorisse (Radar, donnees/profil.json) : rien d'inventé, aucun chiffre ajouté.
+"""
+import base64
+import io
+import re
+from html import escape
+from pathlib import Path
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
+RACINE = Path(__file__).resolve().parent.parent
+ASSETS = RACINE / "assets"
+POL = Path(__file__).resolve().parent / "polices"
+RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
+V = "1"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+W = 1000
+NB = " "
+
+# ------------------------------------------------------------------ polices
+FAM = {"titre": "T", "texte": "G", "fort": "GF", "mono": "M"}
+SOURCES = {"titre": ("bricolage.woff2", {"opsz": 96, "wght": 760, "wdth": 92}),
+           "texte": ("geist.woff2", {"wght": 400}),
+           "fort": ("geist.woff2", {"wght": 600}),
+           "mono": ("geist-mono.woff2", {"wght": 500})}
+POLICE, OCTETS = {}, {}
+for _k, (_f, _axes) in SOURCES.items():
+    _t = instancer.instantiateVariableFont(TTFont(POL / _f), _axes)
+    _b = io.BytesIO()
+    _t.flavor = None
+    _t.save(_b)
+    OCTETS[_k] = _b.getvalue()
+    POLICE[_k] = TTFont(io.BytesIO(OCTETS[_k]))
+REPLI = {"titre": "'Arial Black',sans-serif", "texte": "Arial,sans-serif", "fort": "Arial,sans-serif", "mono": "Consolas,monospace"}
+CLASSES = "".join(f".{k}{{font-family:{FAM[k]},{REPLI[k]}}}" for k in FAM)
+
+
+def fr(s: str) -> str:
+    """Espaces insécables de la typographie française (avant : ; ! ? » et après «)."""
+    s = re.sub(r" ([:;!?»%])", NB + r"\1", s)
+    return s.replace("« ", "«" + NB)
+
+
+def largeur(txt: str, k: str, z: float, ls: float = 0) -> float:
+    f = POLICE[k]
+    cm, hm, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    esp = hm[cm[32]][0]
+    return sum(hm[cm[ord(c)]][0] if ord(c) in cm else esp for c in txt) * z / upm + ls * len(txt)
+
+
+def couper(txt: str, k: str, z: float, maxw: float) -> list[str]:
+    lignes, cur = [], ""
+    for m in fr(txt).split(" "):
+        essai = f"{cur} {m}".strip()
+        if cur and largeur(essai, k, z) > maxw:
+            lignes.append(cur)
+            cur = m
+        else:
+            cur = essai
+    return lignes + ([cur] if cur else [])
+
+
+def face(k: str, chars: set[str]) -> str:
+    f = TTFont(io.BytesIO(OCTETS[k]))
+    o = subset.Options()
+    o.flavor = "woff2"
+    o.layout_features = ["kern", "liga", "calt"]
+    s = subset.Subsetter(o)
+    s.populate(text="".join(sorted(chars)) + " ")
+    s.subset(f)
+    b = io.BytesIO()
+    f.flavor = "woff2"
+    f.save(b)
+    return f"@font-face{{font-family:{FAM[k]};src:url(data:font/woff2;base64,{base64.b64encode(b.getvalue()).decode()}) format('woff2')}}"
+
+
+# ------------------------------------------------------------------ thèmes
+THEMES = {
+    "light": dict(card="#F3F7F9", card2="#FFFFFF", line="#D3E1E7", ink="#0A0F1C", ink2="#33405C", mute="#5B6782",
+                  acc="#0E7A93", accbg="#DCEEF3", chip="#E7EFF3"),
+    "dark": dict(card="#0F1626", card2="#0A1020", line="#26334D", ink="#EDF3F6", ink2="#C3D0DA", mute="#8E9DB0",
+                 acc="#5CC8E0", accbg="#0F3340", chip="#18233A"),
+}
+
+
+class Doc:
+    def __init__(self, h: float, theme: str, w: float = W):
+        self.h, self.w, self.p, self.el, self.css = h, w, THEMES[theme], [], ""
+        self.chars = {k: set() for k in FAM}
+
+    def c(self, nom):
+        return self.p.get(nom, nom)
+
+    def t(self, x, y, txt, k="texte", z=16, c="ink", a="start", ls=0, cls=""):
+        txt = fr(txt)
+        self.chars[k].update(txt)
+        attrs = f' text-anchor="{a}"' if a != "start" else ""
+        attrs += f' letter-spacing="{ls}"' if ls else ""
+        classe = f"{k} {cls}".strip()
+        self.el.append(f'<text x="{x:.1f}" y="{y:.1f}" class="{classe}" font-size="{z}" fill="{self.c(c)}"{attrs}>'
+                       f'{escape(txt, quote=False)}</text>')
+
+    def r(self, x, y, w, h, rx=0, fill="none", stroke=None, extra=""):
+        s = f' stroke="{self.c(stroke)}"' if stroke else ""
+        self.el.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{self.c(fill)}"{s}{extra}/>')
+
+    def add(self, brut: str):
+        self.el.append(brut)
+
+    def svg(self, titre: str) -> str:
+        polices = "".join(face(k, ch) for k, ch in self.chars.items() if ch)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h:.0f}" viewBox="0 0 {self.w} {self.h:.0f}" '
+                f'role="img" aria-label="{escape(titre)}"><title>{escape(titre)}</title>'
+                f'<style>{polices}{CLASSES}{self.css}</style>{"".join(self.el)}</svg>')
+
+
+# ------------------------------------------------------------------ motifs communs
+def regle(d: Doc, y: float):
+    """La règle des points de rupture testés à chaque livraison : 375, 768, 1440 px."""
+    d.add(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{d.c("line")}" stroke-width="1"/>')
+    for i in range(0, 1441, 40):
+        x = min(i / 1440 * W, W - 0.5)
+        d.add(f'<line x1="{x:.1f}" y1="{y}" x2="{x:.1f}" y2="{y + 6}" stroke="{d.c("line")}" stroke-width="1"/>')
+    for v in (375, 768, 1440):
+        x = min(v / 1440 * W, W - 1)
+        d.add(f'<line x1="{x:.1f}" y1="{y - 6}" x2="{x:.1f}" y2="{y + 12}" stroke="{d.c("acc")}" stroke-width="2"/>')
+        d.t(x - 6 if v == 1440 else x + 6, y - 6, f"{v} px", "mono", 11, "mute", a="end" if v == 1440 else "start")
+
+
+def entete(d: Doc, y: float, num: str, titre: str, sous: str) -> float:
+    d.t(0, y + 18, f"// {num}", "mono", 15, "acc", ls=1)
+    d.t(0, y + 66, titre, "titre", 42, "ink")
+    d.t(0, y + 98, sous, "texte", 18, "mute")
+    regle(d, y + 128)
+    return y + 152
+
+
+def puce(d: Doc, x, y, txt, k="mono", z=13, fond="chip", c="ink2", h=30, pad=13, bord=None) -> float:
+    w = largeur(fr(txt), k, z) + 2 * pad
+    d.r(x, y, w, h, rx=h / 2 if bord is None else 8, fill=fond, stroke=bord)
+    d.t(x + pad, y + h / 2 + z * 0.36, txt, k, z, c)
+    return w
+
+
+def paragraphe(d: Doc, x, y, txt, k="texte", z=16, c="ink2", maxw=400, lh=23) -> float:
+    for i, ligne in enumerate(couper(txt, k, z, maxw)):
+        d.t(x, y + i * lh, ligne, k, z, c)
+    return y + len(couper(txt, k, z, maxw)) * lh
+
+
+# ------------------------------------------------------------------ contenu (FR d'abord, EN dans les blocs dépliants)
+NOM = ("Mario-Giovani", "ADUAYI-AKUE")
+CONTENU = {
+    "banniere": {
+        "kicker": "PHLORISSE · DAKAR, SÉNÉGAL",
+        "role": "Développeur Front-End & formateur",
+        "poste": "Chef de projet digital chez Wiicode",
+        "phrase": "Des sites qui chargent vite, se lisent bien sur mobile et se trouvent sur Google ; et j'apprends aux autres à les construire.",
+        "alt": "Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et formateur, chef de projet digital chez Wiicode, à Dakar.",
+    },
+    "intro": ("Je conçois et je livre des sites et des applications web qui tiennent leurs promesses : rapides, lisibles sur mobile, "
+              "bien référencés. Chez Wiicode, je pilote les projets et j'encadre les plus jeunes ; à côté, je forme étudiants et "
+              "professionnels au web et au no-code."),
+    "intro_en": ("I design and ship websites and web apps that keep their promises: fast, readable on mobile, easy to find on Google. "
+                 "At Wiicode I lead the projects and mentor the juniors; on the side, I train students and professionals in web "
+                 "development and no-code."),
+    "chiffres": [
+        ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
+        ("10+", "clients pilotés chez Wiicode : sites, applications métiers, CRM", "clients led at Wiicode: websites, business apps, CRM"),
+        ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
+        ("−30 %", "de temps de livraison, environ, grâce aux outils d'IA dans l'équipe", "delivery time, roughly, thanks to AI tools in the team's workflow"),
+        ("7", "langues sur wiicode.org, dont l'arabe, en thème clair et sombre", "languages on wiicode.org, Arabic included, light and dark themes"),
+        ("4–5", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
+    ],
+    "services": [
+        ("Sites premium en Next.js", "Rapides, multilingues, animés avec retenue : GSAP, Motion, 3D, thème clair et sombre.",
+         ["Next.js", "React", "TypeScript", "Tailwind"],
+         "Premium Next.js websites", "Fast, multilingual, tastefully animated: GSAP, Motion, 3D, light and dark themes."),
+        ("WordPress & WooCommerce", "Thèmes enfants, plugins et blocs sur mesure ; paiements Stripe, PayPal et mobile money.",
+         ["WordPress", "WooCommerce", "Elementor", "PHP"],
+         "WordPress & WooCommerce", "Child themes, custom plugins and blocks; Stripe, PayPal and mobile money payments."),
+        ("Référencement Google et IA", "Audit SEO noté sur 100, données structurées, Web Vitals, visibilité dans ChatGPT, Perplexity et Gemini.",
+         ["SEO", "Schema", "Lighthouse", "llms.txt"],
+         "Google and AI search visibility", "SEO audit scored out of 100, structured data, Web Vitals, visibility in ChatGPT, Perplexity and Gemini."),
+        ("Formation web et no-code", "Étudiants, freelances, porteurs de projet : on apprend en construisant un vrai site, avec un suivi individuel.",
+         ["WordPress", "Webflow", "Framer", "Bubble"],
+         "Web and no-code training", "Students, freelancers, founders: we learn by building a real website, with one-to-one follow-up."),
+    ],
+    "aussi": ("Chatbots multicanaux (site, WhatsApp, Telegram, SMS), tableaux de bord et back-offices, collecte automatisée de données, "
+              "pages légales conformes (Sénégal, OHADA, France, Canada)."),
+    "aussi_en": ("Multichannel chatbots (website, WhatsApp, Telegram, SMS), dashboards and back-offices, automated data collection, "
+                 "compliant legal pages (Senegal, OHADA, France, Canada)."),
+    "realisations": [
+        ("SITE", "Wiicode", "Refonte de wiicode.org : 7 langues dont l'arabe, animations, thème sombre, visibilité dans les IA.", "Next.js",
+         "Rebuild of wiicode.org: 7 languages including Arabic, animations, dark theme, AI search visibility."),
+        ("SITE", "JELI", "Site de la plateforme financière et comptable OHADA, passé de WordPress à Next.js 16.", "Next.js 16",
+         "Website of the OHADA finance and accounting platform, moved from WordPress to Next.js 16."),
+        ("APPLICATION", "Plat du Jour", "Foodtech mobile-first : les plats du jour en temps réel.", "Next.js",
+         "Mobile-first foodtech: today's dishes in real time."),
+        ("SAAS", "Easy School", "Plateforme éducative : gestion des élèves et des notes.", "Next.js",
+         "Education platform: students and grades management."),
+        ("SAAS", "Yatouze", "Gestion d'entreprise : projets, collaboration, comptabilité.", "",
+         "Business management: projects, collaboration, accounting."),
+        ("PLATEFORME", "TheCyrcle", "Location premium : interface moderne, parcours utilisateur clair.", "UX · Front-End",
+         "Premium rentals: modern interface, clear user journey."),
+        ("SITE", "Gueye Real Estate", "Site d'un promoteur immobilier à Dakar.", "Next.js",
+         "Website of a real estate developer in Dakar."),
+        ("E-COMMERCE", "Juan Ines", "Mode féminine haut de gamme, à Dakar.", "WordPress · WooCommerce",
+         "High-end women's fashion, Dakar."),
+        ("E-COMMERCE", "Kilama Shoes", "Chaussures écoresponsables.", "",
+         "Eco-friendly shoes."),
+        ("E-COMMERCE", "Afrikati", "Décoration et mobilier africain.", "",
+         "African decor and furniture."),
+        ("OUTIL", "Radar", "Veille des offres et suivi des candidatures : collecte, notation, relances, devis.", "Next.js · SQLite",
+         "Job and tender watch with application tracking: collection, scoring, follow-ups, quotes."),
+        ("DONNÉES", "Annuaire des promoteurs", "Promoteurs immobiliers de 10 pays, collectés et illustrés, livrés en Excel et en PDF.", "Python · Playwright",
+         "Real estate developers from 10 countries, collected and illustrated, delivered as Excel and PDF."),
+    ],
+    "autres": ("Aussi : E-cantine (foodtech), Société d'ophtalmologie du Sénégal, Direct Colis, BIRDES, Wiishoot, Hypnotime (Paris), "
+               "Faseya, et un modèle de chatbot multicanal."),
+    "autres_en": ("Also: E-cantine (foodtech), Senegal Ophthalmology Society, Direct Colis, BIRDES, Wiishoot, Hypnotime (Paris), "
+                  "Faseya, and a multichannel chatbot template."),
+    "etudes": ("Projets d'étude en data et IA : prédiction de l'attrition client (Streamlit), santé de batteries (deep learning), "
+               "chatbot de service client pour un opérateur télécom, visualisation de données bancaires."),
+    "etudes_en": ("Data and AI study projects: customer churn prediction (Streamlit), battery health (deep learning), "
+                  "customer service chatbot for a telecom operator, banking data visualisation."),
+    "outils": [
+        ("FRONT-END", "Front-end", ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS", "GSAP", "Motion", "React Three Fiber"]),
+        ("WORDPRESS", "WordPress & e-commerce", ["WordPress", "WooCommerce", "Gutenberg", "Elementor", "Divi", "Bricks", "PrestaShop"]),
+        ("BACK-END", "Back-end & data", ["Node.js", "PHP", "Laravel", "MySQL", "REST", "GraphQL", "NextAuth"]),
+        ("MOBILE", "Mobile", ["Flutter"]),
+        ("DESIGN", "Design", ["Figma", "Illustrator", "Photoshop", "Design system", "Accessibilité"]),
+        ("SEO", "SEO & performance", ["Yoast", "RankMath", "Schema", "Web Vitals", "Lighthouse", "llms.txt"]),
+        ("NO-CODE", "No-code (taught)", ["Webflow", "Framer", "Bubble", "Notion", "Airtable", "Make", "Zapier"]),
+        ("DATA & IA", "Data & AI", ["Python", "Streamlit", "Playwright", "Machine learning", "Claude Code", "Cursor", "Copilot"]),
+        ("DÉPLOIEMENT", "Shipping", ["Git", "GitHub Actions", "Vercel", "Docker", "cPanel"]),
+    ],
+    "parcours": [
+        ("2025 – aujourd'hui", "Chef de projet digital", "Wiicode · Dakar",
+         "Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l'agence ; encadrement de 4 à 5 juniors.",
+         "2025 – now", "Digital project lead", "Web projects and business apps for 10+ clients; Lighthouse from 60–70 to 90+; wiicode.org rebuild; agency tooling; mentoring 4–5 juniors."),
+        ("2024 – 2025", "Développeur web", "Wiicode · Dakar",
+         "Maquettes Figma en composants React au pixel près ; temps de chargement réduit d'environ 40 % ; thèmes et plugins WordPress sur mesure.",
+         "2024 – 2025", "Web developer", "Pixel-perfect React components from Figma; load time cut by about 40%; custom WordPress themes and plugins."),
+        ("2022 – 2024", "Développeur web", "Faseya Pro · Paris, en télétravail",
+         "Plus de 10 plateformes et sites pour des clients européens et africains : intégration, UX, mise en ligne, maintenance.",
+         "2022 – 2024", "Web developer (remote)", "10+ platforms and websites for European and African clients: build, UX, launch, maintenance."),
+        ("2019 – aujourd'hui", "Formateur WordPress et no-code", "Indépendant · Dakar",
+         "Étudiants, freelances, porteurs de projet : sites WordPress, boutiques WooCommerce, Webflow, Framer, Bubble ; pédagogie par projet.",
+         "2019 – now", "WordPress and no-code trainer", "Students, freelancers, founders: WordPress sites, WooCommerce stores, Webflow, Framer, Bubble; project-based teaching."),
+        ("2018 – 2022", "Webmaster et webdesigner", "Indépendant · Dakar, Lomé, Lyon",
+         "Front-End, WordPress et WooCommerce pour plus de 11 clients.",
+         "2018 – 2022", "Webmaster and web designer", "Front-end, WordPress and WooCommerce for 11+ clients."),
+    ],
+    "formation": [
+        ("2022 – 2024", "Master Big Data & Data Stratégie", "Digital Campus · Dakar",
+         "Projet de fin d'études : tableaux de bord interactifs en Next.js et React.",
+         "Master's in Big Data & Data Strategy", "Final project: interactive dashboards in Next.js and React."),
+        ("2018 – 2020", "Licence Informatique", "Institut national universitaire Champollion · Albi, France", "",
+         "Bachelor's in Computer Science", ""),
+        ("2017 – 2020", "Licence Informatique appliquée à la gestion", "Groupe ISM (IIA) · Dakar", "",
+         "Bachelor's in Business Computing", ""),
+        ("2019", "Référent Digital", "Simplon.co", "", "Digital Referent", ""),
+        ("", "Cisco CCNA et IT-Essentials", "Cisco", "", "Cisco CCNA and IT-Essentials", ""),
+    ],
+    "contacts": [
+        ("linkedin", "LinkedIn", "https://www.linkedin.com/in/phlorisse", "linkedin.com/in/phlorisse"),
+        ("email", "E-mail", "mailto:magiphlorisse@gmail.com", "magiphlorisse@gmail.com"),
+        ("whatsapp", "WhatsApp", "https://wa.me/221785421733", "+221 78 542 17 33"),
+        ("site", "wiicode.org", "https://wiicode.org", "wiicode.org"),
+    ],
+}
+
+
+# ------------------------------------------------------------------ images
+def banniere(theme: str) -> Doc:
+    b = CONTENU["banniere"]
+    d = Doc(470, theme)
+    d.r(0.5, 0.5, W - 1, 469, rx=28, fill="card", stroke="line")
+    x0 = 52
+    d.t(x0, 78, b["kicker"], "mono", 14, "acc", ls=2)
+    z = min(86, 590 / max(largeur(n, "titre", 1) for n in NOM))
+    d.t(x0, 112 + z * 0.78, NOM[0], "titre", z, "ink")
+    d.t(x0, 112 + z * 1.72, NOM[1], "titre", z, "ink")
+    y = 112 + z * 1.72 + 58
+    d.t(x0, y, b["role"], "fort", 22, "ink")
+    d.t(x0, y + 30, b["poste"], "texte", 19, "acc")
+    paragraphe(d, x0, y + 70, b["phrase"], "texte", 17, "mute", 540, 25)
+
+    # Le téléphone : une page qui passe de la maquette au site, bloc par bloc (le métier, en une image).
+    px, py, pw, ph = 748, 58, 196, 372
+    d.add(f'<line x1="{px}" y1="38" x2="{px + pw}" y2="38" stroke="{d.c("acc")}" stroke-width="1.5"/>'
+          f'<line x1="{px}" y1="32" x2="{px}" y2="44" stroke="{d.c("acc")}" stroke-width="1.5"/>'
+          f'<line x1="{px + pw}" y1="32" x2="{px + pw}" y2="44" stroke="{d.c("acc")}" stroke-width="1.5"/>')
+    d.r(px + pw / 2 - 30, 29, 60, 18, rx=9, fill="card")
+    d.t(px + pw / 2, 42, "375 px", "mono", 11, "acc", a="middle")
+    d.r(px, py, pw, ph, rx=30, fill="card2", stroke="line", extra=' stroke-width="2"')
+    d.r(px + pw / 2 - 28, py + 12, 56, 8, rx=4, fill="chip")
+    ix, iy, iw = px + 16, py + 34, pw - 32
+    blocs = [  # (x, y, w, h, rx, couleur)
+        (ix, iy, iw, 16, 6, "chip"),
+        (ix + 6, iy + 34, iw - 30, 16, 4, "ink"),
+        (ix + 6, iy + 56, iw - 70, 16, 4, "ink"),
+        (ix + 6, iy + 82, iw - 20, 7, 3, "mute"),
+        (ix + 6, iy + 95, iw - 44, 7, 3, "mute"),
+        (ix + 6, iy + 114, 78, 26, 13, "acc"),
+        (ix, iy + 154, iw, 80, 10, "accbg"),
+        (ix, iy + 246, iw / 2 - 5, 66, 10, "chip"),
+        (ix + iw / 2 + 5, iy + 246, iw / 2 - 5, 66, 10, "chip"),
+    ]
+    css = []
+    for i, (x, y, w, h, rx, col) in enumerate(blocs):
+        d.r(x, y, w, h, rx=rx, fill="none", stroke="line", extra=' stroke-dasharray="4 3"')
+        d.r(x, y, w, h, rx=rx, fill=col, extra=f' class="f f{i}"')
+        p = 3 + i * 4  # la page se monte en 4 s, reste complète 5 s, puis recommence
+        css.append(f"@keyframes k{i}{{0%,{p}%{{opacity:0}}{p + 4}%,90%{{opacity:1}}97%,100%{{opacity:0}}}}.f{i}{{animation:k{i} 10s infinite}}")
+    # le soleil dans l'image d'en-tête
+    d.add(f'<circle cx="{ix + iw - 34}" cy="{iy + 180}" r="12" fill="{d.c("acc")}" class="f f6"/>')
+    # L'anneau Lighthouse : 90+ (chiffre du CV, projets clés).
+    cx, cy, rr = 706, 352, 40
+    circ = 2 * 3.14159 * rr
+    fin = circ * 0.08
+    d.add(f'<circle cx="{cx}" cy="{cy}" r="{rr + 14}" fill="{d.c("card")}" stroke="{d.c("line")}"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{d.c("chip")}" stroke-width="8"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{d.c("acc")}" stroke-width="8" stroke-linecap="round" '
+          f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{fin:.1f}" transform="rotate(-90 {cx} {cy})" class="arc"/>')
+    d.t(cx, cy + 9, "90+", "titre", 26, "ink", a="middle", cls="n")
+    d.t(cx, cy + rr + 34, "LIGHTHOUSE", "mono", 11, "mute", a="middle", ls=1.5)
+    css.append(f"@keyframes arc{{0%,38%{{stroke-dashoffset:{circ:.1f}}}50%,90%{{stroke-dashoffset:{fin:.1f}}}97%,100%{{stroke-dashoffset:{circ:.1f}}}}}"
+               f".arc{{animation:arc 10s infinite ease-out}}"
+               f"@keyframes n{{0%,46%{{opacity:0}}50%,90%{{opacity:1}}97%,100%{{opacity:0}}}}.n{{animation:n 10s infinite}}"
+               f"@media (prefers-reduced-motion:reduce){{.f,.n{{animation:none!important;opacity:1}}.arc{{animation:none!important}}}}")
+    d.css = "".join(css)
+    return d
+
+
+def chiffres(theme: str) -> Doc:
+    d = Doc(152 + 2 * 172 + 20, theme)
+    y0 = entete(d, 0, "01", "En chiffres", "Ce que disent les projets livrés, pas des promesses.")
+    tw = (W - 40) / 3
+    for i, (n, fr_, _) in enumerate(CONTENU["chiffres"]):
+        x, y = (i % 3) * (tw + 20), y0 + (i // 3) * 192
+        d.r(x + 0.5, y + 0.5, tw - 1, 171, rx=20, fill="card", stroke="line")
+        d.t(x + 26, y + 74, n, "titre", 54, "acc")
+        paragraphe(d, x + 26, y + 110, fr_, "texte", 16, "ink2", tw - 52, 22)
+    return d
+
+
+def services(theme: str) -> Doc:
+    lignes_aussi = couper(CONTENU["aussi"], "texte", 16, W - 150)
+    hb = 40 + len(lignes_aussi) * 23
+    d = Doc(152 + 2 * 236 + 20 + 22 + hb, theme)
+    y0 = entete(d, 0, "02", "Ce que je livre", "Quatre métiers, une même exigence : vite, lisible, trouvable.")
+    cw = (W - 20) / 2
+    for i, (titre, desc, puces, *_ ) in enumerate(CONTENU["services"]):
+        x, y = (i % 2) * (cw + 20), y0 + (i // 2) * 256
+        d.r(x + 0.5, y + 0.5, cw - 1, 235, rx=22, fill="card", stroke="line")
+        d.t(x + 28, y + 40, f"0{i + 1}", "mono", 13, "acc", ls=1)
+        d.t(x + 28, y + 82, titre, "titre", 27, "ink")
+        paragraphe(d, x + 28, y + 116, desc, "texte", 16, "ink2", cw - 56, 23)
+        px = x + 28
+        for p in puces:
+            px += puce(d, px, y + 235 - 52, p) + 8
+    yb = y0 + 2 * 256 + 2
+    d.r(0.5, yb + 0.5, W - 1, hb - 1, rx=18, fill="accbg")
+    d.t(28, yb + 32, "ET AUSSI", "mono", 12, "acc", ls=1.5)
+    for i, l in enumerate(lignes_aussi):
+        d.t(122, yb + 32 + i * 23, l, "texte", 16, "ink")
+    return d
+
+
+def realisations(theme: str) -> Doc:
+    tw, th, gap = (W - 40) / 3, 196, 20
+    bas = [couper(CONTENU["autres"], "texte", 16, W - 56), couper(CONTENU["etudes"], "texte", 16, W - 56)]
+    hb = 34 + sum(len(b) for b in bas) * 23 + 12 + 14
+    d = Doc(152 + 4 * th + 3 * gap + 22 + hb, theme)
+    y0 = entete(d, 0, "03", "Réalisations", "Sites, plateformes, boutiques et outils, du cahier des charges à la mise en ligne.")
+    for i, (typ, nom, desc, pile, _) in enumerate(CONTENU["realisations"]):
+        x, y = (i % 3) * (tw + gap), y0 + (i // 3) * (th + gap)
+        d.r(x + 0.5, y + 0.5, tw - 1, th - 1, rx=20, fill="card", stroke="line")
+        puce(d, x + 22, y + 20, typ, "mono", 11, "accbg", "acc", h=24, pad=10)
+        d.t(x + 22, y + 82, nom, "titre", 24 if largeur(nom, "titre", 24) < tw - 44 else 20, "ink")
+        paragraphe(d, x + 22, y + 110, desc, "texte", 15, "ink2", tw - 44, 21)
+        if pile:
+            d.t(x + 22, y + th - 18, pile, "mono", 12, "mute")
+    yb = y0 + 4 * (th + gap) + 2
+    d.r(0.5, yb + 0.5, W - 1, hb - 1, rx=18, fill="accbg")
+    yy = yb + 34
+    for b in bas:
+        for l in b:
+            d.t(28, yy, l, "texte", 16, "ink")
+            yy += 23
+        yy += 12
+    return d
+
+
+def outils(theme: str) -> Doc:
+    gx, maxx, ph, g = 200, W, 32, 8
+    rangs = []
+    for lab, _, puces in CONTENU["outils"]:
+        lignes, x = 1, gx
+        for p in puces:
+            w = largeur(fr(p), "texte", 15) + 26
+            if x + w > maxx:
+                lignes, x = lignes + 1, gx
+            x += w + g
+        rangs.append(lignes)
+    h = 152 + sum(n * (ph + 10) + 22 for n in rangs)
+    d = Doc(h, theme)
+    y = entete(d, 0, "04", "Boîte à outils", "Ce qui tourne en production, et ce que j'enseigne.")
+    for (lab, _, puces), n in zip(CONTENU["outils"], rangs):
+        d.t(0, y + 21, lab, "mono", 12, "acc", ls=1.5)
+        x, yy = gx, y
+        for p in puces:
+            w = largeur(fr(p), "texte", 15) + 26
+            if x + w > maxx:
+                x, yy = gx, yy + ph + 10
+            puce(d, x, yy, p, "texte", 15, "card", "ink", h=ph, bord="line")
+            x += w + g
+        y += n * (ph + 10) + 22
+        d.add(f'<line x1="0" y1="{y - 11}" x2="{W}" y2="{y - 11}" stroke="{d.c("line")}" stroke-dasharray="2 4"/>')
+    return d
+
+
+def frise(theme: str, num: str, titre: str, sous: str, entrees: list[tuple]) -> Doc:
+    """Parcours ou formation : années à gauche, fil et points, puis le poste et ce qui a été fait."""
+    cx, tx, maxw = 196, 228, W - 228
+    hauteurs = []
+    for e in entrees:
+        n = len(couper(e[3], "texte", 15.5, maxw)) if e[3] else 0
+        hauteurs.append(70 + n * 22 + 26)
+    d = Doc(152 + sum(hauteurs) + 6, theme)
+    y = entete(d, 0, num, titre, sous)
+    d.add(f'<line x1="{cx}" y1="{y + 8}" x2="{cx}" y2="{y + sum(hauteurs) - 30}" stroke="{d.c("line")}" stroke-width="2"/>')
+    for e, h in zip(entrees, hauteurs):
+        periode, poste, lieu, desc = e[:4]
+        en_cours = "aujourd'hui" in periode
+        if periode:
+            d.t(0, y + 24, periode, "mono", 13.5, "acc" if en_cours else "ink2")
+        d.add(f'<circle cx="{cx}" cy="{y + 19}" r="{8 if en_cours else 6}" fill="{d.c("acc" if en_cours else "card2")}" '
+              f'stroke="{d.c("acc")}" stroke-width="2.5"/>')
+        d.t(tx, y + 26, poste, "fort", 20, "ink")
+        d.t(tx, y + 52, lieu, "texte", 16, "acc")
+        if desc:
+            paragraphe(d, tx, y + 80, desc, "texte", 15.5, "ink2", maxw, 22)
+        y += h
+    return d
+
+
+def bouton(theme: str, cle: str, libelle: str) -> Doc:
+    bw = 270
+    d = Doc(64, theme, bw)
+    d.r(1, 1, bw - 2, 62, rx=31, fill="card", stroke="line", extra=' stroke-width="2"')
+    ICONES = {
+        "linkedin": '<rect x="34" y="18" width="28" height="28" rx="6" fill="{a}"/><text x="48" y="39" text-anchor="middle" font-size="17" class="fort" fill="{b}">in</text>',
+        "email": '<rect x="34" y="20" width="30" height="22" rx="4" fill="none" stroke="{a}" stroke-width="2.5"/><path d="M36 23 L49 33 L62 23" fill="none" stroke="{a}" stroke-width="2.5" stroke-linejoin="round"/>',
+        "whatsapp": '<circle cx="48" cy="31" r="14" fill="none" stroke="{a}" stroke-width="2.5"/><path d="M37 44 L39 37" stroke="{a}" stroke-width="2.5" stroke-linecap="round"/><path d="M43 26 q1 7 9 10" fill="none" stroke="{a}" stroke-width="2.5" stroke-linecap="round"/>',
+        "site": '<circle cx="48" cy="32" r="14" fill="none" stroke="{a}" stroke-width="2.5"/><ellipse cx="48" cy="32" rx="6" ry="14" fill="none" stroke="{a}" stroke-width="2"/><line x1="34" y1="32" x2="62" y2="32" stroke="{a}" stroke-width="2"/>',
+    }
+    if cle == "linkedin":
+        d.chars["fort"].update("in")
+    d.add(ICONES[cle].format(a=d.c("acc"), b=d.c("card")))
+    d.t(80, 39, libelle, "fort", 20, "ink")
+    d.add(f'<path d="M{bw - 58} 32 H{bw - 34} M{bw - 43} 23 L{bw - 34} 32 L{bw - 43} 41" fill="none" stroke="{d.c("acc")}" '
+          f'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    return d
+
+
+def contact(theme: str) -> Doc:
+    d = Doc(152, theme)
+    entete(d, 0, "07", "Me joindre", "Pour un site, une refonte, un audit SEO ou une formation.")
+    return d
+
+
+# ------------------------------------------------------------------ README et aperçus
+def image(nom: str, alt: str, largeur_px: int | None = None, local: str | None = None) -> str:
+    l = f' width="{largeur_px}"' if largeur_px else ""
+    if local:  # aperçu : une seule image, celle du thème voulu
+        return f'<img alt="{escape(alt)}" src="assets/{nom}-{local}.svg"{l}>'
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}{nom}-dark.svg?v={V}">'
+            f'<img alt="{escape(alt)}" src="{RAW}{nom}-light.svg?v={V}"{l}></picture>')
+
+
+def details(resume: str, corps: str) -> str:
+    return f"<details>\n<summary>{resume}</summary>\n\n{corps}\n\n</details>"
+
+
+def readme(local: str | None = None) -> str:
+    C = CONTENU
+    im = lambda n, a, w=None: image(n, a, w, local)
+    p = ["<!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->", ""]
+    p += [im("banniere", C["banniere"]["alt"]), "", f"> {fr(C['intro'])}", "", details("English version", f"> {C['intro_en']}"), ""]
+    p += [im("chiffres", "En chiffres : " + " ; ".join(f"{n} {t}" for n, t, _ in C["chiffres"])), "",
+          details("En texte · English", "\n".join(f"- **{n}** {fr(t)}" for n, t, _ in C["chiffres"]) + "\n\n" +
+                  "\n".join(f"- **{n.replace(' %', '%')}** {e}" for n, _, e in C["chiffres"])), ""]
+    p += [im("services", "Ce que je livre : " + " ; ".join(s[0] for s in C["services"])), "",
+          details("En texte · English",
+                  "\n".join(f"- **{fr(s[0])}** — {fr(s[1])}" for s in C["services"]) + f"\n- **Et aussi** — {fr(C['aussi'])}\n\n" +
+                  "\n".join(f"- **{s[3]}** — {s[4]}" for s in C["services"]) + f"\n- **Also** — {C['aussi_en']}"), ""]
+    p += [im("realisations", "Réalisations : " + ", ".join(r[1] for r in C["realisations"])), "",
+          details("En texte · English",
+                  "\n".join(f"- **{r[1]}** · {r[0].lower()} — {fr(r[2])}" for r in C["realisations"]) +
+                  f"\n\n{fr(C['autres'])}\n\n{fr(C['etudes'])}\n\n---\n\n" +
+                  "\n".join(f"- **{r[1]}** — {r[4]}" for r in C["realisations"]) + f"\n\n{C['autres_en']}\n\n{C['etudes_en']}"), ""]
+    p += [im("outils", "Boîte à outils : " + " ; ".join(f"{o[0].lower()} : {', '.join(o[2])}" for o in C["outils"])), "",
+          details("En texte · English", "\n".join(f"- **{o[1]}** — {' · '.join(o[2])}" for o in C["outils"])), ""]
+    p += [im("parcours", "Parcours, du plus récent au plus ancien"), "",
+          details("En texte · English",
+                  "\n".join(f"- **{e[0]}** · {fr(e[1])}, {e[2]} — {fr(e[3])}" for e in C["parcours"]) + "\n\n---\n\n" +
+                  "\n".join(f"- **{e[4]}** · {e[5]}, {e[2]} — {e[6]}" for e in C["parcours"])), ""]
+    p += [im("formation", "Formation"), "",
+          details("En texte · English",
+                  "\n".join(f"- {('**' + e[0] + '** · ') if e[0] else ''}{fr(e[1])}, {e[2]}{(' — ' + fr(e[3])) if e[3] else ''}" for e in C["formation"]) +
+                  "\n\n---\n\n" +
+                  "\n".join(f"- {('**' + e[0] + '** · ') if e[0] else ''}{e[4]}, {e[2]}{(' — ' + e[5]) if e[5] else ''}" for e in C["formation"])), ""]
+    p += [im("contact", "Me joindre"), "", "<p>"]
+    p += [f'<a href="{u}">{im("bouton-" + k, lib, 210)}</a>' for k, lib, u, _ in C["contacts"]]
+    p += ["</p>", "", fr(" · ".join(f"[{v}]({u})" for _, _, u, v in C["contacts"])), "",
+          "<p><sub>" + fr("Profil fabriqué par un script : images en code, polices Bricolage Grotesque, Geist et Geist Mono. "
+                          "Thème clair et sombre suivant le réglage de GitHub.") + "</sub></p>", ""]
+    return "\n".join(p)
+
+
+def apercu(theme: str) -> str:
+    """Aperçu local, proche du rendu GitHub (largeur 880, polices système), sans rien envoyer en ligne."""
+    md = readme(local=theme)
+    corps = []
+    for bloc in md.split("\n\n"):
+        b = bloc.strip()
+        if not b or b.startswith("<!--"):
+            continue
+        b = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", b)
+        b = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', b)
+        if b.startswith("> "):
+            b = f"<blockquote>{b[2:]}</blockquote>"
+        elif b.startswith("- "):
+            b = "<ul>" + "".join(f"<li>{l[2:]}</li>" for l in b.split("\n")) + "</ul>"
+        elif b == "---":
+            b = "<hr>"
+        elif not b.startswith("<"):
+            b = f"<p>{b}</p>"
+        corps.append(b)
+    fond, texte, bord = ("#0d1117", "#e6edf3", "#30363d") if theme == "dark" else ("#ffffff", "#1f2328", "#d1d9e0")
+    return (f'<!doctype html><html lang="fr"><meta charset="utf-8"><title>Aperçu {theme}</title><style>'
+            f'body{{background:{fond};color:{texte};font:16px/1.5 -apple-system,"Segoe UI",Arial,sans-serif;margin:0}}'
+            f'main{{max-width:880px;margin:32px auto;padding:32px;border:1px solid {bord};border-radius:8px}}'
+            f'img{{max-width:100%;height:auto}}picture,main>img{{display:block;margin:16px 0}}a{{color:#4493f8}}'
+            f'blockquote{{margin:0;padding:0 1em;border-left:.25em solid {bord};color:#9198a1}}details{{margin:8px 0}}'
+            f'summary{{cursor:pointer}}p a img{{display:inline;margin:4px 6px 4px 0}}</style><main>{"".join(corps)}</main></html>')
+
+
+def main():
+    ASSETS.mkdir(exist_ok=True)
+    C = CONTENU
+    for theme in THEMES:
+        images = {
+            "banniere": (banniere(theme), C["banniere"]["alt"]),
+            "chiffres": (chiffres(theme), "En chiffres"),
+            "services": (services(theme), "Ce que je livre"),
+            "realisations": (realisations(theme), "Réalisations"),
+            "outils": (outils(theme), "Boîte à outils"),
+            "parcours": (frise(theme, "05", "Parcours", "Du plus récent au plus ancien.", C["parcours"]), "Parcours"),
+            "formation": (frise(theme, "06", "Formation", "Diplômes et certifications.", C["formation"]), "Formation"),
+            "contact": (contact(theme), "Me joindre"),
+        }
+        for k, lib, _, _ in C["contacts"]:
+            images[f"bouton-{k}"] = (bouton(theme, k, lib), lib)
+        for nom, (doc, titre) in images.items():
+            (ASSETS / f"{nom}-{theme}.svg").write_text(doc.svg(titre), encoding="utf-8", newline="\n")
+        (RACINE / f"apercu-{theme}.html").write_text(apercu(theme), encoding="utf-8", newline="\n")
+    (RACINE / "README.md").write_text(readme(), encoding="utf-8", newline="\n")
+    tailles = sorted((p.stat().st_size // 1024, p.name) for p in ASSETS.glob("*.svg"))
+    print(len(tailles), "images ;", sum(t for t, _ in tailles), "Ko au total ; la plus lourde :", tailles[-1])
+
+
+if __name__ == "__main__":
+    main()

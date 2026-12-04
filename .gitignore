@@ -1,0 +1,5 @@
+# Polices d'origine (OFL) : gardées en local, les SVG embarquent seulement les lettres utilisées
+outils/polices/
+# Aperçus locaux
+apercu-*.html
+__pycache__/
