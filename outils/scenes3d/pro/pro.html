@@ -15,7 +15,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const quelle = new URLSearchParams(location.search).get("scene") || "appareils";
 const W = 520, H = 416, TAU = Math.PI * 2;
-const T = quelle === "mur" ? 6 : 8;
+const T = 8;
 window.duree = T;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(2);
@@ -126,7 +126,7 @@ async function mur() {
   });
   anim.push((p) => {
     groupes.forEach(({ g, n, sens }) => {
-      g.rotation.y = sens * p * (TAU / n);             // un panneau par boucle : raccord sans saut
+      g.rotation.y = sens * 0.2 * Math.sin(TAU * p);   // balancement doux, rangées en sens opposés : raccord parfait
       g.children.forEach((panneau) => {
         const z = new THREE.Vector3(); panneau.getWorldPosition(z);
         const vu = Math.min(1, Math.max(0, (z.z + 1.5) / 5.5));   // les panneaux de derrière s'effacent
