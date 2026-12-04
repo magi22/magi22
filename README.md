@@ -20,7 +20,7 @@
 ### À propos
 
 <table><tr>
-<td width="46%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/bureau-3d.webp?v=11" alt="Scène 3D : le bureau du développeur ; le code s’écrit, un chat roux tape sur le clavier, le café fume et un post-it dit « Ça marche sur ma machine »" width="100%"></td>
+<td width="46%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.webp?v=11" alt="Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent" width="100%"></td>
 <td><p>Je m'appelle <b>Mario-Giovani ADUAYI-AKUE</b>, on m'appelle Phlorisse. Je suis développeur Front-End et Data Analyst à Dakar, au Sénégal.</p><p>Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les données en analyses et en tableaux de bord utiles.</p><p>Chez Wiicode, je suis chef de projet digital : je pilote les projets et j'encadre les plus jeunes. À côté, je forme étudiants et professionnels au web et au no-code.</p><p>J'ai aussi été designer et community manager : visuels et supports sous Photoshop, Illustrator et InDesign, stratégie de communication, réseaux sociaux et pilotage de campagnes. Côté visibilité, je fais du SEO, du SEA et du GEO, pour être trouvé sur Google comme dans les réponses des IA.</p></td>
 </tr></table>
 
@@ -37,7 +37,7 @@
 
 <table><tr>
 <td><ul><li><b>Radar</b> — mon tableau de bord de veille : chaque matin, il collecte les missions et les appels d'offres, les note sur 100, suit mes réponses et prépare dossiers et devis.</li><li><b>Scrapping</b> — mon moteur de collecte : il lit n'importe quel site et liste les structures d'un secteur dans un pays (contacts, audit du site, captures), puis livre des rapports Excel et PDF.</li><li><b>Boum Party</b> — mon jeu mobile (Flutter, version 3) : seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone, en Wi-Fi sans internet ; de La Mèche (un mot avant que la bombe explose) aux loups-garous de Pleine Lune.</li></ul></td>
-<td width="46%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/robot-3d.webp?v=11" alt="Scène 3D : un robot à antenne radar travaille à l’ordinateur et range les pages collectées dans un carton, pendant que le téléphone de Boum Party attend sur un pouf, avec lunettes de soleil et noix de coco" width="100%"></td>
+<td width="46%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/appareils.webp?v=11" alt="Scène 3D réaliste : un portable affiche wiicode.org, une tablette Boum Party et un téléphone l’appli Dëkkël" width="100%"></td>
 </tr></table>
 
 > Un site n'est fini que lorsqu'il charge vite sur un téléphone à Dakar, qu'on le trouve sur Google et qu'il fait gagner du temps à celui qui l'a commandé.
