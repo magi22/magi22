@@ -119,7 +119,7 @@ async function mur() {
       const a = (k / n) * TAU, R = 5.4;
       const panneau = new THREE.Group(); panneau.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); panneau.rotation.y = a; g.add(panneau);
       objet(boite(2.02, 1.3, 0.05, 0.07), titane, panneau, 0, 0, -0.03);
-      const img = objet(new THREE.PlaneGeometry(1.94, 1.21), affichage(textures[(k * 2 + r) % textures.length]), panneau, 0, 0, 0.0, false);
+      const img = objet(new THREE.PlaneGeometry(1.94, 1.21), affichage(textures[(r * n + k) % textures.length]), panneau, 0, 0, 0.0, false);
       panneau.userData = { img, cadre: panneau.children[0] };
     }
     return { g, n, sens };
@@ -134,8 +134,8 @@ async function mur() {
         panneau.visible = vu > 0.02;
       });
     });
-    camera.position.set(0, 0.55 + 0.12 * Math.sin(TAU * p), 13.2);
-    camera.lookAt(0, 0.12, 0);
+    camera.position.set(0, 1.9 + 0.15 * Math.sin(TAU * p), 12.6);
+    camera.lookAt(0, 0.2, 0);
   });
   camera.fov = 34; camera.updateProjectionMatrix();
 }
