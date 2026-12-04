@@ -14,7 +14,8 @@ from playwright.async_api import async_playwright
 
 ICI = Path(__file__).parent
 THREE = Path(r"C:\Users\magip\Downloads\WIICODE\wiicode-site\output\wiicode\node_modules\three")
-W, H = 520, 416
+W, H = 520, 416          # taille du rendu (avant recadrage)
+SORTIE = (440, 352)      # taille de l'image animée publiée
 
 
 def preparer():
@@ -43,7 +44,7 @@ def recadrage(sondes: list[Image.Image], marge: float = 0.04) -> tuple[int, int,
 
 async def main():
     nom = sys.argv[1]
-    ips = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+    ips = int(sys.argv[2]) if len(sys.argv) > 2 else 15
     sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI / f"{nom}.webp"
     preparer()
     async with async_playwright() as p:
@@ -62,14 +63,15 @@ async def main():
             url = await pg.evaluate(f"rendre({t})")
             return Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGBA")
         cadre = recadrage([await image(k * duree / 8) for k in range(8)])
-        images = [(await image(i * duree / n)).crop(cadre).resize((W, H), Image.LANCZOS) for i in range(n)]
+        images = [(await image(i * duree / n)).crop(cadre).resize(SORTIE, Image.LANCZOS) for i in range(n)]
         await nav.close()
     if erreurs:
         print("erreurs de la page :", erreurs[:5])
-    images[0].save(sortie, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=72, method=4)
-    planche = Image.new("RGBA", (W * 2, H * 2), (214, 219, 226, 255))
+    images[0].save(sortie, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=68, method=4)
+    sw, sh = SORTIE
+    planche = Image.new("RGBA", (sw * 2, sh * 2), (214, 219, 226, 255))
     for k, j in enumerate((0, n // 4, n // 2, 3 * n // 4)):
-        planche.alpha_composite(images[j], ((k % 2) * W, (k // 2) * H))
+        planche.alpha_composite(images[j], ((k % 2) * sw, (k // 2) * sh))
     planche.save(ICI / f"{nom}-planche.png")
     print(nom, n, "images ->", sortie.name, round(sortie.stat().st_size / 1024), "Ko")
 
