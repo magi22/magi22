@@ -112,7 +112,7 @@ async function appareils() {
 async function mur() {
   const noms = (await (await fetch("./mur.txt")).text()).trim().split("\n");
   const textures = await Promise.all(noms.map((n) => charge(`./mur-${n}.jpg`)));
-  const rangees = [[16, 0.9, 1], [16, -0.6, -1]];   // (panneaux, hauteur, sens)
+  const rangees = [[16, 2.35, 1], [16, 0.85, -1], [16, -0.65, 1]];   // (panneaux, hauteur, sens)
   const groupes = rangees.map(([n, y, sens], r) => {
     const g = new THREE.Group(); g.position.y = y; scene.add(g);
     for (let k = 0; k < n; k++) {
@@ -134,8 +134,8 @@ async function mur() {
         panneau.visible = vu > 0.02;
       });
     });
-    camera.position.set(0, 1.9 + 0.15 * Math.sin(TAU * p), 12.6);
-    camera.lookAt(0, 0.2, 0);
+    camera.position.set(0, 2.5 + 0.15 * Math.sin(TAU * p), 13.4);
+    camera.lookAt(0, 0.8, 0);
   });
   camera.fov = 34; camera.updateProjectionMatrix();
 }
