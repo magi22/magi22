@@ -34,7 +34,7 @@
 ### En ce moment
 
 <table><tr>
-<td><ul><li><b>Radar</b> — mon tableau de bord de veille : chaque matin, il collecte les missions et les appels d'offres, les note sur 100, suit mes réponses et prépare dossiers et devis.</li><li><b>Scrapping</b> — mon moteur de collecte : il lit n'importe quel site et liste les structures d'un secteur dans un pays (contacts, audit du site, captures), puis livre des rapports Excel et PDF.</li><li><b>Boum Party</b> — mon jeu mobile (Flutter, Android) : six jeux de soirée sur un seul téléphone qu'on se passe, de Tic Tac Boum au Duel de réflexes.</li></ul></td>
+<td><ul><li><b>Radar</b> — mon tableau de bord de veille : chaque matin, il collecte les missions et les appels d'offres, les note sur 100, suit mes réponses et prépare dossiers et devis.</li><li><b>Scrapping</b> — mon moteur de collecte : il lit n'importe quel site et liste les structures d'un secteur dans un pays (contacts, audit du site, captures), puis livre des rapports Excel et PDF.</li><li><b>Boum Party</b> — mon jeu mobile (Flutter, version 3) : seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone, en Wi-Fi sans internet ; de La Mèche (un mot avant que la bombe explose) aux loups-garous de Pleine Lune.</li></ul></td>
 <td width="36%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/oeuvre-vague.jpg?v=9" alt="La Grande Vague de Kanagawa (Hokusai, vers 1831), version informatique : la vague se change en données" width="100%"></td>
 </tr></table>
 
@@ -45,7 +45,7 @@
 
 - **Radar** — my watch dashboard: every morning it collects missions and tenders, scores them out of 100, tracks my answers and drafts files and quotes.
 - **Scrapping** — my data collection engine: it reads any website and lists the organisations of a sector in a country (contacts, site audit, screenshots), then delivers Excel and PDF reports.
-- **Boum Party** — my mobile game (Flutter, Android): six party games on a single phone passed around, from Tic Tac Boum to the reflex duel.
+- **Boum Party** — my mobile game (Flutter, version 3): sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone over local Wi-Fi with no internet; from La Mèche (say a word before the bomb goes off) to Pleine Lune's werewolves.
 
 > A website is only finished when it loads fast on a phone in Dakar, people find it on Google, and it saves time for whoever ordered it.
 
@@ -235,7 +235,7 @@ Renting or buying a home in Dakar without the usual traps: a website, an Android
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/projets-dark.svg?v=9"><img alt="Projets et outils : Radar (Next.js · SQLite) ; Scrapping (Python · Playwright · Scrapling) ; Chatbots multicanaux (Node.js · Hono) ; Wiicode Atelier (Next.js · Tailwind · GSAP) ; Sargal (Next.js · React Three Fiber) ; Mailing (Python) ; Boum Party (Flutter · Android) ; Ce CV (Python · SVG · Playwright)" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/projets-light.svg?v=9"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/projets-dark.svg?v=9"><img alt="Projets et outils : Radar (Next.js · SQLite) ; Scrapping (Python · Playwright · Scrapling) ; Chatbots multicanaux (Node.js · Hono) ; Wiicode Atelier (Next.js · Tailwind · GSAP) ; Sargal (Next.js · React Three Fiber) ; Mailing (Python) ; Boum Party (Flutter · Wi-Fi local) ; Ce CV (Python · SVG · Playwright)" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/projets-light.svg?v=9"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -246,7 +246,7 @@ Renting or buying a home in Dakar without the usual traps: a website, an Android
 - **Wiicode Atelier** · Next.js · Tailwind · GSAP — Méthode et modèle de site premium : un nouveau site client prêt en une commande.
 - **Sargal** · Next.js · React Three Fiber — Page de présentation du CRM SaaS multi-entreprises de Wiicode, en 3D.
 - **Mailing** · Python — Boîte à outils de prospection conforme : modèles d'e-mails, formules de vente, règles de la loi sénégalaise.
-- **Boum Party** · Flutter · Android — Six jeux de soirée sur un seul téléphone qu'on se passe : Tic Tac Boum, Duel de réflexes, Qui suis-je ?, Agents secrets…
+- **Boum Party** · Flutter · Wi-Fi local — Seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone : La Mèche, L'Intrus, Dégaine, Pleine Lune…
 - **Ce CV** · Python · SVG · Playwright — Généré par un script Python : images SVG animées, vraies captures des sites, thème clair et sombre.
 
 ---
@@ -257,7 +257,7 @@ Renting or buying a home in Dakar without the usual traps: a website, an Android
 - **Wiicode Atelier** · Next.js · Tailwind · GSAP — Method and premium website template: a new client site ready in one command.
 - **Sargal** · Next.js · React Three Fiber — Product page of Wiicode's multi-company SaaS CRM, in 3D.
 - **Mailing** · Python — Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules.
-- **Boum Party** · Flutter · Android — Six party games on a single phone passed around: Tic Tac Boum, reflex duel, Who am I?, secret agents…
+- **Boum Party** · Flutter · Wi-Fi local — Sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…
 - **This CV** · Python · SVG · Playwright — Generated by a Python script: animated SVG images, real site screenshots, light and dark themes.
 
 </details>
