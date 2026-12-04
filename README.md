@@ -51,6 +51,8 @@
 
 </details>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://cv-en-direct.vercel.app/api/activite?theme=dark"><img alt="Activité GitHub des douze derniers mois, en direct : contributions, séries de jours et courbe par semaine" src="https://cv-en-direct.vercel.app/api/activite?theme=light"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=10"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 30+ sites livrés depuis 2018, dont 19 en ligne à visiter ci-dessous ; 10+ sites maintenus après leur création par d&#x27;autres équipes ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d&#x27;IA dans l&#x27;équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=10"></picture>
 
 <details>
