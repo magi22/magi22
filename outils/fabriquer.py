@@ -47,7 +47,7 @@ DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dek
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
 PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "14"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "15"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -698,6 +698,12 @@ CONTENU = {
     "data_depots": {"Attrition client": "churn-client-streamlit", "Santé des batteries": "deep-learning-battery-health",
                     "Données bancaires": "data-viz-banque-senegal", "Chatbot de service client": "yas_chat", "E-Cantine": "ecantine-dashboard"},
     "data_demos": [("Chatbot Yas", "https://yas-chat.streamlit.app/"), ("E-Cantine", "https://ecantine-dash.streamlit.app/")],
+    # La chaîne de données, en vrai : chaque étape vient d'un de mes projets (étape, exemple, étape anglaise, exemple anglais)
+    "chaine": [("Collecter", "les promoteurs de 10 pays", "Collect", "developers from 10 countries"),
+               ("Structurer", "les rapports de la BCEAO", "Structure", "the BCEAO reports"),
+               ("Prédire", "le départ des clients", "Predict", "customer churn"),
+               ("Simuler", f"1{NB}000 tirages Monte Carlo", "Simulate", "1,000 Monte Carlo draws"),
+               ("Décider", "des tableaux de bord", "Decide", "dashboards")],
     # Projets et outils construits pour le travail (dépôts privés : aucun lien publié)
     "projets": [
         ("OUTIL", "Radar", "Veille des appels d'offres et des missions : collecte chaque matin, note sur 100, suit les réponses, prépare dossiers et devis.",
@@ -1016,14 +1022,44 @@ def carte_site(theme: str, site: tuple, rang: int) -> Doc:
     return d
 
 
-def cartes(theme: str, titre: str, sous: str, items: list[tuple], prive: bool = False) -> Doc:
+def chaine(d: Doc, y: float) -> float:
+    """La chaîne de données, en vrai : chaque étape vient d'un de mes projets ; un point la parcourt et s'arrête à chacune.
+    Sans animation : la chaîne entière, toutes les étapes allumées."""
+    E = CONTENU["chaine"]
+    n, h, duree = len(E), 150, 12
+    yl, pas = y + 50, 100 / len(E)          # chaque étape : 60 % d'arrêt, 40 % de trajet vers la suivante
+    xs = [100 + i * (W - 200) / (n - 1) for i in range(n)]
+    L, A, courbe = xs[-1] - xs[0], d.c("acc"), "cubic-bezier(.6,0,.3,1)"
+    d.r(0, y, W, h, rx=20, fill="card")
+    d.add(f'<line x1="{xs[0]}" y1="{yl}" x2="{xs[-1]}" y2="{yl}" stroke="{d.c("line")}" stroke-width="2" stroke-linecap="round"/>')
+    for x in xs:
+        d.add(f'<circle cx="{x:.1f}" cy="{yl}" r="7" fill="{d.c("card2")}" stroke="{d.c("line")}" stroke-width="2"/>')
+    fondu = d.anim(kf(("0%,92%", "opacity:1"), ("97%,100%", "opacity:0")), duree, 0, "linear")
+    d.add(f'<g class="{fondu}">')
+    etapes = lambda v: [(f"{i * pas:.0f}%,{i * pas + pas * .6:.0f}%", v(i)) for i in range(n)] + [("100%", v(n - 1))]  # noqa: E731
+    trait = d.anim(kf(*etapes(lambda i: f"transform:scaleX({max(.001, (xs[i] - xs[0]) / L):.3f})")), duree, 0, courbe, "left")
+    d.add(f'<rect x="{xs[0]}" y="{yl - 1.5}" width="{L}" height="3" rx="1.5" fill="{A}" class="{trait}"/>')
+    for i, x in enumerate(xs):
+        allume = "" if i == 0 else d.anim(kf((f"0%,{i * pas - .1:.1f}%", "opacity:0"), (f"{i * pas:.0f}%,100%", "opacity:1")), duree, 0, "linear")
+        d.add(f'<circle cx="{x:.1f}" cy="{yl}" r="7" fill="{A}" class="{allume}"/>')
+    point = d.anim(kf(*etapes(lambda i: f"transform:translateX({xs[i] - xs[0]:.0f}px)")), duree, 0, courbe)
+    d.add(f'<g class="{point}" transform="translate({L:.0f} 0)"><circle cx="{xs[0]}" cy="{yl}" r="12" fill="{A}" opacity=".18"/></g></g>')
+    for x, (nom, ex, *_) in zip(xs, E):
+        d.t(x, yl + 42, nom, "fort", 15, "ink", a="middle")
+        d.t(x, yl + 64, ex, "texte", 13, "mute", a="middle")
+    return y + h
+
+
+def cartes(theme: str, titre: str, sous: str, items: list[tuple], prive: bool = False, avec_chaine: bool = False) -> Doc:
     """Des projets en cartes douces, deux par ligne, chacun avec son animation dessinée (jamais de capture : rien de privé ne se montre)."""
     cw, gap = (W - 20) / 2, 20
     nmax = max(len(couper(it[2], "texte", 15.5, cw - 56)) for it in items)
     ch = 242 + (nmax - 1) * 23
     rangs = (len(items) + 1) // 2
-    d = Doc(HE + rangs * (ch + gap) - gap, theme)
+    d = Doc(HE + (170 if avec_chaine else 0) + rangs * (ch + gap) - gap, theme)
     y0 = entete(d, 0, titre, sous)
+    if avec_chaine:
+        y0 = chaine(d, y0) + 20
     for i, (typ, nom, desc, pile, *_, ill) in enumerate(items):
         carte_douce(d, (i % 2) * (cw + gap), y0 + (i // 2) * (ch + gap), cw, ch, ill, nom, desc, pile, nmax, typ, prive)
     return d
@@ -1233,15 +1269,19 @@ def readme(local: str | None = None) -> str:
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {s[6]}" for s in C["sites"]) +
                   f"\n\n**Also built, now offline:** {C['hors_ligne_en']}\n\n**Maintenance:** {C['maintenance_en']}\n\n**Apps:** {C['applis_en']}"), ""]
     depot = lambda x, nom: f"[{nom}](https://github.com/magi22/{C['data_depots'][x[1]]})" if x[1] in C["data_depots"] else nom  # noqa: E731
+    chaine_fr = " → ".join(f"{e[0]} ({e[1]})" for e in C["chaine"])
     for cle, titre_fr in (("data", "Data et IA"), ("projets", "Projets privés")):
-        p += [im(cle, f"{titre_fr} : " + " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), ""]
+        p += [im(cle, f"{titre_fr} : " + (f"ma chaîne de données, {chaine_fr} ; " if cle == "data" else "") +
+                 " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), ""]
         if cle == "data":   # sous la carte : le code public et les démos, en un clic
             p += [fr("**Le code :** " + " · ".join(depot(x, x[1]) for x in C["data"] if x[1] in C["data_depots"]) +
                      " — **les démos :** " + " · ".join(f"[{n}]({u})" for n, u in C["data_demos"])), ""]
         else:               # les autres dépôts privés, cités sans détail
             p += [fr(f"**Aussi en privé :** {C['prives_aussi']}"), ""]
         p += [details("En texte · English",
+                      (fr(f"**Ma chaîne de données :** {chaine_fr}") + "\n\n" if cle == "data" else "") +
                       "\n".join(f"- **{depot(x, fr(x[1]))}** · {x[3]} — {fr(x[2])}" for x in C[cle]) + "\n\n---\n\n" +
+                      ("**My data chain:** " + " → ".join(f"{e[2]} ({e[3]})" for e in C["chaine"]) + "\n\n" if cle == "data" else "") +
                       "\n".join(f"- **{depot(x, x[4])}** · {x[3]} — {x[5]}" for x in C[cle]) +
                       ("" if cle == "data" else f"\n\n**Also private:** {C['prives_aussi_en']}")), ""]
     p += [im("outils", "Boîte à outils : " + " ; ".join(f"{o[0].lower()} : {', '.join(o[2])}" for o in C["outils"])), "",
@@ -1309,7 +1349,8 @@ def main():
             "services": (services(theme), "Ce que je livre"),
             "dekkel": (dekkel(theme), "Dëkkël"),
             "sites": (seul_entete(theme, "Sites en ligne", "Vingt sites à visiter : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
-            "data": (cartes(theme, "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.", C["data"]),
+            "data": (cartes(theme, "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.", C["data"],
+                            avec_chaine=True),
                      "Data et IA"),
             "projets": (cartes(theme, "Projets privés", "Le code reste privé ; voici à quoi ils servent.", C["projets"], prive=True),
                         "Projets privés"),
