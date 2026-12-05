@@ -14,6 +14,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const quelle = new URLSearchParams(location.search).get("scene") || "appareils";
+const clair = new URLSearchParams(location.search).get("theme") === "clair";   // version pour le thème clair de GitHub
 const W = 520, H = 416, TAU = Math.PI * 2;
 const T = 8;
 window.duree = T;
@@ -153,10 +154,11 @@ async function anatomie() {
   sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
   const verre = (couleur, opacite) => new THREE.MeshPhysicalMaterial({ color: couleur, metalness: 0, roughness: 0.18, clearcoat: 1,
     clearcoatRoughness: 0.08, transparent: opacite < 1, opacity: opacite });
+  // sur le blanc de GitHub, verre bleu nuit (la couleur de Dëkkël) pour que le blanc ressorte ; sur le sombre, verre clair
+  const haut = clair ? verre(0x0b1533, 0.58) : verre(0xc4d0e2, 0.26);
   // du bas vers le haut : le squelette, la photo, le design (lettres et boutons) et les textes, sur verre clair ;
   // ordre de dessin : chaque plaque, puis sa face imprimée
-  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["images", verre(0xe9edf3, 1)], ["design", verre(0xc4d0e2, 0.26)],
-    ["textes", verre(0xc4d0e2, 0.26)]].map(([nom, mat], k) => {
+  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["images", verre(0xe9edf3, 1)], ["design", haut], ["textes", haut]].map(([nom, mat], k) => {
     const g = new THREE.Group(); scene.add(g);
     objet(boite(L + 0.1, EP, P + 0.1, 0.05), mat, g).renderOrder = 10 * k;
     const face = objet(new THREE.PlaneGeometry(L, P), affichage(t[nom]), g, 0, EP / 2 + 0.002, 0, false);
