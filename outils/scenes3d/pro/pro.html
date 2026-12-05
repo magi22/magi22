@@ -148,14 +148,15 @@ async function mur() {
 async function anatomie() {
   const t = Object.fromEntries(await Promise.all(["structure", "design", "images", "textes", "page"]
     .map(async (n) => [n, await charge(`./couches/${n}.webp`)])));
-  const L = 4, P = 2.5, EP = 0.034, ECART = 0.78;
+  const L = 4, P = 2.5, EP = 0.034, ECART = 0.85;
   const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 }));
   sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
   const verre = (couleur, opacite) => new THREE.MeshPhysicalMaterial({ color: couleur, metalness: 0, roughness: 0.18, clearcoat: 1,
     clearcoatRoughness: 0.08, transparent: opacite < 1, opacity: opacite });
-  // ordre de dessin du bas vers le haut : chaque plaque, puis sa face imprimée
-  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["design", verre(0xe9edf3, 1)], ["images", verre(0xe9edf3, 1)],
-    ["textes", verre(0x0b1322, 0.5)]].map(([nom, mat], k) => {
+  // du bas vers le haut : le squelette, la photo, le design (lettres et boutons sur verre clair), les textes sur verre fumé ;
+  // ordre de dessin : chaque plaque, puis sa face imprimée
+  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["images", verre(0xe9edf3, 1)], ["design", verre(0xdfe8f5, 0.22)],
+    ["textes", verre(0x0a1120, 0.72)]].map(([nom, mat], k) => {
     const g = new THREE.Group(); scene.add(g);
     objet(boite(L + 0.1, EP, P + 0.1, 0.05), mat, g).renderOrder = 10 * k;
     const face = objet(new THREE.PlaneGeometry(L, P), affichage(t[nom]), g, 0, EP / 2 + 0.002, 0, false);
@@ -176,7 +177,7 @@ async function anatomie() {
     peau.material.opacity = 1 - Math.min(1, e / 0.12);
     peau.visible = peau.material.opacity > 0.01;
     const yc = 0.1 + 1.5 * (EP + ECART * e);   // la caméra suit le centre de la pile et recule quand elle s'ouvre
-    const a = 0.62 + 0.22 * Math.sin(TAU * p), el = 0.52 + 0.06 * Math.sin(TAU * p + 1.1), r = 9.0 + 1.8 * e;
+    const a = 0.62 + 0.22 * Math.sin(TAU * p), el = 0.52 + 0.06 * Math.sin(TAU * p + 1.1), r = 8.4 + 1.4 * e;
     camera.position.set(Math.sin(a) * Math.cos(el) * r, yc + Math.sin(el) * r, Math.cos(a) * Math.cos(el) * r);
     camera.lookAt(0, yc, 0);
   });
