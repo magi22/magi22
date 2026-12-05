@@ -1,5 +1,5 @@
 """Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble une image AVIF animée.
-Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur|anatomie> [images par seconde=15 | apercu]
+Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur|anatomie> [images par seconde=15 | apercu] [clair|sombre]
 Écrit assets/<nom>.avif (animée : deux à trois fois plus légère qu'un WebP animé) et assets/<nom>.webp (image fixe de repli
 pour les navigateurs sans AVIF). « apercu » ne rend que huit images, en planche, pour régler une scène vite.
 La durée de la boucle vient de la page (window.duree) ; rendu en double résolution, recadré au plus près de la scène
@@ -50,6 +50,8 @@ async def main():
     nom = sys.argv[1]
     apercu = len(sys.argv) > 2 and sys.argv[2] == "apercu"
     ips = int(sys.argv[2]) if len(sys.argv) > 2 and not apercu else 15
+    theme = sys.argv[3] if len(sys.argv) > 3 else None   # deux versions : clair / sombre (thèmes de GitHub)
+    base = f"{nom}-{theme}" if theme else nom
     preparer()
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=["--allow-file-access-from-files", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
@@ -58,7 +60,7 @@ async def main():
         erreurs = []
         pg.on("pageerror", lambda e: erreurs.append(str(e)))
         pg.on("console", lambda m: erreurs.append(m.text) if m.type == "error" else None)
-        await pg.goto((ICI / "pro.html").as_uri() + f"?scene={nom}")
+        await pg.goto((ICI / "pro.html").as_uri() + f"?scene={nom}&theme={theme or ''}")
         await pg.wait_for_function("window.pret === true", timeout=180_000)
         duree = await pg.evaluate("window.duree")
         n = round(duree * ips)
@@ -81,14 +83,14 @@ async def main():
         if apercu:   # en haut sur le blanc de GitHub, en bas sur son thème sombre
             planche.paste((255, 255, 255, 255) if y == 0 else (13, 17, 23, 255), (x, y, x + sw, y + sh))
         planche.alpha_composite(images[j], (x, y))
-    planche.save(ICI / f"{nom}-planche.png")
+    planche.save(ICI / f"{base}-planche.png")
     if apercu:
-        print(nom, "aperçu ->", f"{nom}-planche.png")
+        print(base, "aperçu ->", f"{base}-planche.png")
         return
-    avif = ASSETS / f"{nom}.avif"
+    avif = ASSETS / f"{base}.avif"
     images[0].save(avif, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=QUALITE, speed=6)
-    images[round(affiche * n) % n].save(ASSETS / f"{nom}.webp", quality=82, method=6)
-    print(nom, n, "images ->", avif.name, round(avif.stat().st_size / 1024), "Ko + image fixe", f"{nom}.webp")
+    images[round(affiche * n) % n].save(ASSETS / f"{base}.webp", quality=82, method=6)
+    print(base, n, "images ->", avif.name, round(avif.stat().st_size / 1024), "Ko + image fixe", f"{base}.webp")
 
 
 asyncio.run(main())
