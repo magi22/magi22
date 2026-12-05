@@ -1,5 +1,5 @@
 """Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble une image AVIF animée.
-Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur|anatomie> [images par seconde=15 | apercu] [clair|sombre]
+Usage (depuis SCRAPPING) : uv run python rendre.py <prismes|mur|anatomie> [images par seconde=15 | apercu] [clair|sombre]
 Écrit assets/<nom>.avif (animée : deux à trois fois plus légère qu'un WebP animé) et assets/<nom>.webp (image fixe de repli
 pour les navigateurs sans AVIF). « apercu » ne rend que huit images, en planche, pour régler une scène vite.
 La durée de la boucle vient de la page (window.duree) ; rendu en double résolution, recadré au plus près de la scène
