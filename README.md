@@ -188,7 +188,7 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 **Maintenance :** plus de 10 sites créés par d’autres équipes, que j’ai repris, corrigés et maintenus : thèmes WordPress, référencement, sécurité ; un thème entièrement refait.
 
-**Applications :** Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), Kilama Shoes et E-cantine.
+**Applications :** Easy School (site d’un logiciel de gestion scolaire, React et Vite), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), Kilama Shoes et E-cantine.
 
 <details>
 <summary>En texte · English</summary>
@@ -239,7 +239,7 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 **Maintenance:** 10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.
 
-**Apps:** Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), Kilama Shoes and E-cantine.
+**Apps:** Easy School (website of a school management platform, React and Vite), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), Kilama Shoes and E-cantine.
 
 </details>
 
