@@ -1372,7 +1372,7 @@ def readme(local: str | None = None) -> str:
     lien = lambda nom, url: f'<a href="{url}">{nom}</a>' if url else nom  # noqa: E731
     p += ["### En ce moment", "", "<table><tr>",
           "<td><ul>" + "".join(f"<li><b>{lien(n, u)}</b> — {fr(t)}</li>" for n, u, t, _ in C["maintenant"]) + "</ul></td>",
-          f'<td width="46%">{scene3d("appareils", "Scène 3D réaliste : un portable affiche wiicode.org, une tablette Boum Party et un téléphone l’appli Dëkkël")}</td>',
+          f'<td width="46%">{scene3d("appareils", "Scène 3D réaliste : un portable affiche Radar, ma veille des missions ; une tablette fait tourner Boum Party ; sur la table, le rapport du Scrapping (Promoteurs immobiliers, Ghana) ouvre sa couverture")}</td>',
           "</tr></table>", "", f"> {fr(C['devise'])}", "",
           details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), "",
           vivant("activite", "Activité GitHub des douze derniers mois, en direct : contributions, séries de jours et courbe par semaine", local), ""]
