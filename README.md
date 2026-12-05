@@ -141,22 +141,12 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 </p>
 
 <p>
-<a href="https://cliniqmax.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-dark.svg?v=22"><img alt="CliniqMax (cliniqmax.com) : Logiciel de gestion des cliniques et hôpitaux : dossier patient et gestion de l’établissement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-light.svg?v=22" width="49%"></picture></a>
 <a href="https://firoisport.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-firoisport-com-dark.svg?v=22"><img alt="FIROI Sport Management (firoisport.com) : Agence de footballeurs à Lomé et à Dakar : site bilingue français et anglais." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-firoisport-com-light.svg?v=22" width="49%"></picture></a>
-</p>
-
-<p>
-<a href="https://leplatdujour.ch"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-leplatdujour-ch-dark.svg?v=22"><img alt="Plat du Jour (leplatdujour.ch) : Les plats du jour des restaurants près de chez soi, en Suisse ; installable sur le téléphone." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-leplatdujour-ch-light.svg?v=22" width="49%"></picture></a>
 <a href="https://hypnotime.eu"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-dark.svg?v=22"><img alt="Hypnotime (hypnotime.eu) : Réseau d’affaires à Paris : mise en relation d’entrepreneurs, conseil et recrutement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-light.svg?v=22" width="49%"></picture></a>
 </p>
 
 <p>
 <a href="https://directcolis.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-directcolis-vercel-app-dark.svg?v=22"><img alt="Direct Colis (directcolis.vercel.app) : Livraison et suivi de colis au Sénégal, avec une traçabilité complète." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-directcolis-vercel-app-light.svg?v=22" width="49%"></picture></a>
-<a href="https://aemesn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-dark.svg?v=22"><img alt="AEME (aemesn.com) : Agence de l’énergie du Sénégal : actualités, textes réglementaires, appels d’offres, médiathèque." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-light.svg?v=22" width="49%"></picture></a>
-</p>
-
-<p>
-<a href="https://cnod-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-dark.svg?v=22"><img alt="CNOD (cnod-sn.com) : Services, actualités et prise de rendez-vous en ligne pour les usagers." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-light.svg?v=22" width="49%"></picture></a>
 <a href="https://ssoophtalmo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-dark.svg?v=22"><img alt="Société Sénégalaise d’Ophtalmologie (ssoophtalmo.com) : La société savante des ophtalmologistes : l’association, ses membres, le public." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-light.svg?v=22" width="49%"></picture></a>
 </p>
 
@@ -166,22 +156,12 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 </p>
 
 <p>
-<a href="https://wiicar-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-dark.svg?v=22"><img alt="Autolink (wiicar-sn.com) : « Votre lien vers la voiture idéale » : acheteurs et vendeurs de véhicules au Sénégal." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-light.svg?v=22" width="49%"></picture></a>
 <a href="https://mla-consulting.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-dark.svg?v=22"><img alt="MLA Consulting (mla-consulting.org) : Cabinet de conseil à Dakar : domaines d’expertise et services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-light.svg?v=22" width="49%"></picture></a>
-</p>
-
-<p>
-<a href="https://birdes.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-dark.svg?v=22"><img alt="Birdes (birdes.org) : Cabinet-conseil : ses activités et ses services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-birdes-org-light.svg?v=22" width="49%"></picture></a>
-<a href="https://faseya.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-dark.svg?v=22"><img alt="Faseya (faseya.com) : Développement logiciel et intelligence artificielle pour les PME." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-faseya-com-light.svg?v=22" width="49%"></picture></a>
-</p>
-
-<p>
 <a href="https://wiishoot.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-dark.svg?v=22"><img alt="Wiishoot (wiishoot.com) : Maison de production audiovisuelle (Film House) : ses réalisations en vitrine." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-light.svg?v=22" width="49%"></picture></a>
-<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=22"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l’offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=22" width="49%"></picture></a>
 </p>
 
-<p>
-<a href="https://yatouze.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-dark.svg?v=22"><img alt="Yatouze (yatouze.com) : La plateforme de gestion d’entreprise et sa page de présentation." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-light.svg?v=22" width="49%"></picture></a>
+<p align="center">
+<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=22"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l’offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=22" width="49%"></picture></a>
 </p>
 
 **Aussi réalisés, aujourd’hui hors ligne :** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, et d’autres sites que je ne gère plus.
@@ -195,45 +175,29 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 - **Wiicode** · [wiicode.org](https://wiicode.org) — Site de Wiicode, agence de développement web et de logiciels sur mesure à Dakar, qui présente ses services et ses réalisations. Refonte en Next.js : 7 langues dont l’arabe, thème sombre, visibilité dans les IA.
 - **JELI France** · [jelifrance.com](https://jelifrance.com) — Site de JELI FRANCE SAS : présentation de la plateforme qui rend l’activité des entrepreneurs lisible pour les financeurs, tarifs et formulaire de contact.
-- **CliniqMax** · [cliniqmax.com](https://cliniqmax.com) — Site de CliniqMax, solution de gestion pour cliniques et hôpitaux : dossier patient, consultations, laboratoire, pharmacie, facturation et gestion de l’établissement.
 - **FIROI Sport Management** · [firoisport.com](https://firoisport.com) — Site de FIROI Sport Management, agence qui représente des footballeurs africains à Lomé et à Dakar, en français et en anglais.
-- **Plat du Jour** · [leplatdujour.ch](https://leplatdujour.ch) — Application web mobile-first : les plats du jour des restaurants près de chez soi, en Suisse, recherche par ville ou « autour de moi », installable sur l’écran d’accueil du téléphone.
 - **Hypnotime** · [hypnotime.eu](https://hypnotime.eu) — Site d’Hypnotime, plateforme parisienne qui met en relation entrepreneurs, professionnels et particuliers : réseau d’affaires, événements, conseil en stratégie de développement et recrutement de talents.
 - **Direct Colis** · [directcolis.vercel.app](https://directcolis.vercel.app) — Site de Direct Colis, service de livraison et de suivi de colis au Sénégal, avec une traçabilité complète.
-- **AEME** · [aemesn.com](https://aemesn.com) — Portail institutionnel de l’Agence pour l’Économie et la Maîtrise de l’Énergie du Sénégal. Le site présente l’agence (historique, missions, organigramme) et ses projets. Il publie les actualités, la documentation réglementaire (lois, décrets, normes, rapports), les appels d’offres et les offres d’emploi. Il comprend aussi une médiathèque et une inscription à la newsletter.
-- **CNOD** · [cnod-sn.com](https://cnod-sn.com) — Site du CNOD qui présente ses services et ses actualités. Il intègre un portail de prise de rendez-vous en ligne pour les usagers.
 - **Société Sénégalaise d’Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Site de la société savante des ophtalmologistes du Sénégal, pensé pour présenter l’association et informer ses membres et le public.
 - **Juanines** · [juanines.com](https://juanines.com) — Boutique en ligne WooCommerce avec catalogue produits, panier et tunnel de commande.
 - **Afrikati** · [afrikati.store](https://afrikati.store) — Boutique en ligne WooCommerce avec catalogue, fiches produits et panier.
-- **Autolink** · [wiicar-sn.com](https://wiicar-sn.com) — Plateforme de vente automobile « Autolink – Votre lien vers la voiture idéale », qui met en relation acheteurs et vendeurs de véhicules au Sénégal.
 - **MLA Consulting** · [mla-consulting.org](https://mla-consulting.org) — Site vitrine d’un cabinet de conseil basé à Dakar, qui présente ses domaines d’expertise et ses services.
-- **Birdes** · [birdes.org](https://birdes.org) — Site vitrine du cabinet-conseil Birdes, qui présente ses activités et ses services.
-- **Faseya** · [faseya.com](https://faseya.com) — Site de Faseya, entreprise de développement logiciel et d’intelligence artificielle pour les PME.
 - **Wiishoot** · [wiishoot.com](https://wiishoot.com) — Site de Wiishoot, maison de production audiovisuelle (Film House), qui met en avant ses réalisations.
 - **JELI Africa** · [jeli.africa](https://jeli.africa) — Plateforme de coaching financier avec présentation de l’offre, grille tarifaire et blog.
-- **Yatouze** · [yatouze.com](https://yatouze.com) — Site de la plateforme Yatouze, avec page d’accueil de présentation du service.
 
 ---
 
 - **Wiicode** · [wiicode.org](https://wiicode.org) — Website of Wiicode, a web and custom software agency in Dakar, presenting its services and work. Rebuilt in Next.js: 7 languages including Arabic, dark theme, AI search visibility.
 - **JELI France** · [jelifrance.com](https://jelifrance.com) — Website of JELI FRANCE SAS: presentation of the platform that makes entrepreneurs' activity readable for lenders, pricing and contact form.
-- **CliniqMax** · [cliniqmax.com](https://cliniqmax.com) — Website of CliniqMax, a management solution for clinics and hospitals: patient records, consultations, laboratory, pharmacy, billing and facility management.
 - **FIROI Sport Management** · [firoisport.com](https://firoisport.com) — Website of FIROI Sport Management, an agency representing African footballers from Lomé and Dakar, in French and English.
-- **Plat du Jour** · [leplatdujour.ch](https://leplatdujour.ch) — Mobile-first web app: today’s dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone’s home screen.
 - **Hypnotime** · [hypnotime.eu](https://hypnotime.eu) — Website of Hypnotime, a Paris platform connecting entrepreneurs, professionals and individuals: business network, events, development strategy consulting and talent recruitment.
 - **Direct Colis** · [directcolis.vercel.app](https://directcolis.vercel.app) — Website of Direct Colis, a parcel delivery and tracking service in Senegal, with full traceability.
-- **AEME** · [aemesn.com](https://aemesn.com) — Institutional portal of Senegal’s Agency for Energy Economy and Management: the agency (history, missions, organisation chart) and its projects, news, regulatory documents (laws, decrees, standards, reports), tenders and job offers, a media library and a newsletter sign-up.
-- **CNOD** · [cnod-sn.com](https://cnod-sn.com) — CNOD’s website presenting its services and news, with an online appointment booking portal for patients.
 - **Société Sénégalaise d’Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Website of Senegal’s learned society of ophthalmologists, presenting the association and informing its members and the public.
 - **Juanines** · [juanines.com](https://juanines.com) — WooCommerce online store with product catalogue, cart and checkout.
 - **Afrikati** · [afrikati.store](https://afrikati.store) — WooCommerce online store with catalogue, product pages and cart.
-- **Autolink** · [wiicar-sn.com](https://wiicar-sn.com) — Car sales platform “Autolink – your link to the ideal car”, connecting vehicle buyers and sellers in Senegal.
 - **MLA Consulting** · [mla-consulting.org](https://mla-consulting.org) — Showcase website of a Dakar-based consulting firm, presenting its areas of expertise and services.
-- **Birdes** · [birdes.org](https://birdes.org) — Showcase website of the consulting firm Birdes, presenting its activities and services.
-- **Faseya** · [faseya.com](https://faseya.com) — Website of Faseya, a software development and artificial intelligence company for SMEs.
 - **Wiishoot** · [wiishoot.com](https://wiishoot.com) — Website of Wiishoot, an audiovisual production house (Film House), showcasing its work.
 - **JELI Africa** · [jeli.africa](https://jeli.africa) — Financial coaching platform with offer presentation, pricing and blog.
-- **Yatouze** · [yatouze.com](https://yatouze.com) — Website of the Yatouze platform, with a landing page presenting the service.
 
 **Also built, now offline:** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage.
 
