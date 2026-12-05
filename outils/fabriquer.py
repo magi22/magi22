@@ -733,6 +733,10 @@ CONTENU = {
          "Python · Streamlit · Plotly", "E-Cantine", "Business plan of a meal platform in Dakar: 5 years simulated, 3 scenarios and 1,000 Monte Carlo draws, in a dashboard.",
          "photo:ecantine"),
     ],
+    # le code public des cartes Data (les autres projets sont privés : pas de lien) et les démos en ligne
+    "data_depots": {"Attrition client": "churn-client-streamlit", "Santé des batteries": "deep-learning-battery-health",
+                    "Données bancaires": "data-viz-banque-senegal", "Chatbot de service client": "yas_chat", "E-Cantine": "ecantine-dashboard"},
+    "data_demos": [("Chatbot Yas", "https://yas-chat.streamlit.app/"), ("E-Cantine", "https://ecantine-dash.streamlit.app/")],
     # Projets et outils construits pour le travail (dépôts privés : aucun lien publié)
     "projets": [
         ("OUTIL", "Radar", "Veille des appels d'offres et des missions : collecte chaque matin, note sur 100, suit les réponses, prépare dossiers et devis.",
@@ -1404,11 +1408,15 @@ def readme(local: str | None = None) -> str:
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {fr(s[5])}" for s in C["sites"]) + "\n\n---\n\n" +
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {s[6]}" for s in C["sites"]) +
                   f"\n\n**Also built, now offline:** {C['hors_ligne_en']}\n\n**Maintenance:** {C['maintenance_en']}\n\n**Apps:** {C['applis_en']}"), ""]
+    depot = lambda x, nom: f"[{nom}](https://github.com/magi22/{C['data_depots'][x[1]]})" if x[1] in C["data_depots"] else nom  # noqa: E731
     for cle, titre_fr in (("data", "Data et IA"), ("projets", "Projets et outils")):
-        p += [im(cle, f"{titre_fr} : " + " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), "",
-              details("En texte · English",
-                      "\n".join(f"- **{fr(x[1])}** · {x[3]} — {fr(x[2])}" for x in C[cle]) + "\n\n---\n\n" +
-                      "\n".join(f"- **{x[4]}** · {x[3]} — {x[5]}" for x in C[cle])), ""]
+        p += [im(cle, f"{titre_fr} : " + " ; ".join(f"{x[1]} ({x[3]})" for x in C[cle])), ""]
+        if cle == "data":   # sous la carte : le code public et les démos, en un clic
+            p += [fr("**Le code :** " + " · ".join(depot(x, x[1]) for x in C["data"] if x[1] in C["data_depots"]) +
+                     " — **les démos :** " + " · ".join(f"[{n}]({u})" for n, u in C["data_demos"])), ""]
+        p += [details("En texte · English",
+                      "\n".join(f"- **{depot(x, fr(x[1]))}** · {x[3]} — {fr(x[2])}" for x in C[cle]) + "\n\n---\n\n" +
+                      "\n".join(f"- **{depot(x, x[4])}** · {x[3]} — {x[5]}" for x in C[cle])), ""]
     p += [im("outils", "Boîte à outils : " + " ; ".join(f"{o[0].lower()} : {', '.join(o[2])}" for o in C["outils"])), "",
           details("En texte · English", "\n".join(f"- **{o[1]}** — {' · '.join(o[2])}" for o in C["outils"])), ""]
     p += [im("parcours", "Parcours, du plus récent au plus ancien"), "",
