@@ -27,7 +27,7 @@
 <details>
 <summary>English version</summary>
 
-> I'm Mario-Giovani ADUAYI-AKUE, though everyone calls me Phlorisse: a Front-End developer and Data Analyst working from Dakar, Senegal, for clients at home and abroad. I also come from design: as a designer and community manager, I learned to land a message in a single visual, then make it travel. Today I run the whole chain. I design the interface, build it to open fast on a phone, get it found on Google, through ads and in AI answers, then read the numbers to keep what works. At Wiicode I'm the digital project lead: I steer the projects and help the juniors grow. On the side, I teach web and no-code to students and professionals.
+> I’m Mario-Giovani ADUAYI-AKUE, though everyone calls me Phlorisse: a Front-End developer and Data Analyst working from Dakar, Senegal, for clients at home and abroad. I also come from design: as a designer and community manager, I learned to land a message in a single visual, then make it travel. Today I run the whole chain. I design the interface, build it to open fast on a phone, get it found on Google, through ads and in AI answers, then read the numbers to keep what works. At Wiicode I’m the digital project lead: I steer the projects and help the juniors grow. On the side, I teach web and no-code to students and professionals.
 
 </details>
 
@@ -47,7 +47,7 @@
 
 - **Radar** — my watch dashboard: every morning it collects missions and tenders, scores them out of 100, tracks my answers and drafts files and quotes.
 - **Scrapping** — my data collection engine: it reads any website and lists the organisations of a sector in a country (contacts, site audit, screenshots), then delivers Excel and PDF reports.
-- **Boum Party** — my mobile game (Flutter, version 3): eighteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone over local Wi-Fi with no internet; from La Mèche (say a word before the bomb goes off) to Pleine Lune's werewolves.
+- **Boum Party** — my mobile game (Flutter, version 3): eighteen party games for 2 to 20 players, on one tablet passed around or on everyone’s phone over local Wi-Fi with no internet; from La Mèche (say a word before the bomb goes off) to Pleine Lune’s werewolves.
 
 > A website is only finished when it loads fast on a phone in Dakar, people find it on Google, and it saves time for whoever ordered it.
 
@@ -55,7 +55,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://cv-en-direct.vercel.app/api/activite?theme=dark"><img alt="Activité GitHub des douze derniers mois, en direct : contributions, séries de jours et courbe par semaine" src="https://cv-en-direct.vercel.app/api/activite?theme=light"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=13"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 30+ sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous ; 10+ sites maintenus après leur création par d&#x27;autres équipes ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d&#x27;IA dans l&#x27;équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=13"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=13"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 30+ sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous ; 10+ sites maintenus après leur création par d’autres équipes ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d’IA dans l’équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=13"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -72,7 +72,7 @@
 - **10+** websites maintained after other teams built them
 - **16** juniors and interns mentored: code review, coaching, workshops
 - **90+** Lighthouse score on key projects, up from 60–70
-- **−30%** delivery time, roughly, thanks to AI tools in the team's workflow
+- **−30%** delivery time, roughly, thanks to AI tools in the team’s workflow
 
 </details>
 
@@ -116,7 +116,7 @@ Renting or buying a home in Dakar without the usual traps: a website, an Android
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/boum-dark.svg?v=13"><img alt="Boum Party, mon jeu mobile : Dix-huit jeux de soirée dans une seule application Android : une tablette qu&#x27;on se passe, ou chacun son téléphone relié à la même partie." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/boum-light.svg?v=13"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/boum-dark.svg?v=13"><img alt="Boum Party, mon jeu mobile : Dix-huit jeux de soirée dans une seule application Android : une tablette qu’on se passe, ou chacun son téléphone relié à la même partie." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/boum-light.svg?v=13"></picture>
 
 <details>
 <summary>En texte · English</summary>
@@ -125,7 +125,7 @@ Renting or buying a home in Dakar without the usual traps: a website, an Android
 
 ---
 
-Eighteen party games in one Android app, for 2 to 20 players: one tablet passed around, or everyone on their own phone over local Wi-Fi with no internet. La Mèche, L'Intrus, Dégaine, Pleine Lune, Mytho, Bluff, Le Tribunal, Cavalcade… Game engines and screens covered by automated tests.
+Eighteen party games in one Android app, for 2 to 20 players: one tablet passed around, or everyone on their own phone over local Wi-Fi with no internet. La Mèche, L’Intrus, Dégaine, Pleine Lune, Mytho, Bluff, Le Tribunal, Cavalcade… Game engines and screens covered by automated tests.
 
 </details>
 
@@ -134,28 +134,28 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 <p align="center"><picture><source type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.avif?v=13"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.webp?v=13" alt="Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent" width="53%"></picture></p>
 
 <p>
-<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-dark.svg?v=13"><img alt="Wiicode (wiicode.org) : Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l&#x27;arabe." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-light.svg?v=13" width="49%"></picture></a>
-<a href="https://jelifrance.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jelifrance-com-dark.svg?v=13"><img alt="JELI France (jelifrance.com) : Plateforme financière pour les entrepreneurs de l&#x27;UEMOA : présentation, tarifs, contact." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jelifrance-com-light.svg?v=13" width="49%"></picture></a>
+<a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-dark.svg?v=13"><img alt="Wiicode (wiicode.org) : Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l’arabe." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-light.svg?v=13" width="49%"></picture></a>
+<a href="https://jelifrance.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jelifrance-com-dark.svg?v=13"><img alt="JELI France (jelifrance.com) : Plateforme financière pour les entrepreneurs de l’UEMOA : présentation, tarifs, contact." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jelifrance-com-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://cliniqmax.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-dark.svg?v=13"><img alt="CliniqMax (cliniqmax.com) : Logiciel de gestion des cliniques et hôpitaux : dossier patient et gestion de l&#x27;établissement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-light.svg?v=13" width="49%"></picture></a>
+<a href="https://cliniqmax.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-dark.svg?v=13"><img alt="CliniqMax (cliniqmax.com) : Logiciel de gestion des cliniques et hôpitaux : dossier patient et gestion de l’établissement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cliniqmax-com-light.svg?v=13" width="49%"></picture></a>
 <a href="https://firoisport.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-firoisport-com-dark.svg?v=13"><img alt="FIROI Sport Management (firoisport.com) : Agence de footballeurs à Lomé et à Dakar : site bilingue français et anglais." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-firoisport-com-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
 <a href="https://leplatdujour.ch"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-leplatdujour-ch-dark.svg?v=13"><img alt="Plat du Jour (leplatdujour.ch) : Les plats du jour des restaurants près de chez soi, en Suisse ; installable sur le téléphone." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-leplatdujour-ch-light.svg?v=13" width="49%"></picture></a>
-<a href="https://hypnotime.eu"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-dark.svg?v=13"><img alt="Hypnotime (hypnotime.eu) : Réseau d&#x27;affaires à Paris : mise en relation d&#x27;entrepreneurs, conseil et recrutement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-light.svg?v=13" width="49%"></picture></a>
+<a href="https://hypnotime.eu"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-dark.svg?v=13"><img alt="Hypnotime (hypnotime.eu) : Réseau d’affaires à Paris : mise en relation d’entrepreneurs, conseil et recrutement." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-hypnotime-eu-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
 <a href="https://directcolis.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-directcolis-vercel-app-dark.svg?v=13"><img alt="Direct Colis (directcolis.vercel.app) : Livraison et suivi de colis au Sénégal, avec une traçabilité complète." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-directcolis-vercel-app-light.svg?v=13" width="49%"></picture></a>
-<a href="https://aemesn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-dark.svg?v=13"><img alt="AEME (aemesn.com) : Agence de l&#x27;énergie du Sénégal : actualités, textes réglementaires, appels d&#x27;offres, médiathèque." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-light.svg?v=13" width="49%"></picture></a>
+<a href="https://aemesn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-dark.svg?v=13"><img alt="AEME (aemesn.com) : Agence de l’énergie du Sénégal : actualités, textes réglementaires, appels d’offres, médiathèque." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-aemesn-com-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
 <a href="https://cnod-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-dark.svg?v=13"><img alt="CNOD (cnod-sn.com) : Services, actualités et prise de rendez-vous en ligne pour les usagers." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-cnod-sn-com-light.svg?v=13" width="49%"></picture></a>
-<a href="https://ssoophtalmo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-dark.svg?v=13"><img alt="Société Sénégalaise d&#x27;Ophtalmologie (ssoophtalmo.com) : La société savante des ophtalmologistes : l&#x27;association, ses membres, le public." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-light.svg?v=13" width="49%"></picture></a>
+<a href="https://ssoophtalmo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-dark.svg?v=13"><img alt="Société Sénégalaise d’Ophtalmologie (ssoophtalmo.com) : La société savante des ophtalmologistes : l’association, ses membres, le public." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-ssoophtalmo-com-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
@@ -165,7 +165,7 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 <p>
 <a href="https://wiicar-sn.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-dark.svg?v=13"><img alt="Autolink (wiicar-sn.com) : « Votre lien vers la voiture idéale » : acheteurs et vendeurs de véhicules au Sénégal." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicar-sn-com-light.svg?v=13" width="49%"></picture></a>
-<a href="https://mla-consulting.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-dark.svg?v=13"><img alt="MLA Consulting (mla-consulting.org) : Cabinet de conseil à Dakar : domaines d&#x27;expertise et services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-light.svg?v=13" width="49%"></picture></a>
+<a href="https://mla-consulting.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-dark.svg?v=13"><img alt="MLA Consulting (mla-consulting.org) : Cabinet de conseil à Dakar : domaines d’expertise et services." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-mla-consulting-org-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
@@ -175,11 +175,11 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 <p>
 <a href="https://wiishoot.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-dark.svg?v=13"><img alt="Wiishoot (wiishoot.com) : Maison de production audiovisuelle (Film House) : ses réalisations en vitrine." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiishoot-com-light.svg?v=13" width="49%"></picture></a>
-<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=13"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l&#x27;offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=13" width="49%"></picture></a>
+<a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=13"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l’offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 <p>
-<a href="https://yatouze.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-dark.svg?v=13"><img alt="Yatouze (yatouze.com) : La plateforme de gestion d&#x27;entreprise et sa page de présentation." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-light.svg?v=13" width="49%"></picture></a>
+<a href="https://yatouze.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-dark.svg?v=13"><img alt="Yatouze (yatouze.com) : La plateforme de gestion d’entreprise et sa page de présentation." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-yatouze-com-light.svg?v=13" width="49%"></picture></a>
 </p>
 
 **Aussi réalisés, aujourd’hui hors ligne :** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, et d’autres sites que je ne gère plus.
@@ -200,7 +200,7 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 - **Direct Colis** · [directcolis.vercel.app](https://directcolis.vercel.app) — Site de Direct Colis, service de livraison et de suivi de colis au Sénégal, avec une traçabilité complète.
 - **AEME** · [aemesn.com](https://aemesn.com) — Portail institutionnel de l’Agence pour l’Économie et la Maîtrise de l’Énergie du Sénégal. Le site présente l’agence (historique, missions, organigramme) et ses projets. Il publie les actualités, la documentation réglementaire (lois, décrets, normes, rapports), les appels d’offres et les offres d’emploi. Il comprend aussi une médiathèque et une inscription à la newsletter.
 - **CNOD** · [cnod-sn.com](https://cnod-sn.com) — Site du CNOD qui présente ses services et ses actualités. Il intègre un portail de prise de rendez-vous en ligne pour les usagers.
-- **Société Sénégalaise d'Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Site de la société savante des ophtalmologistes du Sénégal, pensé pour présenter l’association et informer ses membres et le public.
+- **Société Sénégalaise d’Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Site de la société savante des ophtalmologistes du Sénégal, pensé pour présenter l’association et informer ses membres et le public.
 - **Juanines** · [juanines.com](https://juanines.com) — Boutique en ligne WooCommerce avec catalogue produits, panier et tunnel de commande.
 - **Afrikati** · [afrikati.store](https://afrikati.store) — Boutique en ligne WooCommerce avec catalogue, fiches produits et panier.
 - **Autolink** · [wiicar-sn.com](https://wiicar-sn.com) — Plateforme de vente automobile « Autolink – Votre lien vers la voiture idéale », qui met en relation acheteurs et vendeurs de véhicules au Sénégal.
@@ -217,12 +217,12 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 - **JELI France** · [jelifrance.com](https://jelifrance.com) — Website of JELI FRANCE SAS: presentation of the platform that makes entrepreneurs' activity readable for lenders, pricing and contact form.
 - **CliniqMax** · [cliniqmax.com](https://cliniqmax.com) — Website of CliniqMax, a management solution for clinics and hospitals: patient records, consultations, laboratory, pharmacy, billing and facility management.
 - **FIROI Sport Management** · [firoisport.com](https://firoisport.com) — Website of FIROI Sport Management, an agency representing African footballers from Lomé and Dakar, in French and English.
-- **Plat du Jour** · [leplatdujour.ch](https://leplatdujour.ch) — Mobile-first web app: today's dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone's home screen.
+- **Plat du Jour** · [leplatdujour.ch](https://leplatdujour.ch) — Mobile-first web app: today’s dishes from nearby restaurants in Switzerland, search by city or around me, installable on the phone’s home screen.
 - **Hypnotime** · [hypnotime.eu](https://hypnotime.eu) — Website of Hypnotime, a Paris platform connecting entrepreneurs, professionals and individuals: business network, events, development strategy consulting and talent recruitment.
 - **Direct Colis** · [directcolis.vercel.app](https://directcolis.vercel.app) — Website of Direct Colis, a parcel delivery and tracking service in Senegal, with full traceability.
-- **AEME** · [aemesn.com](https://aemesn.com) — Institutional portal of Senegal's Agency for Energy Economy and Management: the agency (history, missions, organisation chart) and its projects, news, regulatory documents (laws, decrees, standards, reports), tenders and job offers, a media library and a newsletter sign-up.
-- **CNOD** · [cnod-sn.com](https://cnod-sn.com) — CNOD's website presenting its services and news, with an online appointment booking portal for patients.
-- **Société Sénégalaise d'Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Website of Senegal's learned society of ophthalmologists, presenting the association and informing its members and the public.
+- **AEME** · [aemesn.com](https://aemesn.com) — Institutional portal of Senegal’s Agency for Energy Economy and Management: the agency (history, missions, organisation chart) and its projects, news, regulatory documents (laws, decrees, standards, reports), tenders and job offers, a media library and a newsletter sign-up.
+- **CNOD** · [cnod-sn.com](https://cnod-sn.com) — CNOD’s website presenting its services and news, with an online appointment booking portal for patients.
+- **Société Sénégalaise d’Ophtalmologie** · [ssoophtalmo.com](https://ssoophtalmo.com) — Website of Senegal’s learned society of ophthalmologists, presenting the association and informing its members and the public.
 - **Juanines** · [juanines.com](https://juanines.com) — WooCommerce online store with product catalogue, cart and checkout.
 - **Afrikati** · [afrikati.store](https://afrikati.store) — WooCommerce online store with catalogue, product pages and cart.
 - **Autolink** · [wiicar-sn.com](https://wiicar-sn.com) — Car sales platform “Autolink – your link to the ideal car”, connecting vehicle buyers and sellers in Senegal.
@@ -260,8 +260,8 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 - **[Customer churn](https://github.com/magi22/churn-client-streamlit)** · Python · Streamlit — A neural network predicts which customers will leave; results shown in a Streamlit app.
 - **[Battery health](https://github.com/magi22/deep-learning-battery-health)** · Python · deep learning — Predicting the state of health of batteries from their measurements.
-- **[Banking data](https://github.com/magi22/data-viz-banque-senegal)** · Python · Dash — Analysis and visualisation of Senegal's banking sector data.
-- **Interactive dashboards** · Next.js · React — Big Data master's final project: data visualisation in Next.js and React.
+- **[Banking data](https://github.com/magi22/data-viz-banque-senegal)** · Python · Dash — Analysis and visualisation of Senegal’s banking sector data.
+- **Interactive dashboards** · Next.js · React — Big Data master’s final project: data visualisation in Next.js and React.
 - **[Customer service chatbot](https://github.com/magi22/yas_chat)** · LangChain · Groq · Streamlit — Customer service assistant for a Senegalese telecom operator.
 - **Real estate developers directory** · Python · Playwright — Developers from 10 countries collected, ranked and illustrated, delivered as Excel and PDF.
 - **[E-Cantine](https://github.com/magi22/ecantine-dashboard)** · Python · Streamlit · Plotly — Business plan of a meal platform in Dakar: 5 years simulated, 3 scenarios and 1,000 Monte Carlo draws, in a dashboard.
@@ -288,9 +288,9 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 - **Scrapping** · Python · Playwright · Scrapling — Reads any website and lists the organisations of a sector in a country: contacts, site audit, screenshots, reports.
 - **Multichannel chatbots** · Node.js · Hono — An assistant that answers on its own on the website, WhatsApp, Telegram and SMS, with a free AI.
 - **Wiicode Atelier** · Next.js · Tailwind · GSAP — Method and premium website template: a new client site ready in one command.
-- **Sargal** · Next.js · React Three Fiber — Product page of Wiicode's multi-company SaaS CRM, in 3D.
+- **Sargal** · Next.js · React Three Fiber — Product page of Wiicode’s multi-company SaaS CRM, in 3D.
 - **Mailing** · Python — Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules.
-- **Boum Party** · Flutter · Wi-Fi local — Eighteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…
+- **Boum Party** · Flutter · Wi-Fi local — Eighteen party games for 2 to 20 players, on one tablet passed around or on everyone’s phone: La Mèche, L’Intrus, Dégaine, Pleine Lune…
 - **This CV** · Python · SVG · Playwright — Generated by a Python script: animated SVG images, real site screenshots, light and dark themes.
 
 </details>
@@ -319,10 +319,10 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 <details>
 <summary>En texte · English</summary>
 
-- **2025 – aujourd'hui** · Chef de projet digital, Wiicode · Dakar — Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l’agence ; encadrement de 16 juniors et alternants.
+- **2025 – aujourd’hui** · Chef de projet digital, Wiicode · Dakar — Projets web et applications métiers pour plus de 10 clients ; Lighthouse de 60–70 à plus de 90 ; refonte de wiicode.org ; outillage de l’agence ; encadrement de 16 juniors et alternants.
 - **2024 – 2025** · Développeur web, Wiicode · Dakar — Maquettes Figma en composants React au pixel près ; temps de chargement réduit d’environ 40 % ; thèmes et plugins WordPress sur mesure.
 - **2022 – 2024** · Développeur web, Faseya Pro · Paris, en télétravail — Plus de 10 plateformes et sites pour des clients européens et africains : intégration, UX, mise en ligne, maintenance.
-- **2019 – aujourd'hui** · Formateur WordPress et no-code, Indépendant · Dakar — Étudiants, freelances, porteurs de projet : sites WordPress, boutiques WooCommerce, Webflow, Framer, Bubble ; pédagogie par projet.
+- **2019 – aujourd’hui** · Formateur WordPress et no-code, Indépendant · Dakar — Étudiants, freelances, porteurs de projet : sites WordPress, boutiques WooCommerce, Webflow, Framer, Bubble ; pédagogie par projet.
 - **2018 – 2022** · Webmaster et webdesigner, Indépendant · Dakar, Lomé, Lyon — Front-End, WordPress et WooCommerce pour plus de 11 clients.
 
 ---
@@ -348,9 +348,9 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 
 ---
 
-- **2022 – 2024** · Master's in Big Data & Data Strategy, Digital Campus · Dakar — Final project: interactive dashboards in Next.js and React.
-- **2018 – 2020** · Bachelor's in Computer Science, Institut national universitaire Champollion · Albi, France
-- **2017 – 2020** · Bachelor's in Business Computing, Groupe ISM (IIA) · Dakar
+- **2022 – 2024** · Master’s in Big Data & Data Strategy, Digital Campus · Dakar — Final project: interactive dashboards in Next.js and React.
+- **2018 – 2020** · Bachelor’s in Computer Science, Institut national universitaire Champollion · Albi, France
+- **2017 – 2020** · Bachelor’s in Business Computing, Groupe ISM (IIA) · Dakar
 - **2019** · Digital Referent, Simplon.co
 - Cisco CCNA and IT-Essentials, Cisco
 
