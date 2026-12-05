@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "21"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "22"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -1213,11 +1213,11 @@ def pendule(theme: str) -> Doc:
     """En-tête d'À propos : un fil à plomb se balance et coupe la page en deux faces, sombre (la question) et claire (la
     réponse). Une face ne change de phrase que lorsqu'elle est cachée : on lit une question, le fil passe, la réponse
     apparaît. Quatre paires, en boucle. Sans animation : le fil au milieu, la première paire."""
-    H, S = 360, 6.0                         # hauteur ; un aller-retour du fil, en secondes
+    H, S = 250, 6.0                         # hauteur ; un aller-retour du fil, en secondes
     N = len(PENDULE)
     T = N * S
     ENCRE, OS = "#15171C", "#EDE8DF"
-    px, py, A = W / 2, -900, 24             # le pivot, loin au-dessus ; l'amplitude, en degrés
+    px, py, A = W / 2, -1600, 14            # le pivot, loin au-dessus ; l'amplitude, en degrés
     d = Doc(H, theme)
     oscille = lambda: d.anim(kf(("0%,100%", f"transform:rotate(-{A}deg)"), ("50%", f"transform:rotate({A}deg)")), S, 0, "ease-in-out")  # noqa: E731
     origine = f"transform-origin:{px}px {py}px"
@@ -1244,7 +1244,7 @@ def pendule(theme: str) -> Doc:
                 cles = [(f"0%,{b - 100 - .01:.2f}%", "opacity:1"), (f"{b - 100:.2f}%,{a - .01:.2f}%", "opacity:0"), (f"{a:.2f}%,100%", "opacity:1")]
             cl = d.anim(kf(*cles), T, 0, "linear")
             d.t(W / 2, H / 2 + z * .35, txt, "affiche", z, encre, a="middle", cls=cl, extra=f' opacity="{1 if i == 0 else 0}"')
-        d.t(W / 2, H - 40, "Développeur Front-End & Data Analyst", "texte", 14, encre, a="middle", extra=' opacity=".6"')
+        d.t(W / 2, H - 28, "Développeur Front-End & Data Analyst", "texte", 14, encre, a="middle", extra=' opacity=".6"')
 
     d.add('<g clip-path="url(#cv)">')
     face(OS, ENCRE, True)                   # la face claire : les réponses
