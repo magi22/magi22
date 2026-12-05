@@ -46,8 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "15"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "16"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -497,7 +496,8 @@ CONTENU = {
         "metier": "Développeur Front-End & Data Analyst",
         "poste": "Chef de projet digital chez Wiicode · formateur web",
         "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
-                "chez Wiicode, à Dakar (Sénégal)."),
+                "chez Wiicode, à Dakar (Sénégal). Derrière, en 3D, une page web se construit bloc par bloc, des tours de "
+                "données s'élèvent et un anneau tourne autour : de l'interface au code, puis aux données."),
     },
     # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
     "apropos": [
@@ -829,26 +829,123 @@ def telephone(d: Doc, px, py, pw, ph, ecrans, duree, ombre=True, doigt=True):
 
 
 def banniere(theme: str) -> Doc:
-    """La couverture, sobre : le portrait, le nom, les métiers. Pas de couleur vive, rien ne bouge."""
+    """La couverture animée, sans photo (GitHub montre déjà le portrait à gauche) : le nom et les métiers, et derrière, en 3D
+    isométrique, une page web qui se construit bloc par bloc, des tours de données qui s'élèvent, un anneau qui tourne.
+    Sans animation : la construction finie."""
     b = CONTENU["banniere"]
-    H, px, py, pc = 300, 52, 52, 196
+    H = 320
     d = Doc(H, theme)
-    d.r(0, 0, W, H, rx=28, fill="card")
-    b64, _, _ = jpeg(PORTRAIT, 392, 84)
-    cid = d.uid("pp")
-    d.defs.append(f'<clipPath id="{cid}"><rect x="{px}" y="{py}" width="{pc}" height="{pc}" rx="24"/></clipPath>')
-    d.add(f'<image href="data:image/jpeg;base64,{b64}" x="{px}" y="{py}" width="{pc}" height="{pc}" clip-path="url(#{cid})"/>')
-    x0 = px + pc + 48
-    place = W - 52 - x0
-    d.t(x0, py + 16, b["kicker"], "fort", 12, "mute", ls=1.6)
-    z = min(54, place / max(largeur(n, "titre", 1) for n in NOM))
-    y1 = py + 30 + z * .82
+    fond_couverture(d, H)
+    x0 = 56
+    z = min(58, 470 / max(largeur(n, "titre", 1) for n in NOM))
+    d.t(x0, 84, b["kicker"], "fort", 12, "mute", ls=1.6)
+    y1 = 112 + z * .82
     y2 = y1 + z * 1.04
     d.t(x0, y1, NOM[0], "titre", z, "ink", ls=-1.2)
     d.t(x0, y2, NOM[1], "titre", z, "ink", ls=-1.2)
     d.t(x0, y2 + 42, b["metier"], "fort", 19, "ink2")
     d.t(x0, y2 + 68, b["poste"], "texte", 16.5, "mute")
     return d
+
+
+def fond_couverture(d: Doc, H: float, T: float = 14):
+    """En 3D isométrique : une dalle flotte, une page web s'y construit bloc par bloc (menu, titres, bouton, image, cartes), puis
+    des tours de données s'élèvent ; la plus haute, bleue, sous un faisceau de lumière. Un anneau se trace autour et une
+    lueur le parcourt ; le sol quadrillé glisse, des particules montent. Tout tient, puis redescend dans l'ordre inverse."""
+    clair = d.theme == "light"
+    A = d.c("acc")
+    C30, s, ox, oy = 0.8660254, 22.5, 712, 114
+    P = lambda x, y, z: (ox + (x - y) * C30 * s, oy + (x + y) * 0.5 * s - z * s)  # noqa: E731
+    pts = lambda *ps: " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)  # noqa: E731
+    NEUTRE = ("#FFFFFF", "#E8ECF2", "#DAE0E9") if clair else ("#29323E", "#1F2630", "#192029")
+    DALLE = ("#FCFDFE", "#E1E6EE", "#D2D9E3") if clair else ("#232B36", "#1A2029", "#151A22")
+    ENCRE = ("#5B6574", "#47505D", "#3B434F") if clair else ("#C5CEDA", "#A6B1BF", "#939FAE")
+    BLEU = ("#8AA9F0", "#3D6FD6", "#2F5EC2") if clair else ("#AFC8F8", "#7499E3", "#5D82CE")
+    arete = "#CDD4DE" if clair else "#36404D"
+    # le cadre de la couverture, et tout ce qui suit coupé à ses coins arrondis
+    d.defs.append(f'<clipPath id="cv"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
+                  f'<linearGradient id="cvf" x1="0" x2="1"><stop offset="0" stop-color="{d.c("card")}"/>'
+                  f'<stop offset="1" stop-color="{"#EDF1F9" if clair else "#131B27"}"/></linearGradient>'
+                  f'<linearGradient id="cvm" x1="0" x2="1"><stop offset=".38" stop-color="#000"/><stop offset=".66" stop-color="#fff"/></linearGradient>'
+                  f'<mask id="cvk"><rect width="{W}" height="{H}" fill="url(#cvm)"/></mask>'
+                  f'<radialGradient id="cvl"><stop offset="0" stop-color="{A}" stop-opacity="{.20 if clair else .26}"/>'
+                  f'<stop offset="1" stop-color="{A}" stop-opacity="0"/></radialGradient>'
+                  f'<linearGradient id="cvb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{A}" stop-opacity="0"/>'
+                  f'<stop offset="1" stop-color="{A}" stop-opacity="{.40 if clair else .48}"/></linearGradient>')
+    d.add('<g clip-path="url(#cv)">')
+    d.r(0, 0, W, H, fill="url(#cvf)")
+    # le sol quadrillé, qui glisse d'une case en boucle (le texte, à gauche, reste sur un fond calme)
+    pas_ = (C30 * s, 0.5 * s)
+    glisse = d.anim(kf(("0%", "transform:translate(0px,0px)"), ("100%", f"transform:translate({pas_[0]:.1f}px,{pas_[1]:.1f}px)")), 5, 0, "linear")
+    lignes = "".join(f'<line x1="{P(i, -18, 0)[0]:.1f}" y1="{P(i, -18, 0)[1]:.1f}" x2="{P(i, 26, 0)[0]:.1f}" y2="{P(i, 26, 0)[1]:.1f}"/>'
+                     f'<line x1="{P(-18, i, 0)[0]:.1f}" y1="{P(-18, i, 0)[1]:.1f}" x2="{P(26, i, 0)[0]:.1f}" y2="{P(26, i, 0)[1]:.1f}"/>'
+                     for i in range(-18, 27))
+    d.add(f'<g mask="url(#cvk)"><g class="{glisse}" stroke="{"#DCE1E8" if clair else "#232C37"}" stroke-width="1">{lignes}</g></g>')
+    # la lueur derrière la construction, qui respire
+    cx, cy = P(5.6, 3.4, 1.6)
+    souffle = d.anim(kf(("0%,100%", "opacity:.75"), ("50%", "opacity:1")), 7)
+    d.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="250" fill="url(#cvl)" class="{souffle}"/>')
+    # l'anneau : la moitié arrière se trace derrière la construction
+    rx, ry = 1.2247 * 6.6 * s, 0.7071 * 6.6 * s
+    demi = 3.1416 * (3 * (rx + ry) - ((3 * rx + ry) * (rx + 3 * ry)) ** .5) / 2
+    trace = lambda: d.anim(kf(("0%,44%", f"stroke-dashoffset:{demi:.0f};opacity:0"), ("45%", "opacity:1"),  # noqa: E731
+                              ("54%,86%", "stroke-dashoffset:0;opacity:1"), ("92%,100%", "stroke-dashoffset:0;opacity:0")), T, 0, "ease-in-out")
+    d.add(f'<path d="M{cx - rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx + rx:.1f} {cy:.1f}" fill="none" stroke="{A}" stroke-opacity=".38" '
+          f'stroke-width="1.2" stroke-dasharray="{demi:.0f}" class="{trace()}"/>')
+    # le faisceau au-dessus de la plus haute tour
+    tx, ty = P(10.45, 0.75, 7.4)
+    faisceau = d.anim(kf(("0%,50%", "opacity:0"), ("58%,80%", "opacity:1"), ("86%,100%", "opacity:0")), T)
+    d.add(f'<g class="{faisceau}"><rect x="{tx - 18:.1f}" y="-10" width="36" height="{ty + 10:.1f}" fill="url(#cvb)"/>'
+          f'<rect x="{tx - .75:.1f}" y="-10" width="1.5" height="{ty + 10:.1f}" fill="url(#cvb)"/></g>')
+    # les blocs : (x, y, z, largeur, profondeur, hauteur, teintes) dans l'ordre de construction
+    blocs = [(0, 0, 0, 9, 6, .5, DALLE),
+             (.4, .4, .5, 8.2, .8, .3, NEUTRE),
+             (.6, 1.8, .5, 4.4, .6, .55, ENCRE), (.6, 2.7, .5, 3, .6, .55, ENCRE),
+             (.6, 3.8, .5, 1.9, .7, .8, BLEU),
+             (5.6, 1.6, .5, 2.9, 2.6, 1.5, NEUTRE),
+             (.6, 4.9, .5, 2.4, .8, .7, NEUTRE), (3.4, 4.9, .5, 2.4, .8, .7, NEUTRE), (6.2, 4.9, .5, 2.3, .8, .7, NEUTRE),
+             (9.9, 5, 0, 1.1, 1.1, 1.6, NEUTRE), (9.9, 3.4, 0, 1.1, 1.1, 2.8, NEUTRE), (9.9, 1.8, 0, 1.1, 1.1, 4, NEUTRE),
+             (9.9, .2, 0, 1.1, 1.1, 7.4, BLEU)]
+    n = len(blocs)
+    debut = [2 + i * 3.4 for i in range(n)]
+    ordre = [0] + sorted(range(1, n), key=lambda i: blocs[i][0] + blocs[i][1])   # la dalle, puis de l'arrière vers l'avant
+    for i in ordre:
+        x, y, z0, w, p, h, (dessus, gauche, droite) = blocs[i]
+        z1 = z0 + h
+        g1, g2, g3 = P(x, y + p, z0), P(x + w, y + p, z0), P(x + w, y, z0)
+        cid = d.uid("cb")
+        d.defs.append(f'<clipPath id="{cid}"><polygon points="{pts(g1, g2, g3, (g3[0], -60), (g1[0], -60))}"/></clipPath>')
+        hp, a, fin = h * s, debut[i], 80 + (n - 1 - i) * 1.1
+        monte = d.anim(kf((f"0%,{a:.1f}%", f"transform:translateY({hp:.1f}px);opacity:0"),
+                          (f"{a + 6:.1f}%,{fin:.1f}%", "transform:translateY(0px);opacity:1"),
+                          (f"{fin + 5:.1f}%,100%", f"transform:translateY({hp:.1f}px);opacity:0")), T, 0, "cubic-bezier(.22,1.3,.36,1)")
+        faces = (f'<polygon points="{pts(P(x, y, z1), P(x + w, y, z1), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="{dessus}"/>'
+                 f'<polygon points="{pts(P(x, y + p, z0), P(x + w, y + p, z0), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="{gauche}"/>'
+                 f'<polygon points="{pts(P(x + w, y, z0), P(x + w, y + p, z0), P(x + w, y + p, z1), P(x + w, y, z1))}" fill="{droite}"/>')
+        if i == n - 1:   # le sommet de la plus haute tour s'allume quand le faisceau arrive
+            eclat = d.anim(kf(("0%,52%", "opacity:0"), ("60%,78%", "opacity:1"), ("86%,100%", "opacity:0")), T)
+            faces += (f'<polygon points="{pts(P(x, y, z1), P(x + w, y, z1), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="#FFFFFF" '
+                      f'opacity=".55" class="{eclat}"/>')
+        d.add(f'<g clip-path="url(#{cid})"><g class="{monte}" stroke="{arete}" stroke-width=".6" stroke-linejoin="round">{faces}</g></g>')
+    # l'anneau, moitié avant, et une lueur qui en fait le tour
+    d.add(f'<path d="M{cx + rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx - rx:.1f} {cy:.1f}" fill="none" stroke="{A}" stroke-opacity=".5" '
+          f'stroke-width="1.2" stroke-dasharray="{demi:.0f}" class="{trace()}"/>')
+    tour = d.anim(kf(("0%", f"stroke-dashoffset:{demi + 46:.0f}"), ("100%", "stroke-dashoffset:0")), 4.2, 0, "linear")
+    visible = d.anim(kf(("0%,52%", "opacity:0"), ("56%,84%", "opacity:1"), ("90%,100%", "opacity:0")), T)
+    d.add(f'<g class="{visible}"><path d="M{cx + rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx - rx:.1f} {cy:.1f}" fill="none" stroke="{A}" '
+          f'stroke-width="2.6" stroke-linecap="round" stroke-dasharray="46 {demi:.0f}" class="{tour}"/></g>')
+    # des particules qui montent, lentes, comme de la poussière dans la lumière
+    graine = 7
+    for k in range(26):
+        graine = (graine * 1103515245 + 12345) % 2 ** 31
+        px_ = 540 + graine % 450
+        graine = (graine * 1103515245 + 12345) % 2 ** 31
+        py_ = 70 + graine % 230
+        dur, dec, r_ = 5 + k % 4, (k * .73) % 6, 1.1 + (k % 3) * .45
+        monte_ = d.anim(kf(("0%", "transform:translateY(0px);opacity:0"), ("20%", "opacity:.85"), ("100%", "transform:translateY(-46px);opacity:0")),
+                        dur, dec, "linear")
+        d.add(f'<circle cx="{px_}" cy="{py_}" r="{r_:.2f}" fill="{"#7E9DE8" if clair else "#B9CDF8"}" class="{monte_}"/>')
+    d.add("</g>")
 
 
 # ------------------------------------------------------------------ sections
