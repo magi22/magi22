@@ -670,9 +670,9 @@ CONTENU = {
     "maintenance": ("plus de 10 sites créés par d'autres équipes, que j'ai repris, corrigés et maintenus : thèmes WordPress, "
                     "référencement, sécurité ; un thème entièrement refait."),
     "maintenance_en": "10+ websites built by other teams that I took over, fixed and maintained: WordPress themes, SEO, security; one theme fully rebuilt.",
-    "applis": ("Easy School (SaaS éducatif, Next.js), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
+    "applis": ("Easy School (site d'un logiciel de gestion scolaire, React et Vite), TheCyrcle (location premium), Gueye Real Estate (promoteur immobilier, Next.js), "
                "Kilama Shoes et E-cantine."),
-    "applis_en": ("Easy School (education SaaS, Next.js), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
+    "applis_en": ("Easy School (website of a school management platform, React and Vite), TheCyrcle (premium rentals), Gueye Real Estate (real estate developer, Next.js), "
                   "Kilama Shoes and E-cantine."),
     # (type, nom, ce qu'il fait, pile, nom anglais, ce qu'il fait en anglais, illustration) — le métier de Data Analyst
     "data": [
