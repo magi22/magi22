@@ -20,7 +20,7 @@
 ### À propos
 
 <table><tr>
-<td width="46%"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.webp?v=11" alt="Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent" width="100%"></td>
+<td width="46%"><picture><source media="(prefers-color-scheme: dark)" type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/anatomie-sombre.avif?v=11"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/anatomie-sombre.webp?v=11"><source type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/anatomie-clair.avif?v=11"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/anatomie-clair.webp?v=11" alt="Scène 3D : l’accueil de Dëkkël, mon application immobilière, se démonte en plaques de verre (structure, photo, design, textes) puis se rassemble" width="100%"></picture></td>
 <td><p>Je m'appelle <b>Mario-Giovani ADUAYI-AKUE</b> ; pour tout le monde, c'est Phlorisse. Développeur Front-End et Data Analyst, je travaille depuis Dakar, au Sénégal, pour des clients d'ici et d'ailleurs.</p><p>Je viens aussi de l'image : designer et community manager, j'ai appris à faire passer un message en un visuel, puis à le faire circuler.</p><p>Aujourd'hui, je tiens toute la chaîne : je dessine l'interface, je la code pour qu'elle s'ouvre vite sur un téléphone, je la fais trouver sur Google, en annonces et dans les réponses des IA, puis je lis les chiffres pour garder ce qui marche.</p><p>Chez Wiicode, je suis chef de projet digital : je pilote les projets et je fais grandir les plus jeunes. À côté, je forme étudiants et professionnels au web et au no-code.</p></td>
 </tr></table>
 
@@ -130,6 +130,8 @@ Sixteen party games in one Android app, for 2 to 20 players: one tablet passed a
 </details>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-dark.svg?v=11"><img alt="Sites en ligne" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/sites-light.svg?v=11"></picture>
+
+<p align="center"><picture><source type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.avif?v=11"><img src="https://raw.githubusercontent.com/magi22/magi22/main/assets/mur.webp?v=11" alt="Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent" width="53%"></picture></p>
 
 <p>
 <a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-dark.svg?v=11"><img alt="Wiicode (wiicode.org) : Agence web et logiciels sur mesure à Dakar ; refonte en Next.js, 7 langues dont l&#x27;arabe." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-wiicode-org-light.svg?v=11" width="49%"></picture></a>

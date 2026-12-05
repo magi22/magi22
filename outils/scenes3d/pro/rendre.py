@@ -1,5 +1,7 @@
-"""Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble un WebP animé.
-Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur> [images par seconde=15] [sortie.webp, défaut assets/<nom>.webp]
+"""Rend une scène de pro.html (Three.js, 3D réaliste) image par image dans Chromium, puis assemble une image AVIF animée.
+Usage (depuis SCRAPPING) : uv run python rendre.py <appareils|mur|anatomie> [images par seconde=15 | apercu] [clair|sombre]
+Écrit assets/<nom>.avif (animée : deux à trois fois plus légère qu'un WebP animé) et assets/<nom>.webp (image fixe de repli
+pour les navigateurs sans AVIF). « apercu » ne rend que huit images, en planche, pour régler une scène vite.
 La durée de la boucle vient de la page (window.duree) ; rendu en double résolution, recadré au plus près de la scène
 (union de huit images de la boucle), puis réduit. Three.js est recopié depuis wiicode-site (hors git)."""
 import asyncio
@@ -16,6 +18,8 @@ ICI = Path(__file__).parent
 THREE = Path(r"C:\Users\magip\Downloads\WIICODE\wiicode-site\output\wiicode\node_modules\three")
 W, H = 520, 416          # taille du rendu (avant recadrage)
 SORTIE = (440, 352)      # taille de l'image animée publiée
+QUALITE = 60             # AVIF : au-delà, le poids grimpe sans gain visible à cette taille
+ASSETS = ICI.parents[2] / "assets"
 
 
 def preparer():
@@ -44,8 +48,10 @@ def recadrage(sondes: list[Image.Image], marge: float = 0.04) -> tuple[int, int,
 
 async def main():
     nom = sys.argv[1]
-    ips = int(sys.argv[2]) if len(sys.argv) > 2 else 15
-    sortie = Path(sys.argv[3]) if len(sys.argv) > 3 else ICI.parents[2] / "assets" / f"{nom}.webp"   # publié tel quel
+    apercu = len(sys.argv) > 2 and sys.argv[2] == "apercu"
+    ips = int(sys.argv[2]) if len(sys.argv) > 2 and not apercu else 15
+    theme = sys.argv[3] if len(sys.argv) > 3 else None   # deux versions : clair / sombre (thèmes de GitHub)
+    base = f"{nom}-{theme}" if theme else nom
     preparer()
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=["--allow-file-access-from-files", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
@@ -54,7 +60,7 @@ async def main():
         erreurs = []
         pg.on("pageerror", lambda e: erreurs.append(str(e)))
         pg.on("console", lambda m: erreurs.append(m.text) if m.type == "error" else None)
-        await pg.goto((ICI / "pro.html").as_uri() + f"?scene={nom}")
+        await pg.goto((ICI / "pro.html").as_uri() + f"?scene={nom}&theme={theme or ''}")
         await pg.wait_for_function("window.pret === true", timeout=180_000)
         duree = await pg.evaluate("window.duree")
         n = round(duree * ips)
@@ -62,18 +68,29 @@ async def main():
         async def image(t: float) -> Image.Image:
             url = await pg.evaluate(f"rendre({t})")
             return Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGBA")
-        cadre = recadrage([await image(k * duree / 8) for k in range(8)])
-        images = [(await image(i * duree / n)).crop(cadre).resize(SORTIE, Image.LANCZOS) for i in range(n)]
+        sondes = [await image(k * duree / 8) for k in range(8)]
+        cadre = recadrage(sondes)
+        affiche = await pg.evaluate("window.affiche ?? 0")   # moment de la boucle gardé comme image fixe
+        images = [s.crop(cadre).resize(SORTIE, Image.LANCZOS) for s in sondes] if apercu else             [(await image(i * duree / n)).crop(cadre).resize(SORTIE, Image.LANCZOS) for i in range(n)]
         await nav.close()
     if erreurs:
         print("erreurs de la page :", erreurs[:5])
-    images[0].save(sortie, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=68, method=4)
     sw, sh = SORTIE
-    planche = Image.new("RGBA", (sw * 2, sh * 2), (214, 219, 226, 255))
-    for k, j in enumerate((0, n // 4, n // 2, 3 * n // 4)):
-        planche.alpha_composite(images[j], ((k % 2) * sw, (k // 2) * sh))
-    planche.save(ICI / f"{nom}-planche.png")
-    print(nom, n, "images ->", sortie.name, round(sortie.stat().st_size / 1024), "Ko")
+    choix = range(8) if apercu else (0, n // 4, n // 2, 3 * n // 4)
+    planche = Image.new("RGBA", (sw * 4 if apercu else sw * 2, sh * 2), (214, 219, 226, 255))
+    for k, j in enumerate(choix):
+        x, y = (k % (4 if apercu else 2)) * sw, (k // (4 if apercu else 2)) * sh
+        if apercu:   # en haut sur le blanc de GitHub, en bas sur son thème sombre
+            planche.paste((255, 255, 255, 255) if y == 0 else (13, 17, 23, 255), (x, y, x + sw, y + sh))
+        planche.alpha_composite(images[j], (x, y))
+    planche.save(ICI / f"{base}-planche.png")
+    if apercu:
+        print(base, "aperçu ->", f"{base}-planche.png")
+        return
+    avif = ASSETS / f"{base}.avif"
+    images[0].save(avif, save_all=True, append_images=images[1:], duration=round(duree * 1000 / n), loop=0, quality=QUALITE, speed=6)
+    images[round(affiche * n) % n].save(ASSETS / f"{base}.webp", quality=82, method=6)
+    print(base, n, "images ->", avif.name, round(avif.stat().st_size / 1024), "Ko + image fixe", f"{base}.webp")
 
 
 asyncio.run(main())

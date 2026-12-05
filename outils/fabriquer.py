@@ -1348,14 +1348,24 @@ def readme(local: str | None = None) -> str:
         img = im(nom_badge(etiq), f"{noms.get(etiq, etiq.capitalize())} : {val}")
         badges.append(f'<a href="{lien}">{img}</a>' if lien else img)
     p += ["<p>", *badges, "</p>", ""]
-    # le haut se lit comme une lettre : du vrai texte à côté de deux scènes 3D réalistes (outils/scenes3d/pro/)
-    scene3d = lambda n, a: f'<img src="{f"assets/{n}.webp" if local else f"{RAW}{n}.webp?v={V}"}" alt="{escape(a)}" width="100%">'  # noqa: E731
+    # le haut se lit comme une lettre : du vrai texte à côté de scènes 3D réalistes (outils/scenes3d/pro/) ; le mur ouvre « Sites en ligne »
+    # scène 3D : AVIF animé (léger) ; les navigateurs sans AVIF prennent l'image fixe en WebP ; « deux » : une version par thème
+    src3d = lambda n, ext: f"assets/{n}.{ext}" if local else f"{RAW}{n}.{ext}?v={V}"  # noqa: E731
+
+    def scene3d(n: str, a: str, w: str = "100%", deux: bool = False) -> str:
+        clair, sombre = (f"{n}-clair", f"{n}-sombre") if deux else (n, "")
+        if not (ASSETS / f"{clair}.avif").exists():   # scène pas encore rendue en AVIF : l'ancien WebP animé, seul
+            return f'<img src="{src3d(clair, "webp")}" alt="{escape(a)}" width="{w}">'
+        nuit = (f'<source media="(prefers-color-scheme: dark)" type="image/avif" srcset="{src3d(sombre, "avif")}">'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{src3d(sombre, "webp")}">') if deux else ""
+        return (f'<picture>{nuit}<source type="image/avif" srcset="{src3d(clair, "avif")}">'
+                f'<img src="{src3d(clair, "webp")}" alt="{escape(a)}" width="{w}"></picture>')
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
     p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "",
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "", "### À propos", "",
           "<table><tr>",
-          f'<td width="46%">{scene3d("mur", "Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent")}</td>',
+          f'<td width="46%">{scene3d("anatomie", "Scène 3D : l’accueil de Dëkkël, mon application immobilière, se démonte en plaques de verre (structure, photo, design, textes) puis se rassemble", deux=True)}</td>',
           "<td>" + "".join(f"<p>{gras(x)}</p>" for x in C["apropos"]) + "</td>",
           "</tr></table>", "", details("English version", f"> {C['intro_en']}"), ""]
     p += [im("pile", "Mon établi : " + ", ".join(NOMS_PILE.get(s, LOGOS[s]["titre"]) for s in C["pile"])), ""]
@@ -1381,7 +1391,8 @@ def readme(local: str | None = None) -> str:
     p += [im("boum", "Boum Party, mon jeu mobile : " + B["desc"]), "",
           details("En texte · English", f"**Boum Party** — {fr(B['desc'])} " + fr(" ; ".join(B["points"])) + ". " +
                   fr(" · ".join(B["briques"])) + ".\n\n---\n\n" + B["desc_en"]), ""]
-    p += [im("sites", "Sites en ligne"), ""]
+    p += [im("sites", "Sites en ligne"), "",
+          f'<p align="center">{scene3d("mur", "Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent", "53%")}</p>', ""]
     vignettes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
     for i in range(0, len(vignettes), 2):
         p += ["<p>", *vignettes[i:i + 2], "</p>", ""]
