@@ -72,7 +72,8 @@ CALME = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
 def fr(s: str) -> str:
-    """Espaces insécables de la typographie française (avant : ; ! ? » % et après «)."""
+    """Typographie française : apostrophe courbe (’) et espaces insécables (avant : ; ! ? » % et après «)."""
+    s = re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])", "’", s)
     s = re.sub(r" ([:;!?»%])", NB + r"\1", s)
     return s.replace("« ", "«" + NB)
 
