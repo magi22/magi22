@@ -1435,7 +1435,8 @@ def readme(local: str | None = None) -> str:
                           "l'application, illustrations dessinées en code, horloge servie en direct, logos de simple-icons, polices Archivo, "
                           "Geist et Geist Mono. Thème clair et sombre suivant le réglage de GitHub.")
           + "</sub></p>", ""]
-    return "\n".join(p)
+    # apostrophe courbe partout, aussi dans l'anglais et dans les textes des images (que escape() écrit &#x27;)
+    return re.sub(r"(?<=[A-Za-zÀ-ÿ])(?:'|&#x27;)(?=[A-Za-zÀ-ÿ])", "’", "\n".join(p))
 
 
 def apercu(theme: str) -> str:
