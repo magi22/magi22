@@ -1354,6 +1354,8 @@ def readme(local: str | None = None) -> str:
 
     def scene3d(n: str, a: str, w: str = "100%", deux: bool = False) -> str:
         clair, sombre = (f"{n}-clair", f"{n}-sombre") if deux else (n, "")
+        if not (ASSETS / f"{clair}.avif").exists():   # scène pas encore rendue en AVIF : l'ancien WebP animé, seul
+            return f'<img src="{src3d(clair, "webp")}" alt="{escape(a)}" width="{w}">'
         nuit = (f'<source media="(prefers-color-scheme: dark)" type="image/avif" srcset="{src3d(sombre, "avif")}">'
                 f'<source media="(prefers-color-scheme: dark)" srcset="{src3d(sombre, "webp")}">') if deux else ""
         return (f'<picture>{nuit}<source type="image/avif" srcset="{src3d(clair, "avif")}">'
