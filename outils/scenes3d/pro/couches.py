@@ -5,7 +5,7 @@ import asyncio
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 from playwright.async_api import async_playwright
 
 ICI = Path(__file__).parent / "couches"
@@ -41,6 +41,18 @@ GRANDS = """() => { const aire = innerWidth * innerHeight;
   document.head.insertAdjacentHTML('beforeend', '<style>[data-grand]::before, [data-grand]::after { background: none !important; }</style>'); }"""
 
 
+def relief(png: Path):
+    """Ombre douce sous les éléments clairs (lettres, boutons, textes blancs) : lisibles aussi sur le fond blanc de GitHub."""
+    im = Image.open(png).convert("RGBA")
+    a = im.getchannel("A")
+    ombre = Image.new("RGBA", im.size, (6, 12, 28, 0))
+    ombre.putalpha(ImageChops.multiply(a.filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, v * 2)), Image.new("L", im.size, 120)))
+    fond = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    fond.alpha_composite(ombre, (0, 3))
+    fond.alpha_composite(im)
+    fond.save(png)
+
+
 async def main():
     ICI.mkdir(exist_ok=True)
     async with async_playwright() as p:
@@ -66,6 +78,8 @@ async def main():
             await pg.screenshot(path=str(ICI / f"{nom}.png"), omit_background=True)
             print(nom, "ok")
         await nav.close()
+    for nom in ("design", "textes"):
+        relief(ICI / f"{nom}.png")
     for png in ICI.glob("*.png"):   # WebP : dix fois plus léger dans le dépôt, Three.js le lit pareil
         Image.open(png).save(png.with_suffix(".webp"), quality=90, method=6)
         png.unlink()
