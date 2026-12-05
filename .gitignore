@@ -10,3 +10,6 @@ outils/scenes3d/*-planche.png
 outils/scenes3d/pro/three/
 outils/scenes3d/pro/*-planche.png
 outils/scenes3d/pro/essai-*.webp
+
+# scène de la planète (code collé sans licence connue) : gardée en local, seule l’image rendue est publiée
+outils/scenes3d/planete/
