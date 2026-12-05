@@ -77,7 +77,10 @@ async def main():
     choix = range(8) if apercu else (0, n // 4, n // 2, 3 * n // 4)
     planche = Image.new("RGBA", (sw * 4 if apercu else sw * 2, sh * 2), (214, 219, 226, 255))
     for k, j in enumerate(choix):
-        planche.alpha_composite(images[j], ((k % (4 if apercu else 2)) * sw, (k // (4 if apercu else 2)) * sh))
+        x, y = (k % (4 if apercu else 2)) * sw, (k // (4 if apercu else 2)) * sh
+        if apercu:   # en haut sur le blanc de GitHub, en bas sur son thème sombre
+            planche.paste((255, 255, 255, 255) if y == 0 else (13, 17, 23, 255), (x, y, x + sw, y + sh))
+        planche.alpha_composite(images[j], (x, y))
     planche.save(ICI / f"{nom}-planche.png")
     if apercu:
         print(nom, "aperçu ->", f"{nom}-planche.png")
