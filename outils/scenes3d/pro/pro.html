@@ -96,15 +96,15 @@ async function appareils() {
   // le rapport du Scrapping : deux feuilles A4 sur la table ; la couverture glisse, se pose, puis revient
   const papier = (t) => new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
   const A4 = [1.3, 1.3 * 1.414];
-  const rapport = new THREE.Group(); rapport.position.set(1.8, 0, 1.0); rapport.rotation.y = -0.32; scene.add(rapport);
+  const rapport = new THREE.Group(); rapport.position.set(1.75, 0, 1.85); rapport.rotation.y = -0.32; scene.add(rapport);
   const dessous = objet(new THREE.BoxGeometry(A4[0], 0.004, A4[1]), papier(pages[1]), rapport, 0, 0.004, 0);
   const couv = objet(new THREE.BoxGeometry(A4[0], 0.004, A4[1]), papier(pages[0]), rapport, 0, 0.01, 0);
   [dessous, couv].forEach((m) => { m.material = [0, 1, 2, 3, 4, 5].map((i) => i === 2 ? m.material : new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.9 })); });
   const glisse = (p) => p < 0.3 ? 0 : p < 0.45 ? lisse((p - 0.3) / 0.15) : p < 0.75 ? 1 : p < 0.9 ? 1 - lisse((p - 0.75) / 0.15) : 0;
   anim.push((p) => {
     const u = glisse(p);
-    couv.position.set(1.05 * u, 0.01 + 0.18 * Math.sin(Math.PI * u), -0.12 * u);
-    couv.rotation.set(0, -0.28 * u, 0.1 * Math.sin(Math.PI * u));
+    couv.position.set(0.3 * u, 0.01 + 0.16 * Math.sin(Math.PI * u), 1.0 * u);   // vers l'avant : le haut de la page 2 apparaît
+    couv.rotation.set(0.08 * Math.sin(Math.PI * u), -0.18 * u, 0);
   });
 
   anim.push((p) => {
