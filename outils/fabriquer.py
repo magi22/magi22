@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "19"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "20"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -491,12 +491,11 @@ def illus(d: Doc, nom: str, x: float, y: float):
 # ------------------------------------------------------------------ contenu (FR d'abord, EN dans les blocs dépliants)
 CONTENU = {
     "banniere": {
-        "kicker": "PHLORISSE · DAKAR, SÉNÉGAL",
         "metier": "Développeur Front-End & Data Analyst",
-        "poste": "Chef de projet digital chez Wiicode · formateur web",
+        "roles": "Chef de projet digital chez Wiicode · Designer · SEO, SEA & GEO · Formateur · Dakar",
         "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
-                "chez Wiicode, à Dakar (Sénégal). En couverture, une mer de nuages au coucher du soleil et un tableau des "
-                "départs qui affiche DAKAR → LE MONDE."),
+                "chez Wiicode, designer, SEO, SEA et GEO, à Dakar (Sénégal). En couverture, une falaise au-dessus d'une mer de "
+                "nuages au coucher du soleil ; la nuit, une planète et sa ceinture d'astéroïdes."),
     },
     # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
     "apropos": [
@@ -831,84 +830,77 @@ FOND_NUAGES = Path(__file__).resolve().parent / "fonds" / "nuages-coucher.jpg"
 
 
 def banniere(theme: str) -> Doc:
-    """La couverture : une vraie mer de nuages au coucher du soleil, qui dérive lentement sous deux voiles de brume et un grain
-    fin ; une ligne « tableau des départs » (DAKAR → LE MONDE) dont les palettes basculent puis se posent ; mes métiers en
-    blanc, qu'une lueur chaude traverse de temps en temps. Thème sombre : la même photo, à la tombée de la nuit.
-    Le nom est écrit dans « Bonjour », juste dessous. Sans animation : la photo, la ligne posée et le titre."""
+    """La couverture, avec pour seul texte la bio. Thème clair : la mer de nuages au coucher du soleil, qui dérive ; devant, en
+    contre-jour, une falaise où quelqu'un travaille sur un ordinateur dont l'écran éclaire le sol ; un poteau et ses fils se
+    balancent. Thème sombre : le texte seul, posé ensuite sur la planète rendue en 3D (banniere-sombre.avif)."""
     b = CONTENU["banniere"]
-    H, T = 320, 12
+    H = 320
     d = Doc(H, theme)
-    sombre = d.theme == "dark"
-    im = Image.open(FOND_NUAGES).convert("RGB").resize((1800, 576), Image.LANCZOS)
-    if sombre:   # la nuit tombe : plus sombre, ombres bleutées, la lueur des nuages reste
-        a = np.asarray(im, dtype=np.float32) / 255
-        a = a ** 1.25 * .64
-        a = a + (np.array([.05, .08, .17], dtype=np.float32) - a) * .25 * (1 - a.mean(axis=2, keepdims=True))
-        im = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
-    tampon = io.BytesIO()
-    im.save(tampon, "JPEG", quality=68, optimize=True, progressive=True)
-    photo = base64.b64encode(tampon.getvalue()).decode()
-    voile = .78 if sombre else .66
     d.defs.append(f'<clipPath id="cv"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
-                  f'<linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#0A0E1A" stop-opacity="{voile}"/>'
-                  f'<stop offset=".36" stop-color="#0A0E1A" stop-opacity="{voile * .62:.2f}"/><stop offset=".64" stop-color="#0A0E1A" stop-opacity="0"/></linearGradient>'
-                  f'<linearGradient id="vb" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#0A0E1A" stop-opacity="0"/>'
-                  f'<stop offset="1" stop-color="#0A0E1A" stop-opacity=".38"/></linearGradient>'
-                  f'<radialGradient id="br"><stop offset="0" stop-color="#FFF4EA" stop-opacity="1"/><stop offset="1" stop-color="#FFF4EA" stop-opacity="0"/></radialGradient>'
-                  f'<linearGradient id="lu" x1="0" x2="1"><stop offset="0" stop-color="#FFD7A3" stop-opacity="0"/>'
-                  f'<stop offset=".5" stop-color="#FFD7A3" stop-opacity="1"/><stop offset="1" stop-color="#FFD7A3" stop-opacity="0"/></linearGradient>'
-                  f'<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" '
-                  f'stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0"/></filter>')
+                  f'<linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#0A0E1A" stop-opacity=".62"/>'
+                  f'<stop offset=".58" stop-color="#0A0E1A" stop-opacity="0"/></linearGradient>')
     d.add('<g clip-path="url(#cv)">')
-    # la photo dérive, très lentement, d'un bord à l'autre
-    derive = d.anim(kf(("0%,100%", "transform:translate(-14px,0px) scale(1.05)"), ("50%", "transform:translate(14px,-5px) scale(1.07)")),
-                    52, -13, "ease-in-out", "center")
-    d.add(f'<image href="data:image/jpeg;base64,{photo}" x="-30" y="-14" width="{W + 60}" height="{H + 28}" '
-          f'preserveAspectRatio="xMidYMid slice" class="{derive}"/>')
-    for cx, cy, rx, ry, op, dx, duree in ((660, 262, 440, 70, .16, -70, 19), (330, 292, 380, 54, .11, 60, 27)):   # deux voiles de brume
-        g = d.anim(kf(("0%,100%", "transform:translateX(0px)"), ("50%", f"transform:translateX({dx}px)")), duree)
-        d.add(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#br)" opacity="{op}" class="{g}"/>')
-    d.r(0, 0, W, H, fill="url(#vg)")   # un voile à gauche, pour que le texte se lise
-    d.r(0, 0, W, H, fill="url(#vb)")
-    d.r(0, 0, W, H, fill="#000", extra=' filter="url(#gr)"')
-    # le tableau des départs : chaque palette fait défiler quelques lettres, puis se pose ; la boucle reprend toutes les 12 s
-    x0, y0, tw, th, ecart = 56, 64, 20, 28, 3
-    graine = 5
-    for i, ch in enumerate("DAKAR → LE MONDE"):
-        tx = x0 + i * (tw + ecart)
-        d.r(tx, y0, tw, th, rx=3.5, fill="#0B1020", extra=' fill-opacity=".74"')
-        lettres = [ch]
-        for _ in range(7):
-            graine = (graine * 1103515245 + 12345) % 2 ** 31
-            lettres.append("ABCDEFGHIJKLMNOPRSTUVWXYZ"[graine % 25])
-        lettres.append(ch)
-        n, debut = len(lettres) - 1, 5 + i * .8
-        bascule = d.anim(kf((f"0%,{debut:.1f}%", f"transform:translateY(0px);animation-timing-function:steps({n},end)"),
-                            (f"{debut + 6.5:.1f}%,100%", f"transform:translateY(-{n * th}px)")), T, 0, "linear")
-        cid = d.uid("pl")
-        d.defs.append(f'<clipPath id="{cid}"><rect x="{tx}" y="{y0}" width="{tw}" height="{th}" rx="3.5"/></clipPath>')
-        d.add(f'<g clip-path="url(#{cid})"><g class="{bascule}">')
-        for k, c in enumerate(lettres):
-            d.t(tx + tw / 2, y0 + k * th + th * .7, c, "mono", 15, "#FFB774" if c == "→" else "#FFFFFF", a="middle")
-        d.add("</g></g>")
-        d.add(f'<line x1="{tx}" y1="{y0 + th / 2}" x2="{tx + tw}" y2="{y0 + th / 2}" stroke="#000" stroke-opacity=".4" stroke-width="1"/>')
-    # les métiers, en blanc ; une lueur chaude les traverse une fois par boucle
+    if theme == "light":
+        falaise(d, H)
+    d.r(0, 0, W, H, fill="url(#vg)")   # un voile à gauche, pour que la bio se lise
     m = b["metier"].split(" & ")
     lignes = (m[0], "& " + m[1])
-    z = min(46, 430 / max(largeur(fr(l), "titre", 1) for l in lignes))
-    ys = (y0 + th + 34 + z * .82, y0 + th + 34 + z * 1.9)
-    titres = ""
-    for l, y in zip(lignes, ys):
-        d.chars["titre"].update(fr(l))
-        titres += (f'<text x="{x0}" y="{y:.1f}" class="titre" font-size="{z:.1f}" letter-spacing="-1">'
-                   f'{escape(fr(l), quote=False)}</text>')
-    d.defs.append(f'<clipPath id="ct">{titres}</clipPath>')
-    d.add(f'<g fill="#FFFFFF">{titres}</g>')
-    passe = d.anim(kf(("0%,58%", "transform:translateX(0px)"), ("76%,100%", "transform:translateX(760px)")), T, 0, "ease-in-out")
-    d.add(f'<g clip-path="url(#ct)"><rect x="-240" y="{ys[0] - z:.0f}" width="220" height="{z * 2.4:.0f}" fill="url(#lu)" class="{passe}"/></g>')
-    d.t(x0, ys[1] + 42, b["poste"], "texte", 17, "#E9ECF2")
+    x0 = 56
+    z = min(44, 420 / max(largeur(fr(l), "titre", 1) for l in lignes))
+    y1 = 70 + z * .82
+    y2 = y1 + z * 1.06
+    for l, y in ((lignes[0], y1), (lignes[1], y2)):
+        d.t(x0, y, l, "titre", z, "#FFFFFF", ls=-1)
+    morceaux = b["roles"].split(" · ")   # deux lignes, coupées entre deux rôles (jamais devant un « · »)
+    k = min(range(1, len(morceaux)), key=lambda k: abs(largeur(fr(" · ".join(morceaux[:k])), "texte", 16) - largeur(fr(" · ".join(morceaux[k:])), "texte", 16)))
+    for i, l in enumerate((" · ".join(morceaux[:k]), " · ".join(morceaux[k:]))):
+        d.t(x0, y2 + 40 + i * 23, l, "texte", 16, "#E9ECF2")
     d.add("</g>")
     return d
+
+
+def falaise(d: Doc, H: float):
+    """Le décor du thème clair : la photo qui dérive sous deux voiles de brume, puis la falaise en silhouette."""
+    im = Image.open(FOND_NUAGES).convert("RGB").resize((1800, 576), Image.LANCZOS)
+    tampon = io.BytesIO()
+    im.save(tampon, "JPEG", quality=68, optimize=True, progressive=True)
+    d.defs.append('<radialGradient id="br"><stop offset="0" stop-color="#FFF4EA"/><stop offset="1" stop-color="#FFF4EA" stop-opacity="0"/></radialGradient>'
+                  '<radialGradient id="ecl"><stop offset="0" stop-color="#FFE7BF" stop-opacity=".95"/><stop offset=".45" stop-color="#FFC27A" stop-opacity=".35"/>'
+                  '<stop offset="1" stop-color="#FFB060" stop-opacity="0"/></radialGradient>')
+    derive = d.anim(kf(("0%,100%", "transform:translate(-14px,0px) scale(1.05)"), ("50%", "transform:translate(14px,-5px) scale(1.07)")),
+                    52, -13, "ease-in-out", "center")
+    d.add(f'<image href="data:image/jpeg;base64,{base64.b64encode(tampon.getvalue()).decode()}" x="-30" y="-14" width="{W + 60}" '
+          f'height="{H + 28}" preserveAspectRatio="xMidYMid slice" class="{derive}"/>')
+    for cx, cy, rx, ry, op, dx, duree in ((640, 250, 440, 70, .16, -70, 19), (330, 290, 380, 54, .11, 60, 27)):
+        g = d.anim(kf(("0%,100%", "transform:translateX(0px)"), ("50%", f"transform:translateX({dx}px)")), duree)
+        d.add(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#br)" opacity="{op}" class="{g}"/>')
+    NOIR, BORD = "#150E0A", "#8A5530"
+    # les fils, du poteau vers la droite, qui se balancent doucement
+    balance = d.anim(kf(("0%,100%", "transform:rotate(-.4deg)"), ("50%", "transform:rotate(.4deg)")), 7, 0, "ease-in-out")
+    d.add(f'<g class="{balance}" style="transform-origin:652px 122px" fill="none" stroke="{NOIR}" stroke-width="1.3" stroke-linecap="round">'
+          '<path d="M664 121 Q850 172 1040 150"/><path d="M640 124 Q840 190 1040 172"/></g>')
+    # la falaise : un plateau qui finit en à-pic à gauche, un liseré de lumière sur l'herbe
+    d.add(f'<path d="M500 320 L512 304 L519 296 L524 283 L531 276 L536 264 L546 256 L552 249 L566 244 L600 241 L640 239 L700 237 '
+          f'L760 236 L820 234 L880 232 L940 230 L1000 229 L1000 320 Z" fill="{NOIR}"/>')
+    d.add(f'<path d="M556 247 L600 241.5 L640 239.5 L700 237.5 L760 236.5 L820 234.5 L880 232.5 L940 230.5 L1000 229.5" fill="none" '
+          f'stroke="{BORD}" stroke-width="2" stroke-linecap="round" opacity=".85"/>')
+    for x in (572, 588, 611, 676, 712, 838, 866, 958, 981):   # quelques touffes d'herbe
+        y = 247 - (x - 556) * .039
+        d.add(f'<path d="M{x - 4} {y + 1} L{x - 1} {y - 7} L{x + 1} {y} L{x + 3} {y - 6} L{x + 5} {y + 1} Z" fill="{NOIR}"/>')
+    d.add(f'<path d="M846 235 C848 224 858 218 870 219 C880 220 886 226 887 233 Z" fill="{NOIR}"/>'   # un rocher sur le plateau
+          f'<path d="M851 226 C856 221 864 219 872 220" fill="none" stroke="{BORD}" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>')
+    # la cabane, le poteau penché et sa traverse
+    d.add(f'<path d="M898 232 V209 L919 195 L940 209 V231 Z" fill="{NOIR}"/><path d="M894 210 L919 192 L944 210" fill="none" '
+          f'stroke="{BORD}" stroke-width="1.2" opacity=".6"/>')
+    d.add(f'<path d="M637 240 L652 112" stroke="{NOIR}" stroke-width="4" stroke-linecap="round"/>'
+          f'<path d="M638 125 L666 120" stroke="{NOIR}" stroke-width="3" stroke-linecap="round"/>')
+    # quelqu'un, assis au bord, l'ordinateur ouvert ; l'écran éclaire le sol et respire
+    souffle = d.anim(kf(("0%,100%", "opacity:.55"), ("50%", "opacity:1")), 3.8, 0, "ease-in-out")
+    d.add(f'<ellipse cx="790" cy="236" rx="46" ry="11" fill="url(#ecl)" class="{souffle}"/>')
+    d.add(f'<g fill="{NOIR}"><ellipse cx="771" cy="234.5" rx="12" ry="3.6"/><path d="M763 234 C763 222 765 214 770 211 '
+          f'C775 214 778 222 778 234 Z"/><circle cx="770.5" cy="205.5" r="5.3"/></g>')
+    d.add(f'<path d="M780 235.5 L795 235.5" stroke="{NOIR}" stroke-width="2" stroke-linecap="round"/>'
+          f'<path d="M793 235 L797.5 221.5 L800.5 222.5 L796 235.5 Z" fill="#E6F0FF" class="{souffle}"/>')
 
 
 # ------------------------------------------------------------------ sections
@@ -1271,7 +1263,16 @@ def readme(local: str | None = None) -> str:
     p = ["<!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->", ""]
     # les liens de contact : les mêmes pastilles en haut et en bas de la page
     pastilles = ["<p align=\"center\">", *(f'<a href="{u}">{im("pastille-" + k, lib)}</a>' for k, lib, u, _ in C["contacts"]), "</p>"]
-    p += [im("banniere", C["banniere"]["alt"]), "", *pastilles, ""]
+    nuit = ASSETS / "banniere-sombre.avif"   # la nuit : la planète rendue en 3D (outils/scenes3d/planete, hors git)
+    if not nuit.exists():
+        haut = im("banniere", C["banniere"]["alt"])
+    elif local:
+        haut = f'<img alt="{escape(C["banniere"]["alt"])}" src="assets/' + ("banniere-sombre.avif" if local == "dark" else "banniere-light.svg") + '">'
+    else:
+        haut = (f'<picture><source media="(prefers-color-scheme: dark)" type="image/avif" srcset="{RAW}banniere-sombre.avif?v={V}">'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{RAW}banniere-sombre.webp?v={V}">'
+                f'<img alt="{escape(C["banniere"]["alt"])}" src="{RAW}banniere-light.svg?v={V}"></picture>')
+    p += [haut, "", *pastilles, ""]
     # scène 3D : AVIF animé (léger) ; les navigateurs sans AVIF prennent l'image fixe en WebP ; « deux » : une version par thème.
     # « cote » : l'image flotte à gauche ou à droite et le texte coule à côté, sans tableau (donc sans bordures).
     src3d = lambda n, ext: f"assets/{n}.{ext}" if local else f"{RAW}{n}.{ext}?v={V}"  # noqa: E731
