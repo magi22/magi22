@@ -16,7 +16,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const quelle = new URLSearchParams(location.search).get("scene") || "appareils";
 const clair = new URLSearchParams(location.search).get("theme") === "clair";   // version pour le thème clair de GitHub
 const W = 520, H = 416, TAU = Math.PI * 2;
-const T = 8;
+const T = quelle === "prismes" ? 9 : 8;   // trois projets : trois temps de 3 s
 window.duree = T;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(2);
@@ -187,7 +187,59 @@ async function anatomie() {
   camera.fov = 26; camera.updateProjectionMatrix();
 }
 
-await ({ mur, anatomie }[quelle] ?? appareils)();
+// « prismes » (En ce moment) : un panneau à lamelles triangulaires, comme les panneaux publicitaires qui pivotent ; chaque
+// face imprime une bande d'un vrai écran : Radar, la double page du rapport du Scrapping, Boum Party. Les lamelles tournent
+// en vague de gauche à droite, un projet après l'autre, dans l'ordre de la liste ; 3 × 120° = un tour : boucle sans saut.
+async function prismes() {
+  const [radar, page1, page2, boum] = await Promise.all(["ecm-radar", "ecm-rapport-1", "ecm-rapport-2", "tab-la-meche"]
+    .map((n) => charge(`./${n}.jpg`)));
+  // la double page du rapport, posée sur son papier crème
+  const etale = document.createElement("canvas"); etale.width = 1280; etale.height = 800;
+  const c = etale.getContext("2d"); c.fillStyle = "#ebe6dc"; c.fillRect(0, 0, 1280, 800);
+  const ph = 700, pw = Math.round(ph * 560 / 792), x0 = (1280 - 2 * pw - 36) / 2;
+  Object.assign(c, { shadowColor: "rgba(20, 30, 25, .28)", shadowBlur: 26, shadowOffsetY: 10 });
+  c.drawImage(page1.image, x0, 50, pw, ph); c.drawImage(page2.image, x0 + pw + 36, 50, pw, ph);
+  const rapport = new THREE.CanvasTexture(etale); rapport.colorSpace = THREE.SRGBColorSpace; rapport.anisotropy = 8;
+  const faces = [radar, rapport, boum].map((map) => new THREE.MeshStandardMaterial({ map, emissive: 0xffffff, emissiveMap: map,
+    emissiveIntensity: 0.55, roughness: 0.5, metalness: 0 }));   // imprimé et un peu lumineux : net de face, ombré de biais
+
+  const LB = 4.4, HB = 2.75, N = 18, w = LB / N, r = w / (2 * Math.sqrt(3));   // r : rayon du triangle inscrit
+  const panneau = new THREE.Group(); scene.add(panneau);
+  const lamelles = [];
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group(); g.position.x = -LB / 2 + w * (i + 0.5); panneau.add(g);
+    for (let k = 0; k < 3; k++) {
+      const geo = new THREE.PlaneGeometry(w, HB);
+      const uv = geo.attributes.uv;
+      for (let v = 0; v < uv.count; v++) uv.setX(v, (i + uv.getX(v)) / N);   // la bande i de l'image
+      const a = (k * TAU) / 3;
+      const face = objet(geo, faces[k], g, Math.sin(a) * r, 0, Math.cos(a) * r);
+      face.rotation.y = a;
+    }
+    lamelles.push(g);
+  }
+  // le cadre : un fond sombre et quatre bords en titane qui pincent les lamelles
+  objet(boite(LB + 0.3, HB + 0.3, 0.12, 0.06), titane, panneau, 0, 0, -r - 0.1);
+  for (const [x, y, bw, bh] of [[0, HB / 2 + 0.08, LB + 0.3, 0.16], [0, -HB / 2 - 0.08, LB + 0.3, 0.16],
+    [-LB / 2 - 0.08, 0, 0.16, HB + 0.3], [LB / 2 + 0.08, 0, 0.16, HB + 0.3]]) objet(boite(bw, bh, 2 * r + 0.16, 0.04), alu, panneau, x, y, 0);
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  sol.rotation.x = -Math.PI / 2; sol.position.y = -HB / 2 - 0.55; sol.receiveShadow = true; scene.add(sol);
+
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  window.affiche = 0.1;   // image fixe de repli : Radar
+  anim.push((p) => {
+    lamelles.forEach((g, i) => {
+      const q = (((p - i * 0.004) % 1) + 1) % 1, j = Math.floor(q * 3), u = q * 3 - j;   // la vague : chaque lamelle un peu après
+      g.rotation.y = -(j + (u < 0.62 ? 0 : ease(Math.min(1, (u - 0.62) / 0.22)))) * TAU / 3;
+    });
+    panneau.position.y = 0.04 * Math.sin(TAU * p);
+    const a = 0.36 + 0.14 * Math.sin(TAU * p), e = 0.12 + 0.04 * Math.sin(TAU * p + 0.8), d = 8.6;
+    camera.position.set(Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d);
+    camera.lookAt(0, -0.05, 0);
+  });
+}
+
+await ({ mur, anatomie, prismes }[quelle] ?? appareils)();
 window.rendre = (t) => {
   const p = (t % T) / T;
   anim.forEach((f) => f(p));
