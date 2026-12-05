@@ -1257,7 +1257,7 @@ def readme(local: str | None = None) -> str:
           details("En texte · English", f"**Boum Party** — {fr(B['desc'])} " + fr(" ; ".join(B["points"])) + ". " +
                   fr(" · ".join(B["briques"])) + ".\n\n---\n\n" + B["desc_en"]), ""]
     p += [im("sites", "Sites en ligne"), "",
-          f'<p align="center">{scene3d("mur", "Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent", "53%")}</p>', ""]
+          f'<p align="center">{scene3d("mur", "Scène 3D : un mur de mes vraies réalisations, sites et applications, en trois rangées qui se balancent ; lumière douce de jour en thème clair, lampe chaude du soir en thème sombre", "53%", True)}</p>', ""]
     vignettes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
     for i in range(0, len(vignettes), 2):
         p += ["<p>", *vignettes[i:i + 2], "</p>", ""]
