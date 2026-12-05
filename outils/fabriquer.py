@@ -48,7 +48,7 @@ RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 DIRECT = "https://cv-en-direct.vercel.app/api/"  # horloge et activité, servies en direct (dossier direct/)
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
 PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "11"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "12"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -72,7 +72,8 @@ CALME = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
 
 def fr(s: str) -> str:
-    """Espaces insécables de la typographie française (avant : ; ! ? » % et après «)."""
+    """Typographie française : apostrophe courbe (’) et espaces insécables (avant : ; ! ? » % et après «)."""
+    s = re.sub(r"(?<=[A-Za-zÀ-ÿ])'(?=[A-Za-zÀ-ÿ])", "’", s)
     s = re.sub(r" ([:;!?»%])", NB + r"\1", s)
     return s.replace("« ", "«" + NB)
 
@@ -1004,7 +1005,7 @@ def dekkel(theme: str) -> Doc:
     d.add(f'<g class="{a}">')
     telephone(d, 800, y0 + 126, 172, 340, ecrans, 18)
     d.add("</g>")
-    d.t(nx, y0 + 352, "Captures réelles du site et de l'appli.", "texte", 12.5, "mute")
+    d.t(nx, y0 + 352, "Captures réelles du site et de l’appli.", "texte", 12.5, "mute")
     return d
 
 
@@ -1054,7 +1055,7 @@ def boum(theme: str) -> Doc:
     d.add(f'<g class="{a}">')
     telephone(d, 816, y0 + 146, 140, 280, ecrans, 10, doigt=False)
     d.add("</g>")
-    d.t(tx, y0 + 352, "Captures réelles de l'application.", "texte", 12.5, "mute")
+    d.t(tx, y0 + 352, "Captures réelles de l’application.", "texte", 12.5, "mute")
     return d
 
 
