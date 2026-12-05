@@ -48,7 +48,7 @@ RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 DIRECT = "https://cv-en-direct.vercel.app/api/"  # horloge et activité, servies en direct (dossier direct/)
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
 PORTRAIT = Path(__file__).resolve().parent / "portrait.jpg"
-V = "12"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "13"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -562,10 +562,10 @@ CONTENU = {
          "(contacts, audit du site, captures), puis livre des rapports Excel et PDF.",
          "my data collection engine: it reads any website and lists the organisations of a sector in a country (contacts, site "
          "audit, screenshots), then delivers Excel and PDF reports."),
-        ("Boum Party", None, "mon jeu mobile (Flutter, version 3) : seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on "
+        ("Boum Party", None, "mon jeu mobile (Flutter, version 3) : dix-huit jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on "
          "se passe ou chacun sur son téléphone, en Wi-Fi sans internet ; de La Mèche (un mot avant que la bombe explose) aux "
          "loups-garous de Pleine Lune.",
-         "my mobile game (Flutter, version 3): sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's "
+         "my mobile game (Flutter, version 3): eighteen party games for 2 to 20 players, on one tablet passed around or on everyone's "
          "phone over local Wi-Fi with no internet; from La Mèche (say a word before the bomb goes off) to Pleine Lune's werewolves."),
     ],
     "devise": ("Un site n'est fini que lorsqu'il charge vite sur un téléphone à Dakar, qu'on le trouve sur Google et qu'il fait gagner "
@@ -631,14 +631,14 @@ CONTENU = {
     # Boum Party, le jeu mobile (README du dépôt boum-party, version 3) : jamais les jeux réservés aux adultes
     "boum": {
         "type": "JEU MOBILE · FLUTTER",
-        "sous": "Seize jeux de soirée, de 2 à 20 joueurs, sur une tablette ou un téléphone chacun.",
+        "sous": "Dix-huit jeux de soirée, de 2 à 20 joueurs, sur une tablette ou un téléphone chacun.",
         "devise": "Ce soir, on joue à quoi ?",
-        "desc": ("Seize jeux de soirée dans une seule application Android : une tablette qu'on se passe, ou chacun son téléphone "
+        "desc": ("Dix-huit jeux de soirée dans une seule application Android : une tablette qu'on se passe, ou chacun son téléphone "
                  "relié à la même partie."),
-        "points": ["16 jeux, de 2 à 20 joueurs", "Partie connectée en Wi-Fi local, sans internet", "La Mèche, L'Intrus, Dégaine, Pleine Lune…",
+        "points": ["18 jeux, de 2 à 20 joueurs", "Partie connectée en Wi-Fi local, sans internet", "La Mèche, L'Intrus, Dégaine, Pleine Lune…",
                    "Mytho, Bluff, Le Tribunal, Cavalcade…", "Tests automatiques des jeux et des écrans"],
         "briques": ["Appli · Flutter", "Soirée · Wi-Fi local", "Version 3"],
-        "desc_en": ("Sixteen party games in one Android app, for 2 to 20 players: one tablet passed around, or everyone on their own "
+        "desc_en": ("Eighteen party games in one Android app, for 2 to 20 players: one tablet passed around, or everyone on their own "
                     "phone over local Wi-Fi with no internet. La Mèche, L'Intrus, Dégaine, Pleine Lune, Mytho, Bluff, Le Tribunal, "
                     "Cavalcade… Game engines and screens covered by automated tests."),
     },
@@ -747,8 +747,8 @@ CONTENU = {
          "Next.js · React Three Fiber", "Sargal", "Product page of Wiicode's multi-company SaaS CRM, in 3D.", "photo:sargal"),
         ("PROSPECTION", "Mailing", "Boîte à outils de prospection conforme : modèles d'e-mails, formules de vente, règles de la loi sénégalaise.",
          "Python", "Mailing", "Compliant prospecting toolkit: email templates, sales formulas, Senegalese law rules.", "mail"),
-        ("JEU MOBILE", "Boum Party", "Seize jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone : La Mèche, L'Intrus, Dégaine, Pleine Lune…",
-         "Flutter · Wi-Fi local", "Boum Party", "Sixteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…", "photo:boum"),
+        ("JEU MOBILE", "Boum Party", "Dix-huit jeux de soirée de 2 à 20 joueurs, sur une tablette qu'on se passe ou chacun sur son téléphone : La Mèche, L'Intrus, Dégaine, Pleine Lune…",
+         "Flutter · Wi-Fi local", "Boum Party", "Eighteen party games for 2 to 20 players, on one tablet passed around or on everyone's phone: La Mèche, L'Intrus, Dégaine, Pleine Lune…", "photo:boum"),
         ("CODE", "Ce CV", "Généré par un script Python : images SVG animées, vraies captures des sites, thème clair et sombre.",
          "Python · SVG · Playwright", "This CV", "Generated by a Python script: animated SVG images, real site screenshots, light and dark themes.", "code"),
     ],
