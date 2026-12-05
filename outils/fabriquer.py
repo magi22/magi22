@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "17"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "18"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -495,8 +495,8 @@ CONTENU = {
         "metier": "Développeur Front-End & Data Analyst",
         "poste": "Chef de projet digital chez Wiicode · formateur web",
         "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
-                "chez Wiicode, à Dakar (Sénégal). Derrière, en 3D, une page web se construit bloc par bloc, des tours de "
-                "données s'élèvent et un anneau tourne autour : de l'interface au code, puis aux données."),
+                "chez Wiicode, à Dakar (Sénégal). À côté, un champ de barres lumineuses raconte la chaîne : une page se "
+                "dessine, ses lignes s'écrivent, une onde la fait trouver, puis des barres de données montent."),
     },
     # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
     "apropos": [
@@ -827,124 +827,158 @@ def telephone(d: Doc, px, py, pw, ph, ecrans, duree, ombre=True, doigt=True):
 
 
 def banniere(theme: str) -> Doc:
-    """La couverture animée, sans photo (GitHub montre déjà le portrait à gauche) : le nom et les métiers, et derrière, en 3D
-    isométrique, une page web qui se construit bloc par bloc, des tours de données qui s'élèvent, un anneau qui tourne.
-    Sans animation : la construction finie."""
+    """La couverture : un puits de lumière douce sous un grain fin, mes métiers à gauche, et à droite un champ de barres qui
+    raconte la chaîne (une page se dessine, ses lignes s'écrivent, une onde la fait trouver, des barres de données montent).
+    Le nom est écrit dans « Bonjour », juste dessous. Sans animation : la page écrite et le graphique."""
     b = CONTENU["banniere"]
     H = 320
     d = Doc(H, theme)
-    fond_couverture(d, H)
-    x0 = 56   # le nom est écrit dans « Bonjour » juste dessous : ici, en titre, ce que je fais
+    puits(d, H)
+    champ(d, H)
+    x0 = 56
     m = b["metier"].split(" & ")
     lignes = (m[0], "& " + m[1])
-    z = min(46, 460 / max(largeur(fr(l), "titre", 1) for l in lignes))
+    z = min(44, 410 / max(largeur(fr(l), "titre", 1) for l in lignes))
     d.t(x0, 86, b["kicker"], "fort", 12, "mute", ls=1.6)
     y1 = 114 + z * .82
     y2 = y1 + z * 1.08
     d.t(x0, y1, lignes[0], "titre", z, "ink", ls=-1)
     d.t(x0, y2, lignes[1], "titre", z, "ink", ls=-1)
     d.t(x0, y2 + 44, b["poste"], "texte", 17, "mute")
+    d.add("</g>")   # ferme le cadre ouvert par puits()
     return d
 
 
-def fond_couverture(d: Doc, H: float, T: float = 14):
-    """En 3D isométrique : une dalle flotte, une page web s'y construit bloc par bloc (menu, titres, bouton, image, cartes), puis
-    des tours de données s'élèvent ; la plus haute, bleue, sous un faisceau de lumière. Un anneau se trace autour et une
-    lueur le parcourt ; le sol quadrillé glisse, des particules montent. Tout tient, puis redescend dans l'ordre inverse."""
+def puits(d: Doc, H: float):
+    """Le fond : un dégradé doux, deux halos bleus (en haut à gauche, en bas à droite) et un grain fin ; tout est coupé aux
+    coins arrondis de la couverture (le groupe reste ouvert jusqu'à la fin de banniere())."""
     clair = d.theme == "light"
     A = d.c("acc")
-    C30, s, ox, oy = 0.8660254, 22.5, 712, 114
-    P = lambda x, y, z: (ox + (x - y) * C30 * s, oy + (x + y) * 0.5 * s - z * s)  # noqa: E731
-    pts = lambda *ps: " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)  # noqa: E731
-    NEUTRE = ("#FFFFFF", "#E8ECF2", "#DAE0E9") if clair else ("#29323E", "#1F2630", "#192029")
-    DALLE = ("#FCFDFE", "#E1E6EE", "#D2D9E3") if clair else ("#232B36", "#1A2029", "#151A22")
-    ENCRE = ("#5B6574", "#47505D", "#3B434F") if clair else ("#C5CEDA", "#A6B1BF", "#939FAE")
-    BLEU = ("#8AA9F0", "#3D6FD6", "#2F5EC2") if clair else ("#AFC8F8", "#7499E3", "#5D82CE")
-    arete = "#CDD4DE" if clair else "#36404D"
-    # le cadre de la couverture, et tout ce qui suit coupé à ses coins arrondis
+    haut, bas = ("#EDF1FA", "#F5F6F8") if clair else ("#131A26", "#141920")
     d.defs.append(f'<clipPath id="cv"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
-                  f'<linearGradient id="cvf" x1="0" x2="1"><stop offset="0" stop-color="{d.c("card")}"/>'
-                  f'<stop offset="1" stop-color="{"#EDF1F9" if clair else "#131B27"}"/></linearGradient>'
-                  f'<linearGradient id="cvm" x1="0" x2="1"><stop offset=".38" stop-color="#000"/><stop offset=".66" stop-color="#fff"/></linearGradient>'
-                  f'<mask id="cvk"><rect width="{W}" height="{H}" fill="url(#cvm)"/></mask>'
-                  f'<radialGradient id="cvl"><stop offset="0" stop-color="{A}" stop-opacity="{.20 if clair else .26}"/>'
+                  f'<linearGradient id="pf" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="{haut}"/>'
+                  f'<stop offset="1" stop-color="{bas}"/></linearGradient>'
+                  f'<radialGradient id="ph1" cx=".08" cy="0" r=".7"><stop offset="0" stop-color="{A}" stop-opacity="{.15 if clair else .20}"/>'
                   f'<stop offset="1" stop-color="{A}" stop-opacity="0"/></radialGradient>'
-                  f'<linearGradient id="cvb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{A}" stop-opacity="0"/>'
-                  f'<stop offset="1" stop-color="{A}" stop-opacity="{.40 if clair else .48}"/></linearGradient>')
+                  f'<radialGradient id="ph2" cx="1" cy="1" r=".75"><stop offset="0" stop-color="{A}" stop-opacity="{.12 if clair else .16}"/>'
+                  f'<stop offset="1" stop-color="{A}" stop-opacity="0"/></radialGradient>'
+                  f'<filter id="pg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" '
+                  f'numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 '
+                  f'{.18 if clair else .14} 0"/></filter>')
     d.add('<g clip-path="url(#cv)">')
-    d.r(0, 0, W, H, fill="url(#cvf)")
-    # le sol quadrillé, qui glisse d'une case en boucle (le texte, à gauche, reste sur un fond calme)
-    pas_ = (C30 * s, 0.5 * s)
-    glisse = d.anim(kf(("0%", "transform:translate(0px,0px)"), ("100%", f"transform:translate({pas_[0]:.1f}px,{pas_[1]:.1f}px)")), 5, 0, "linear")
-    lignes = "".join(f'<line x1="{P(i, -18, 0)[0]:.1f}" y1="{P(i, -18, 0)[1]:.1f}" x2="{P(i, 26, 0)[0]:.1f}" y2="{P(i, 26, 0)[1]:.1f}"/>'
-                     f'<line x1="{P(-18, i, 0)[0]:.1f}" y1="{P(-18, i, 0)[1]:.1f}" x2="{P(26, i, 0)[0]:.1f}" y2="{P(26, i, 0)[1]:.1f}"/>'
-                     for i in range(-18, 27))
-    d.add(f'<g mask="url(#cvk)"><g class="{glisse}" stroke="{"#DCE1E8" if clair else "#232C37"}" stroke-width="1">{lignes}</g></g>')
-    # la lueur derrière la construction, qui respire
-    cx, cy = P(5.6, 3.4, 1.6)
-    souffle = d.anim(kf(("0%,100%", "opacity:.75"), ("50%", "opacity:1")), 7)
-    d.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="250" fill="url(#cvl)" class="{souffle}"/>')
-    # l'anneau : la moitié arrière se trace derrière la construction
-    rx, ry = 1.2247 * 6.6 * s, 0.7071 * 6.6 * s
-    demi = 3.1416 * (3 * (rx + ry) - ((3 * rx + ry) * (rx + 3 * ry)) ** .5) / 2
-    trace = lambda: d.anim(kf(("0%,44%", f"stroke-dashoffset:{demi:.0f};opacity:0"), ("45%", "opacity:1"),  # noqa: E731
-                              ("54%,86%", "stroke-dashoffset:0;opacity:1"), ("92%,100%", "stroke-dashoffset:0;opacity:0")), T, 0, "ease-in-out")
-    d.add(f'<path d="M{cx - rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx + rx:.1f} {cy:.1f}" fill="none" stroke="{A}" stroke-opacity=".38" '
-          f'stroke-width="1.2" stroke-dasharray="{demi:.0f}" class="{trace()}"/>')
-    # le faisceau au-dessus de la plus haute tour
-    tx, ty = P(10.45, 0.75, 7.4)
-    faisceau = d.anim(kf(("0%,50%", "opacity:0"), ("58%,80%", "opacity:1"), ("86%,100%", "opacity:0")), T)
-    d.add(f'<g class="{faisceau}"><rect x="{tx - 18:.1f}" y="-10" width="36" height="{ty + 10:.1f}" fill="url(#cvb)"/>'
-          f'<rect x="{tx - .75:.1f}" y="-10" width="1.5" height="{ty + 10:.1f}" fill="url(#cvb)"/></g>')
-    # les blocs : (x, y, z, largeur, profondeur, hauteur, teintes) dans l'ordre de construction
-    blocs = [(0, 0, 0, 9, 6, .5, DALLE),
-             (.4, .4, .5, 8.2, .8, .3, NEUTRE),
-             (.6, 1.8, .5, 4.4, .6, .55, ENCRE), (.6, 2.7, .5, 3, .6, .55, ENCRE),
-             (.6, 3.8, .5, 1.9, .7, .8, BLEU),
-             (5.6, 1.6, .5, 2.9, 2.6, 1.5, NEUTRE),
-             (.6, 4.9, .5, 2.4, .8, .7, NEUTRE), (3.4, 4.9, .5, 2.4, .8, .7, NEUTRE), (6.2, 4.9, .5, 2.3, .8, .7, NEUTRE),
-             (9.9, 5, 0, 1.1, 1.1, 1.6, NEUTRE), (9.9, 3.4, 0, 1.1, 1.1, 2.8, NEUTRE), (9.9, 1.8, 0, 1.1, 1.1, 4, NEUTRE),
-             (9.9, .2, 0, 1.1, 1.1, 7.4, BLEU)]
-    n = len(blocs)
-    debut = [2 + i * 3.4 for i in range(n)]
-    ordre = [0] + sorted(range(1, n), key=lambda i: blocs[i][0] + blocs[i][1])   # la dalle, puis de l'arrière vers l'avant
-    for i in ordre:
-        x, y, z0, w, p, h, (dessus, gauche, droite) = blocs[i]
-        z1 = z0 + h
-        g1, g2, g3 = P(x, y + p, z0), P(x + w, y + p, z0), P(x + w, y, z0)
-        cid = d.uid("cb")
-        d.defs.append(f'<clipPath id="{cid}"><polygon points="{pts(g1, g2, g3, (g3[0], -60), (g1[0], -60))}"/></clipPath>')
-        hp, a, fin = h * s, debut[i], 80 + (n - 1 - i) * 1.1
-        monte = d.anim(kf((f"0%,{a:.1f}%", f"transform:translateY({hp:.1f}px);opacity:0"),
-                          (f"{a + 6:.1f}%,{fin:.1f}%", "transform:translateY(0px);opacity:1"),
-                          (f"{fin + 5:.1f}%,100%", f"transform:translateY({hp:.1f}px);opacity:0")), T, 0, "cubic-bezier(.22,1.3,.36,1)")
-        faces = (f'<polygon points="{pts(P(x, y, z1), P(x + w, y, z1), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="{dessus}"/>'
-                 f'<polygon points="{pts(P(x, y + p, z0), P(x + w, y + p, z0), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="{gauche}"/>'
-                 f'<polygon points="{pts(P(x + w, y, z0), P(x + w, y + p, z0), P(x + w, y + p, z1), P(x + w, y, z1))}" fill="{droite}"/>')
-        if i == n - 1:   # le sommet de la plus haute tour s'allume quand le faisceau arrive
-            eclat = d.anim(kf(("0%,52%", "opacity:0"), ("60%,78%", "opacity:1"), ("86%,100%", "opacity:0")), T)
-            faces += (f'<polygon points="{pts(P(x, y, z1), P(x + w, y, z1), P(x + w, y + p, z1), P(x, y + p, z1))}" fill="#FFFFFF" '
-                      f'opacity=".55" class="{eclat}"/>')
-        d.add(f'<g clip-path="url(#{cid})"><g class="{monte}" stroke="{arete}" stroke-width=".6" stroke-linejoin="round">{faces}</g></g>')
-    # l'anneau, moitié avant, et une lueur qui en fait le tour
-    d.add(f'<path d="M{cx + rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx - rx:.1f} {cy:.1f}" fill="none" stroke="{A}" stroke-opacity=".5" '
-          f'stroke-width="1.2" stroke-dasharray="{demi:.0f}" class="{trace()}"/>')
-    tour = d.anim(kf(("0%", f"stroke-dashoffset:{demi + 46:.0f}"), ("100%", "stroke-dashoffset:0")), 4.2, 0, "linear")
-    visible = d.anim(kf(("0%,52%", "opacity:0"), ("56%,84%", "opacity:1"), ("90%,100%", "opacity:0")), T)
-    d.add(f'<g class="{visible}"><path d="M{cx + rx:.1f} {cy:.1f} A{rx:.1f} {ry:.1f} 0 0 1 {cx - rx:.1f} {cy:.1f}" fill="none" stroke="{A}" '
-          f'stroke-width="2.6" stroke-linecap="round" stroke-dasharray="46 {demi:.0f}" class="{tour}"/></g>')
-    # des particules qui montent, lentes, comme de la poussière dans la lumière
-    graine = 7
-    for k in range(26):
-        graine = (graine * 1103515245 + 12345) % 2 ** 31
-        px_ = 540 + graine % 450
-        graine = (graine * 1103515245 + 12345) % 2 ** 31
-        py_ = 70 + graine % 230
-        dur, dec, r_ = 5 + k % 4, (k * .73) % 6, 1.1 + (k % 3) * .45
-        monte_ = d.anim(kf(("0%", "transform:translateY(0px);opacity:0"), ("20%", "opacity:.85"), ("100%", "transform:translateY(-46px);opacity:0")),
-                        dur, dec, "linear")
-        d.add(f'<circle cx="{px_}" cy="{py_}" r="{r_:.2f}" fill="{"#7E9DE8" if clair else "#B9CDF8"}" class="{monte_}"/>')
-    d.add("</g>")
+    d.r(0, 0, W, H, fill="url(#pf)")
+    for f, dx, dy, duree in (("url(#ph1)", 60, 18, 20), ("url(#ph2)", -50, -14, 24)):   # les halos glissent, très lentement
+        g = d.anim(kf(("0%,100%", "transform:translate(0px,0px)"), ("50%", f"transform:translate({dx}px,{dy}px)")), duree)
+        d.r(-80, -40, W + 160, H + 80, fill=f, extra=f' class="{g}"')
+    d.r(0, 0, W, H, fill="#000", extra=' filter="url(#pg)"')
+
+
+def champ(d: Doc, H: float, T: float = 10):
+    """Un champ de barres verticales, colonne par colonne (une barre par case, plus large et plus foncée là où « ça se
+    passe »), qui raconte la chaîne en dix secondes :
+      0-16 %  une page se dessine, colonne après colonne (le papier, le menu, le titre, l'image) ;
+      16-40 % ses lignes s'écrivent, de gauche à droite ;
+      42-60 % une onde part de la page et traverse le champ ; trois pages voisines s'allument quand elle les touche ;
+      56-82 % des barres de données montent, la plus haute au bout ;
+      puis tout s'efface et recommence. Le reste du champ scintille doucement."""
+    clair = d.theme == "light"
+    R = ({1: "#1E4FB8", 2: "#3D6FD6", 3: "#7FA2EC", 4: "#BCCDF3"} if clair else
+         {1: "#DCE7FD", 2: "#9DBDF6", 3: "#5B84D6", 4: "#2C4370"})
+    LARG = {1: 3.6, 2: 2.7, 3: 1.8, 4: 1.1}
+    ETINCELLE = "#0B2A6B" if clair else "#FFFFFF"
+    X0, PX, PY, TIRET, NC, NR = 436, 9, 11, 7.5, 63, 29
+    cx = lambda c: X0 + c * PX  # noqa: E731
+    cy = lambda r: 3 + r * PY  # noqa: E731
+    graine = [11]
+
+    def alea() -> float:
+        graine[0] = (graine[0] * 1103515245 + 12345) % 2 ** 31
+        return graine[0] / 2 ** 31
+
+    def barres(cases, niveau, classe="", extra=""):
+        """Une case = un tiret vertical ; les cases voisines d'une colonne ne font qu'un trait en pointillé."""
+        par_col = {}
+        for c, r in cases:
+            par_col.setdefault(c, set()).add(r)
+        traits = []
+        for c, rs in sorted(par_col.items()):
+            rs = sorted(rs)
+            debut = prec = rs[0]
+            for r in rs[1:] + [None]:
+                if r is not None and r == prec + 1:
+                    prec = r
+                    continue
+                traits.append(f"M{cx(c)} {cy(debut)}V{cy(prec) + TIRET}")
+                if r is not None:
+                    debut = prec = r
+        if traits:
+            cl = f' class="{classe}"' if classe else ""
+            d.add(f'<path d="{"".join(traits)}" fill="none" stroke="{R[niveau]}" stroke-width="{LARG[niveau]}" '
+                  f'stroke-dasharray="{TIRET} {PY - TIRET}"{cl}{extra}/>')
+
+    apparait = lambda a: d.anim(kf((f"0%,{a:.1f}%", "opacity:0"), (f"{a + 1.8:.1f}%,100%", "opacity:1")), T, 0, "ease-out")  # noqa: E731
+    # les zones occupées par l'histoire restent nettes (pas de scintillement dessous)
+    page = (24, 39, 4, 21)                       # colonnes 24-39, rangées 4-21
+    graphe = (47, 62, 10, 26)
+    voisines = [(8, 3), (43, 2), (41, 21)]      # coin haut-gauche de trois petites pages (4 × 5 cases)
+    dans = lambda c, r, z: z[0] <= c <= z[1] and z[2] <= r <= z[3]  # noqa: E731
+    libre = lambda c, r: not dans(c, r, page) and not dans(c, r, graphe) and not any(  # noqa: E731
+        vx - 1 <= c <= vx + 4 and vy - 1 <= r <= vy + 5 for vx, vy in voisines)
+    d.defs.append(f'<linearGradient id="cm" x1="0" x2="1"><stop offset=".46" stop-color="#000"/><stop offset=".64" stop-color="#fff"/>'
+                  f'</linearGradient><mask id="ck"><rect width="{W}" height="{H}" fill="url(#cm)"/></mask>')
+    d.add('<g mask="url(#ck)">')
+    # l'écran : une ligne fine par colonne, une grille large
+    d.add(f'<path d="{"".join(f"M{cx(c)} 0V{H}" for c in range(NC))}" stroke="{R[4]}" stroke-width=".7" opacity="{.16 if clair else .22}"/>')
+    d.add(f'<path d="{"".join(f"M{x} 0V{H}" for x in range(476, W, 96))}{"".join(f"M0 {y}H{W}" for y in range(42, H, 96))}" '
+          f'stroke="{d.c("ink")}" stroke-opacity=".07" stroke-width="1"/>')
+    # le champ au repos : des tirets pâles qui scintillent, en cinq rythmes
+    repos = [(c, r) for c in range(NC) for r in range(NR) if alea() < .16 and libre(c, r)]
+    for k in range(5):
+        cl = d.anim(kf(("0%,100%", "opacity:.4"), ("50%", "opacity:.95")), 3.2 + k * .7, -k * .9)
+        barres(repos[k::5], 4, cl)
+    barres([(c, r) for c in range(NC) for r in range(NR) if alea() < .03 and libre(c, r)], 3, extra=' opacity=".55"')
+    # l'onde : chaque case s'allume un instant, d'autant plus tard qu'elle est loin de la page
+    ox_, oy_, vitesse, t0 = 31.5, 12.5, 200.0, .42 * T
+    eclair = d.uid("ke")
+    d.css += f"@keyframes {eclair}{{0%{{opacity:0}}1.5%{{opacity:1}}6%,100%{{opacity:0}}}}"
+    anneaux = {}
+    for c in range(NC):
+        for r in range(NR):
+            dist = (((c - ox_) * PX) ** 2 + ((r - oy_) * PY) ** 2) ** .5
+            if 70 < dist < 360 and alea() < .55 and not dans(c, r, page):
+                anneaux.setdefault(int(dist // 20), []).append((c, r))
+    for k, cases in sorted(anneaux.items()):
+        t = t0 + (k * 20 + 10) / vitesse
+        cl = d.uid("on")
+        d.css += f".{cl}{{animation:{eclair} {T}s linear {-(T - t):.2f}s infinite both}}"
+        barres(cases, 2, cl, ' opacity="0"')
+    # l'histoire, dans une enveloppe qui s'efface à la fin de la boucle
+    env = d.anim(kf(("0%,90%", "opacity:1"), ("96%,100%", "opacity:0")), T, 0, "linear")
+    d.add(f'<g class="{env}">')
+    c0, c1, r0, r1 = page
+    for c in range(c0, c1 + 1):                  # le papier, colonne après colonne
+        barres([(c, r) for r in range(r0, r1 + 1)], 4, apparait(1 + (c - c0) * .55))
+    barres([(c, 5) for c in range(25, 39)], 3, apparait(9))                                  # le menu
+    barres([(c, 7) for c in range(25, 36)] + [(c, 8) for c in range(25, 33)], 1, apparait(11))   # le titre
+    barres([(c, r) for c in range(33, 39) for r in range(10, 16)], 3, apparait(13))           # l'image
+    barres([(c, r) for c in (25, 26, 27, 28, 30, 31, 32, 33, 35, 36, 37, 38) for r in (19, 20)], 3, apparait(15))  # les cartes
+    for i, n in enumerate((7, 6, 7, 5, 7, 4)):   # les lignes s'écrivent
+        for j in range(n):
+            barres([(25 + j, 10 + i)], 2, apparait(17 + i * 3.6 + j * .5))
+    barres([(c, 17) for c in range(25, 29)], 1, apparait(40))                                # le bouton
+    for x, y in ((27, 7), (31, 7), (34, 7), (26, 8), (29, 8)):  # quelques étincelles sur le titre
+        d.add(f'<path d="M{cx(x)} {cy(y) + 3}v1.4" stroke="{ETINCELLE}" stroke-width="1.2" stroke-linecap="round" class="{apparait(11.5)}"/>')
+    for vx, vy in voisines:                      # les pages voisines s'allument quand l'onde les touche
+        dist = ((((vx + 1.5) - ox_) * PX) ** 2 + (((vy + 2) - oy_) * PY) ** 2) ** .5
+        a = (t0 + dist / vitesse) / T * 100
+        barres([(c, r) for c in range(vx, vx + 4) for r in range(vy, vy + 5)], 4, apparait(a))
+        barres([(c, vy) for c in range(vx, vx + 3)] + [(vx, vy + 2), (vx + 1, vy + 2), (vx + 2, vy + 2)], 2, apparait(a + 1))
+    g0 = graphe[3] - 1                            # les barres de données montent, case après case
+    barres([(c, graphe[3]) for c in range(graphe[0], graphe[1] + 1)], 4, apparait(56))       # l'axe
+    for i, h in enumerate((5, 8, 7, 11, 15)):
+        for k in range(h):
+            barres([(48 + i * 3, g0 - k), (49 + i * 3, g0 - k)], 1 if i == 4 else 2, apparait(58 + i * 3 + k * .45))
+    d.add("</g></g>")
 
 
 # ------------------------------------------------------------------ sections
