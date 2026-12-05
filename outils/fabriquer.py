@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "16"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "17"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -489,7 +489,6 @@ def illus(d: Doc, nom: str, x: float, y: float):
 
 
 # ------------------------------------------------------------------ contenu (FR d'abord, EN dans les blocs dépliants)
-NOM = ("Mario-Giovani", "ADUAYI-AKUE")
 CONTENU = {
     "banniere": {
         "kicker": "PHLORISSE · DAKAR, SÉNÉGAL",
@@ -501,8 +500,7 @@ CONTENU = {
     },
     # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
     "apropos": [
-        "Je m'appelle **Mario-Giovani ADUAYI-AKUE** ; pour tout le monde, c'est Phlorisse. Développeur Front-End et Data Analyst, "
-        "je travaille depuis Dakar, au Sénégal, pour des clients d'ici et d'ailleurs.",
+        "Je code et j'analyse des données depuis Dakar, au Sénégal, pour des clients d'ici et d'ailleurs.",
         "Je viens aussi de l'image : designer et community manager, j'ai appris à faire passer un message en un visuel, puis à le "
         "faire circuler.",
         "Aujourd'hui, je tiens toute la chaîne : je dessine l'interface, je la code pour qu'elle s'ouvre vite sur un téléphone, je la "
@@ -836,15 +834,16 @@ def banniere(theme: str) -> Doc:
     H = 320
     d = Doc(H, theme)
     fond_couverture(d, H)
-    x0 = 56
-    z = min(58, 470 / max(largeur(n, "titre", 1) for n in NOM))
-    d.t(x0, 84, b["kicker"], "fort", 12, "mute", ls=1.6)
-    y1 = 112 + z * .82
-    y2 = y1 + z * 1.04
-    d.t(x0, y1, NOM[0], "titre", z, "ink", ls=-1.2)
-    d.t(x0, y2, NOM[1], "titre", z, "ink", ls=-1.2)
-    d.t(x0, y2 + 42, b["metier"], "fort", 19, "ink2")
-    d.t(x0, y2 + 68, b["poste"], "texte", 16.5, "mute")
+    x0 = 56   # le nom est écrit dans « Bonjour » juste dessous : ici, en titre, ce que je fais
+    m = b["metier"].split(" & ")
+    lignes = (m[0], "& " + m[1])
+    z = min(46, 460 / max(largeur(fr(l), "titre", 1) for l in lignes))
+    d.t(x0, 86, b["kicker"], "fort", 12, "mute", ls=1.6)
+    y1 = 114 + z * .82
+    y2 = y1 + z * 1.08
+    d.t(x0, y1, lignes[0], "titre", z, "ink", ls=-1)
+    d.t(x0, y2, lignes[1], "titre", z, "ink", ls=-1)
+    d.t(x0, y2 + 44, b["poste"], "texte", 17, "mute")
     return d
 
 
@@ -1324,7 +1323,7 @@ def readme(local: str | None = None) -> str:
                 f'<img src="{src3d(clair, "webp")}" alt="{escape(a)}" width="{w}"{al}></picture>')
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
     fin_flottant = '<br clear="both">'
-    p += ['<h2 align="center">Bonjour, moi c’est Phlorisse.</h2>', "",
+    p += ['<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE, dit Phlorisse.</h2>', "",
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "",
           im("apropos", "À propos"), "",
