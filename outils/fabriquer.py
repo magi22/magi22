@@ -46,16 +46,17 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "20"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "21"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
 # ------------------------------------------------------------------ polices
-FAM = {"titre": "T", "texte": "G", "fort": "GF", "mono": "M"}
+FAM = {"titre": "T", "texte": "G", "fort": "GF", "mono": "M", "affiche": "A"}
 SOURCES = {"titre": ("geist.woff2", {"wght": 600}),   # design doux : une seule famille, des titres demi-gras
            "texte": ("geist.woff2", {"wght": 400}),
            "fort": ("geist.woff2", {"wght": 520}),
-           "mono": ("geist-mono.woff2", {"wght": 500})}
+           "mono": ("geist-mono.woff2", {"wght": 500}),
+           "affiche": ("archivo.woff2", {"wght": 800, "wdth": 110})}   # les grandes phrases du pendule d'À propos
 POLICE, OCTETS = {}, {}
 for _k, (_f, _axes) in SOURCES.items():
     _t = instancer.instantiateVariableFont(TTFont(POL / _f, recalcTimestamp=False), _axes)  # date figée : mêmes octets à chaque passage
@@ -64,7 +65,7 @@ for _k, (_f, _axes) in SOURCES.items():
     _t.save(_b)
     OCTETS[_k] = _b.getvalue()
     POLICE[_k] = TTFont(io.BytesIO(OCTETS[_k]))
-REPLI = {"titre": "Arial,sans-serif", "texte": "Arial,sans-serif", "fort": "Arial,sans-serif", "mono": "Consolas,monospace"}
+REPLI = {"titre": "Arial,sans-serif", "texte": "Arial,sans-serif", "fort": "Arial,sans-serif", "mono": "Consolas,monospace", "affiche": "'Arial Black',sans-serif"}
 CLASSES = "".join(f".{k}{{font-family:{FAM[k]},{REPLI[k]}}}" for k in FAM)
 CALME = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 
@@ -1204,6 +1205,64 @@ def pastille(theme: str, cle: str, libelle: str) -> Doc:
     return d
 
 
+PENDULE = [("D'OÙ IL VIENT ?", "DE L'IMAGE."), ("CE QU'IL FAIT ?", "TOUTE LA CHAÎNE."),
+           ("POUR QUI ?", "D'ICI ET D'AILLEURS."), ("ET LES JEUNES ?", "IL LES FAIT GRANDIR.")]
+
+
+def pendule(theme: str) -> Doc:
+    """En-tête d'À propos : un fil à plomb se balance et coupe la page en deux faces, sombre (la question) et claire (la
+    réponse). Une face ne change de phrase que lorsqu'elle est cachée : on lit une question, le fil passe, la réponse
+    apparaît. Quatre paires, en boucle. Sans animation : le fil au milieu, la première paire."""
+    H, S = 360, 6.0                         # hauteur ; un aller-retour du fil, en secondes
+    N = len(PENDULE)
+    T = N * S
+    ENCRE, OS = "#15171C", "#EDE8DF"
+    px, py, A = W / 2, -900, 24             # le pivot, loin au-dessus ; l'amplitude, en degrés
+    d = Doc(H, theme)
+    oscille = lambda: d.anim(kf(("0%,100%", f"transform:rotate(-{A}deg)"), ("50%", f"transform:rotate({A}deg)")), S, 0, "ease-in-out")  # noqa: E731
+    origine = f"transform-origin:{px}px {py}px"
+    d.defs.append(f'<clipPath id="cv"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
+                  f'<clipPath id="fd"><rect x="{px}" y="-1400" width="2600" height="3200" class="{oscille()}" style="{origine}"/></clipPath>'
+                  f'<linearGradient id="om" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
+                  f'<stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>'
+                  f'<linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#F4F4F2"/><stop offset=".45" stop-color="#A9A9A6"/>'
+                  f'<stop offset=".7" stop-color="#E2E2DF"/><stop offset="1" stop-color="#7C7C78"/></linearGradient>')
+
+    def face(fond, encre, clair):
+        d.r(0, 0, W, H, fill=fond)
+        d.t(40, 46, "À PROPOS", "fort", 12, encre, ls=2, extra=' opacity=".7"')
+        d.t(W - 40, 46, "PHLORISSE · DAKAR", "fort", 12, encre, a="end", ls=2, extra=' opacity=".7"')
+        for i, paire in enumerate(PENDULE):
+            txt = paire[1] if clair else paire[0]
+            z = min(52, 820 / largeur(fr(txt), "affiche", 1))
+            a, b = (i * S + (S / 2 if clair else 0)) / T * 100, ((i + 1) * S + (S / 2 if clair else 0)) / T * 100
+            if b <= 100:
+                cles = [(f"0%,{max(a - .01, 0):.2f}%", "opacity:0"), (f"{a:.2f}%,{b - .01:.2f}%", "opacity:1"), (f"{b:.2f}%,100%", "opacity:0")]
+                if a == 0:
+                    cles = cles[1:]
+            else:                           # la dernière réponse court jusqu'au début de la boucle suivante
+                cles = [(f"0%,{b - 100 - .01:.2f}%", "opacity:1"), (f"{b - 100:.2f}%,{a - .01:.2f}%", "opacity:0"), (f"{a:.2f}%,100%", "opacity:1")]
+            cl = d.anim(kf(*cles), T, 0, "linear")
+            d.t(W / 2, H / 2 + z * .35, txt, "affiche", z, encre, a="middle", cls=cl, extra=f' opacity="{1 if i == 0 else 0}"')
+        d.t(W / 2, H - 40, "Développeur Front-End & Data Analyst", "texte", 14, encre, a="middle", extra=' opacity=".6"')
+
+    d.add('<g clip-path="url(#cv)">')
+    face(OS, ENCRE, True)                   # la face claire : les réponses
+    o = oscille()
+    d.add(f'<g class="{o}" style="{origine}"><rect x="{px - 70}" y="-1400" width="70" height="3200" fill="url(#om)"/></g>')   # l'ombre du fil
+    d.add('<g clip-path="url(#fd)">')
+    face(ENCRE, OS, False)                  # la face sombre : les questions, à droite du fil
+    d.add("</g>")
+    f = oscille()                           # le fil et son plomb
+    d.add(f'<g class="{f}" style="{origine}"><line x1="{px + 3}" y1="{py}" x2="{px + 3}" y2="{H - 92}" stroke="#000" stroke-opacity=".14" '
+          f'stroke-width="3"/><line x1="{px}" y1="{py}" x2="{px}" y2="{H - 96}" stroke="#8A847A" stroke-width="2"/>'
+          f'<circle cx="{px}" cy="{H - 92}" r="4" fill="none" stroke="url(#pl)" stroke-width="2.4"/>'
+          f'<path d="M{px - 7} {H - 87} H{px + 7} V{H - 80} H{px - 7} Z" fill="url(#pl)"/>'
+          f'<path d="M{px - 10} {H - 80} H{px + 10} L{px} {H - 50} Z" fill="url(#pl)"/></g>')
+    d.add("</g>")
+    return d
+
+
 def seul_entete(theme: str, titre, sous) -> Doc:
     d = Doc(HE - 12, theme)
     entete(d, 0, titre, sous)
@@ -1291,7 +1350,7 @@ def readme(local: str | None = None) -> str:
     p += ['<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE, dit Phlorisse.</h2>', "",
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "",
-          im("apropos", "À propos"), "",
+          im("apropos", "À propos : " + " ".join(f"{q.capitalize()} {r.capitalize()}" for q, r in PENDULE)), "",
           f'<a href="https://{K["domaine"]}">{scene3d("anatomie", "Scène 3D : l’accueil de Dëkkël, mon application immobilière, se démonte en plaques de verre (structure, photo, design, textes) puis se rassemble", "44%", True, "left")}</a>', ""]
     for x in C["apropos"]:
         p += [gras(x), ""]
@@ -1405,7 +1464,7 @@ def main():
     for theme in THEMES:
         images = {
             "banniere": (banniere(theme), C["banniere"]["alt"]),
-            "apropos": (seul_entete(theme, "À propos", "De l'image au code, puis aux données."), "À propos"),
+            "apropos": (pendule(theme), "À propos"),
             "maintenant": (seul_entete(theme, "En ce moment", "Mes trois chantiers du moment."), "En ce moment"),
             "chiffres": (chiffres(theme), "En chiffres"),
             "services": (services(theme), "Ce que je livre"),
