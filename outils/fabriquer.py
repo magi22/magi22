@@ -1005,7 +1005,7 @@ def dekkel(theme: str) -> Doc:
     d.add(f'<g class="{a}">')
     telephone(d, 800, y0 + 126, 172, 340, ecrans, 18)
     d.add("</g>")
-    d.t(nx, y0 + 352, "Captures réelles du site et de l'appli.", "texte", 12.5, "mute")
+    d.t(nx, y0 + 352, "Captures réelles du site et de l’appli.", "texte", 12.5, "mute")
     return d
 
 
@@ -1055,7 +1055,7 @@ def boum(theme: str) -> Doc:
     d.add(f'<g class="{a}">')
     telephone(d, 816, y0 + 146, 140, 280, ecrans, 10, doigt=False)
     d.add("</g>")
-    d.t(tx, y0 + 352, "Captures réelles de l'application.", "texte", 12.5, "mute")
+    d.t(tx, y0 + 352, "Captures réelles de l’application.", "texte", 12.5, "mute")
     return d
 
 
