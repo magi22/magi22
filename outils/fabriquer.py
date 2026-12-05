@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "22"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "23"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -820,18 +820,13 @@ def banniere(theme: str) -> Doc:
     if theme == "light":
         falaise(d, H)
     d.r(0, 0, W, H, fill="url(#vg)")   # un voile à gauche, pour que la bio se lise
-    m = b["metier"].split(" & ")
-    lignes = (m[0], "& " + m[1])
-    x0 = 56
-    z = min(44, 420 / max(largeur(fr(l), "titre", 1) for l in lignes))
-    y1 = 70 + z * .82
-    y2 = y1 + z * 1.06
-    for l, y in ((lignes[0], y1), (lignes[1], y2)):
-        d.t(x0, y, l, "titre", z, "#FFFFFF", ls=-1)
+    x0, y1 = 56, 138                    # la bio en petit : le métier sur une ligne, les rôles sur deux
+    z = min(24, 470 / largeur(fr(b["metier"]), "titre", 1))
+    d.t(x0, y1, b["metier"], "titre", z, "#FFFFFF", ls=-.4)
     morceaux = b["roles"].split(" · ")   # deux lignes, coupées entre deux rôles (jamais devant un « · »)
-    k = min(range(1, len(morceaux)), key=lambda k: abs(largeur(fr(" · ".join(morceaux[:k])), "texte", 16) - largeur(fr(" · ".join(morceaux[k:])), "texte", 16)))
+    k = min(range(1, len(morceaux)), key=lambda k: abs(largeur(fr(" · ".join(morceaux[:k])), "texte", 14) - largeur(fr(" · ".join(morceaux[k:])), "texte", 14)))
     for i, l in enumerate((" · ".join(morceaux[:k]), " · ".join(morceaux[k:]))):
-        d.t(x0, y2 + 40 + i * 23, l, "texte", 16, "#E9ECF2")
+        d.t(x0, y1 + 30 + i * 20, l, "texte", 14, "#E9ECF2")
     d.add("</g>")
     return d
 
