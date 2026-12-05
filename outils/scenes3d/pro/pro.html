@@ -155,8 +155,8 @@ async function anatomie() {
     clearcoatRoughness: 0.08, transparent: opacite < 1, opacity: opacite });
   // du bas vers le haut : le squelette, la photo, le design (lettres et boutons) et les textes, sur verre clair ;
   // ordre de dessin : chaque plaque, puis sa face imprimée
-  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["images", verre(0xe9edf3, 1)], ["design", verre(0xdfe8f5, 0.14)],
-    ["textes", verre(0xdfe8f5, 0.14)]].map(([nom, mat], k) => {
+  const plaques = [["structure", verre(0xf3f6fb, 0.86)], ["images", verre(0xe9edf3, 1)], ["design", verre(0xc4d0e2, 0.26)],
+    ["textes", verre(0xc4d0e2, 0.26)]].map(([nom, mat], k) => {
     const g = new THREE.Group(); scene.add(g);
     objet(boite(L + 0.1, EP, P + 0.1, 0.05), mat, g).renderOrder = 10 * k;
     const face = objet(new THREE.PlaneGeometry(L, P), affichage(t[nom]), g, 0, EP / 2 + 0.002, 0, false);
