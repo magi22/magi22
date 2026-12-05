@@ -46,7 +46,7 @@ def relief(png: Path):
     im = Image.open(png).convert("RGBA")
     a = im.getchannel("A")
     ombre = Image.new("RGBA", im.size, (6, 12, 28, 0))
-    ombre.putalpha(ImageChops.multiply(a.filter(ImageFilter.GaussianBlur(5)).point(lambda v: min(255, v * 2)), Image.new("L", im.size, 120)))
+    ombre.putalpha(ImageChops.multiply(a.filter(ImageFilter.GaussianBlur(4)).point(lambda v: min(255, v * 2)), Image.new("L", im.size, 180)))
     fond = Image.new("RGBA", im.size, (0, 0, 0, 0))
     fond.alpha_composite(ombre, (0, 3))
     fond.alpha_composite(im)
