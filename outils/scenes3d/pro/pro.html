@@ -5,18 +5,18 @@
 </head><body>
 <script type="module">
 // Le vrai travail de Phlorisse en 3D réaliste, rendu image par image (rendre.py) :
-//  - « appareils » (En ce moment) : portable et tablette en métal et en verre, éclairés comme une photo produit, avec
-//    Radar et Boum Party à l'écran, et le vrai rapport du Scrapping sur la table ; la caméra tourne doucement autour ;
+//  - « prismes » (En ce moment) : un panneau à lamelles qui pivotent pour montrer Radar, le Scrapping et Boum Party ;
+//  - « anatomie » (À propos) : l'accueil de Dëkkël démonté en plaques de verre ;
 //  - « mur » : deux rangées de ses vraies réalisations sur un anneau qui tourne, chacune dans un sens ; la boucle
 //    avance d'exactement un panneau, elle se raccorde sans saut.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const quelle = new URLSearchParams(location.search).get("scene") || "appareils";
+const quelle = new URLSearchParams(location.search).get("scene") || "prismes";
 const clair = new URLSearchParams(location.search).get("theme") === "clair";   // version pour le thème clair de GitHub
 const W = 520, H = 416, TAU = Math.PI * 2;
-const T = 8;
+const T = quelle === "prismes" ? 9 : 8;   // trois projets : trois temps de 3 s
 window.duree = T;
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(2);
@@ -55,64 +55,6 @@ const titane = new THREE.MeshPhysicalMaterial({ color: 0x4a4f57, metalness: 1, r
 const vitre = new THREE.MeshPhysicalMaterial({ color: 0x07080a, metalness: 0, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02 });
 const affichage = (tex) => new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true });
 const anim = [];
-
-async function appareils() {
-  // « En ce moment » : mes trois chantiers du moment, en vrai. Le portable affiche Radar (le haut de l'accueil, sans les
-  // candidatures), la tablette fait tourner Boum Party, et le rapport du Scrapping s'ouvre sur la table : la couverture glisse
-  // et laisse voir « Le marché en un coup d'œil » (des chiffres globaux, aucun contact).
-  const radar = await charge("./ecm-radar.jpg");
-  const pages = await Promise.all([1, 2].map((k) => charge(`./ecm-rapport-${k}.jpg`)));
-  const tab = await Promise.all(["la-meche", "degaine"].map((n) => charge(`./tab-${n}.jpg`)));
-  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.2 }));
-  sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
-
-  // le portable : base en aluminium, clavier, pavé tactile, écran incliné sur Radar
-  const portable = new THREE.Group(); portable.rotation.y = -0.12; scene.add(portable);
-  objet(boite(3.1, 0.12, 2.1, 0.07), alu, portable, 0, 0.06, 0);
-  const touches = document.createElement("canvas"); touches.width = 1024; touches.height = 380;
-  const g = touches.getContext("2d"); g.fillStyle = "#15171b"; g.fillRect(0, 0, 1024, 380);
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) { g.fillStyle = "#24272d"; g.beginPath(); g.roundRect(12 + c * 72.2, 14 + r * 72, 64, 62, 8); g.fill(); }
-  const ttex = new THREE.CanvasTexture(touches); ttex.colorSpace = THREE.SRGBColorSpace;
-  const clavier = objet(new THREE.PlaneGeometry(2.62, 0.97), new THREE.MeshStandardMaterial({ map: ttex, roughness: 0.6 }), portable, 0, 0.1215, -0.3, false);
-  clavier.rotation.x = -Math.PI / 2;
-  objet(boite(1.15, 0.006, 0.7, 0.05), new THREE.MeshPhysicalMaterial({ color: 0xb9bdc4, metalness: 1, roughness: 0.22 }), portable, 0, 0.12, 0.6, false);
-  const capot = new THREE.Group(); capot.position.set(0, 0.12, -1.03); capot.rotation.x = -0.2; portable.add(capot);
-  objet(boite(3.1, 2.04, 0.06, 0.07), alu, capot, 0, 1.02, -0.03);
-  objet(new THREE.PlaneGeometry(3.02, 1.96), vitre, capot, 0, 1.03, 0.002, false);
-  objet(new THREE.PlaneGeometry(2.82, 1.76), affichage(radar), capot, 0, 1.05, 0.004, false);
-
-  // la tablette : Boum Party, La Mèche puis Dégaine
-  const tabG = new THREE.Group(); scene.add(tabG);
-  objet(boite(2.1, 1.38, 0.07, 0.1), alu, tabG);
-  objet(new THREE.PlaneGeometry(2.04, 1.32), vitre, tabG, 0, 0, 0.0355, false);
-  const ecransTab = tab.map((t, i) => objet(new THREE.PlaneGeometry(1.94, 1.21), affichage(t), tabG, 0, 0, 0.037 + i * 0.0004, false));
-  anim.push((p) => {
-    tabG.position.set(-2.4, 1.1 + 0.06 * Math.sin(TAU * p + 2), -0.2);
-    tabG.rotation.set(-0.12, 0.55 + 0.05 * Math.sin(TAU * p + 2.5), -0.03);
-    const f = Math.min(1, Math.max(0, (douce(p) - 0.35) / 0.3));
-    ecransTab[0].material.opacity = 1; ecransTab[1].material.opacity = f; ecransTab[1].renderOrder = 2;
-  });
-
-  // le rapport du Scrapping : deux feuilles A4 sur la table ; la couverture glisse, se pose, puis revient
-  const papier = (t) => new THREE.MeshStandardMaterial({ map: t, roughness: 0.82, metalness: 0 });
-  const A4 = [1.3, 1.3 * 1.414];
-  const rapport = new THREE.Group(); rapport.position.set(1.75, 0, 1.85); rapport.rotation.y = -0.32; scene.add(rapport);
-  const dessous = objet(new THREE.BoxGeometry(A4[0], 0.004, A4[1]), papier(pages[1]), rapport, 0, 0.004, 0);
-  const couv = objet(new THREE.BoxGeometry(A4[0], 0.004, A4[1]), papier(pages[0]), rapport, 0, 0.01, 0);
-  [dessous, couv].forEach((m) => { m.material = [0, 1, 2, 3, 4, 5].map((i) => i === 2 ? m.material : new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.9 })); });
-  const glisse = (p) => p < 0.3 ? 0 : p < 0.45 ? lisse((p - 0.3) / 0.15) : p < 0.75 ? 1 : p < 0.9 ? 1 - lisse((p - 0.75) / 0.15) : 0;
-  anim.push((p) => {
-    const u = glisse(p);
-    couv.position.set(0.3 * u, 0.01 + 0.16 * Math.sin(Math.PI * u), 1.0 * u);   // vers l'avant : le haut de la page 2 apparaît
-    couv.rotation.set(0.08 * Math.sin(Math.PI * u), -0.18 * u, 0);
-  });
-
-  anim.push((p) => {
-    const a = 0.42 + 0.26 * Math.sin(TAU * p), e = 0.55 + 0.05 * Math.sin(TAU * p + 0.7), r = 11.6;
-    camera.position.set(Math.sin(a) * Math.cos(e) * r, 0.5 + Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r);
-    camera.lookAt(0.12, 0.5, 0.35);
-  });
-}
 
 async function mur() {
   const noms = (await (await fetch("./mur.txt")).text()).trim().split("\n");
@@ -187,7 +129,61 @@ async function anatomie() {
   camera.fov = 26; camera.updateProjectionMatrix();
 }
 
-await ({ mur, anatomie }[quelle] ?? appareils)();
+// « prismes » (En ce moment) : un panneau à lamelles triangulaires, comme les panneaux publicitaires qui pivotent ; chaque
+// face imprime une bande d'un vrai écran : Radar, la double page du rapport du Scrapping, Boum Party. Les lamelles tournent
+// en vague de gauche à droite, un projet après l'autre, dans l'ordre de la liste ; 3 × 120° = un tour : boucle sans saut.
+async function prismes() {
+  const [radar, page1, page2, boum] = await Promise.all(["ecm-radar", "ecm-rapport-1", "ecm-rapport-2", "tab-la-meche"]
+    .map((n) => charge(`./${n}.jpg`)));
+  // la double page du rapport, posée sur son papier crème
+  const etale = document.createElement("canvas"); etale.width = 1280; etale.height = 800;
+  const c = etale.getContext("2d"); c.fillStyle = "#ebe6dc"; c.fillRect(0, 0, 1280, 800);
+  const ph = 700, pw = Math.round(ph * 560 / 792), x0 = (1280 - 2 * pw - 36) / 2;
+  Object.assign(c, { shadowColor: "rgba(20, 30, 25, .28)", shadowBlur: 26, shadowOffsetY: 10 });
+  c.drawImage(page1.image, x0, 50, pw, ph); c.drawImage(page2.image, x0 + pw + 36, 50, pw, ph);
+  const rapport = new THREE.CanvasTexture(etale); rapport.colorSpace = THREE.SRGBColorSpace; rapport.anisotropy = 8;
+  const faces = [radar, rapport, boum].map((map) => new THREE.MeshStandardMaterial({ map, emissive: 0xffffff, emissiveMap: map,
+    emissiveIntensity: 0.38, roughness: 0.55, metalness: 0 }));   // imprimé et un peu lumineux : net de face, ombré de biais
+
+  const LB = 4.4, HB = 2.75, N = 18, w = LB / N, r = w / (2 * Math.sqrt(3));   // r : rayon du triangle inscrit
+  const panneau = new THREE.Group(); scene.add(panneau);
+  const lamelles = [];
+  for (let i = 0; i < N; i++) {
+    const g = new THREE.Group(); g.position.x = -LB / 2 + w * (i + 0.5); panneau.add(g);
+    for (let k = 0; k < 3; k++) {
+      const geo = new THREE.PlaneGeometry(w * 0.965, HB);   // un fin jour entre les lamelles : on voit qu'elles sont séparées
+      const uv = geo.attributes.uv;
+      for (let v = 0; v < uv.count; v++) uv.setX(v, (i + uv.getX(v)) / N);   // la bande i de l'image
+      const a = (k * TAU) / 3;
+      const face = objet(geo, faces[k], g, Math.sin(a) * r, 0, Math.cos(a) * r);
+      face.rotation.y = a;
+    }
+    const tri = new THREE.Shape([0, 1, 2].map((k) => new THREE.Vector2(Math.sin((k * TAU) / 3) * r * 2, Math.cos((k * TAU) / 3) * r * 2)));
+    for (const y of [HB / 2, -HB / 2]) {   // les bouts des prismes, en titane
+      const bout = objet(new THREE.ShapeGeometry(tri), titane, g, 0, y, 0);
+      bout.rotation.x = y > 0 ? -Math.PI / 2 : Math.PI / 2;
+    }
+    lamelles.push(g);
+  }
+  // pas de cadre : les prismes flottent seuls, comme une sculpture cinétique (un cadre en faisait un écran)
+  const sol = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  sol.rotation.x = -Math.PI / 2; sol.position.y = -HB / 2 - 0.55; sol.receiveShadow = true; scene.add(sol);
+
+  const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  window.affiche = 0.1;   // image fixe de repli : Radar
+  anim.push((p) => {
+    lamelles.forEach((g, i) => {
+      const q = (((p - i * 0.004) % 1) + 1) % 1, j = Math.floor(q * 3), u = q * 3 - j;   // la vague : chaque lamelle un peu après
+      g.rotation.y = -(j + (u < 0.62 ? 0 : ease(Math.min(1, (u - 0.62) / 0.22)))) * TAU / 3;
+    });
+    panneau.position.y = 0.04 * Math.sin(TAU * p);
+    const a = 0.46 + 0.14 * Math.sin(TAU * p), e = 0.13 + 0.04 * Math.sin(TAU * p + 0.8), d = 8.4;
+    camera.position.set(Math.sin(a) * Math.cos(e) * d, Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d);
+    camera.lookAt(0, -0.05, 0);
+  });
+}
+
+await ({ mur, anatomie }[quelle] ?? prismes)();
 window.rendre = (t) => {
   const p = (t % T) / T;
   anim.forEach((f) => f(p));
