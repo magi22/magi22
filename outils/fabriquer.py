@@ -575,7 +575,7 @@ CONTENU = {
                  "manager, I learned to land a message in a single visual, then make it travel. Today I run the whole chain. I design "
                  "the interface, build it to open fast on a phone, get it found on Google, through ads and in AI answers, then read "
                  "the numbers to keep what works. At Wiicode I'm the digital project lead: I steer the projects and help the juniors "
-                 "grow. On the side, I teach web and no-code to students and professionals."), and I handle SEO, SEA and GEO."),
+                 "grow. On the side, I teach web and no-code to students and professionals."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
         ("30+", "sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous", "websites shipped since 2018, 20 of them live below"),
