@@ -1,6 +1,6 @@
 <!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->
 
-<picture><source media="(prefers-color-scheme: dark)" type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-sombre.avif?v=21"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-sombre.webp?v=21"><img alt="Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital chez Wiicode, designer, SEO, SEA et GEO, à Dakar (Sénégal). En couverture, une falaise au-dessus d’une mer de nuages au coucher du soleil ; la nuit, une planète et sa ceinture d’astéroïdes." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-light.svg?v=21"></picture>
+<picture><source media="(prefers-color-scheme: dark)" type="image/avif" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-sombre.avif?v=21"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-sombre.webp?v=21"><img alt="Mario-Giovani ADUAYI-AKUE : développeur Front-End et Data Analyst, formateur, chef de projet digital chez Wiicode, designer, SEO, SEA et GEO, à Dakar (Sénégal). En couverture, une falaise au-dessus d’une mer de nuages au coucher du soleil ; la nuit, une planète et sa ceinture d’astéroïdes." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/banniere-light.svg?v=21"></picture>
 
 <p align="center">
 <a href="https://www.linkedin.com/in/phlorisse"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/pastille-linkedin-dark.svg?v=21"><img alt="LinkedIn" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/pastille-linkedin-light.svg?v=21"></picture></a>
@@ -9,7 +9,7 @@
 <a href="https://wiicode.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/pastille-site-dark.svg?v=21"><img alt="wiicode.org" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/pastille-site-light.svg?v=21"></picture></a>
 </p>
 
-<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE, dit Phlorisse.</h2>
+<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE.</h2>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/frappe-dark.svg?v=21"><img alt="Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme au web et au no-code ; j’automatise ce qui m’ennuie." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/frappe-light.svg?v=21"></picture>
 

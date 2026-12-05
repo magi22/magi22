@@ -494,7 +494,7 @@ CONTENU = {
     "banniere": {
         "metier": "Développeur Front-End & Data Analyst",
         "roles": "Chef de projet digital chez Wiicode · Designer · SEO, SEA & GEO · Formateur · Dakar",
-        "alt": ("Mario-Giovani ADUAYI-AKUE, dit Phlorisse : développeur Front-End et Data Analyst, formateur, chef de projet digital "
+        "alt": ("Mario-Giovani ADUAYI-AKUE : développeur Front-End et Data Analyst, formateur, chef de projet digital "
                 "chez Wiicode, designer, SEO, SEA et GEO, à Dakar (Sénégal). En couverture, une falaise au-dessus d'une mer de "
                 "nuages au coucher du soleil ; la nuit, une planète et sa ceinture d'astéroïdes."),
     },
@@ -1347,7 +1347,7 @@ def readme(local: str | None = None) -> str:
                 f'<img src="{src3d(clair, "webp")}" alt="{escape(a)}" width="{w}"{al}></picture>')
     gras = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", fr(s))  # noqa: E731
     fin_flottant = '<br clear="both">'
-    p += ['<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE, dit Phlorisse.</h2>', "",
+    p += ['<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE.</h2>', "",
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "",
           im("apropos", "À propos : " + " ".join(f"{q.capitalize()} {r.capitalize()}" for q, r in PENDULE)), "",
