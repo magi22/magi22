@@ -539,14 +539,14 @@ CONTENU = {
              "docker", "claude", "googlegemini"],
     # « À propos », à côté de la première gravure : le nom, les métiers et la ville en texte, c'est ce que Google et les IA lisent.
     "apropos": [
-        "Je m'appelle **Mario-Giovani ADUAYI-AKUE**, on m'appelle Phlorisse. Je suis développeur Front-End et Data Analyst à Dakar, au Sénégal.",
-        "Je conçois des sites et des applications web rapides, lisibles sur mobile et bien référencés, et je transforme les données en "
-        "analyses et en tableaux de bord utiles.",
-        "Chez Wiicode, je suis chef de projet digital : je pilote les projets et j'encadre les plus jeunes. À côté, je forme étudiants et "
-        "professionnels au web et au no-code.",
-        "J'ai aussi été designer et community manager : visuels et supports sous Photoshop, Illustrator et InDesign, stratégie de "
-        "communication, réseaux sociaux et pilotage de campagnes. Côté visibilité, je fais du SEO, du SEA et du GEO, pour être trouvé "
-        "sur Google comme dans les réponses des IA.",
+        "Je m'appelle **Mario-Giovani ADUAYI-AKUE** ; pour tout le monde, c'est Phlorisse. Développeur Front-End et Data Analyst, "
+        "je travaille depuis Dakar, au Sénégal, pour des clients d'ici et d'ailleurs.",
+        "Je viens aussi de l'image : designer et community manager, j'ai appris à faire passer un message en un visuel, puis à le "
+        "faire circuler.",
+        "Aujourd'hui, je tiens toute la chaîne : je dessine l'interface, je la code pour qu'elle s'ouvre vite sur un téléphone, je la "
+        "fais trouver sur Google, en annonces et dans les réponses des IA, puis je lis les chiffres pour garder ce qui marche.",
+        "Chez Wiicode, je suis chef de projet digital : je pilote les projets et je fais grandir les plus jeunes. À côté, je forme "
+        "étudiants et professionnels au web et au no-code.",
     ],
     # La ligne qui s'écrit seule sous « Bonjour » : des faits du CV, à la première personne
     "frappe": ["Je construis des sites rapides et bien référencés.", "J'analyse des données qui aident à décider.",
@@ -570,11 +570,12 @@ CONTENU = {
     "devise": ("Un site n'est fini que lorsqu'il charge vite sur un téléphone à Dakar, qu'on le trouve sur Google et qu'il fait gagner "
                "du temps à celui qui l'a commandé."),
     "devise_en": "A website is only finished when it loads fast on a phone in Dakar, people find it on Google, and it saves time for whoever ordered it.",
-    "intro_en": ("I am Mario-Giovani ADUAYI-AKUE, known as Phlorisse, a Front-End developer and Data Analyst based in Dakar, Senegal. "
-                 "I design fast, mobile-friendly, search-optimised websites and web apps, and I turn data into useful analyses and "
-                 "dashboards. At Wiicode I lead the projects and mentor the juniors; on the side, I train students and professionals "
-                 "in web development and no-code. I have also worked as a designer and community manager (Photoshop, Illustrator, "
-                 "InDesign, communication strategy, social media, campaign management), and I handle SEO, SEA and GEO."),
+    "intro_en": ("I'm Mario-Giovani ADUAYI-AKUE, though everyone calls me Phlorisse: a Front-End developer and Data Analyst "
+                 "working from Dakar, Senegal, for clients at home and abroad. I also come from design: as a designer and community "
+                 "manager, I learned to land a message in a single visual, then make it travel. Today I run the whole chain. I design "
+                 "the interface, build it to open fast on a phone, get it found on Google, through ads and in AI answers, then read "
+                 "the numbers to keep what works. At Wiicode I'm the digital project lead: I steer the projects and help the juniors "
+                 "grow. On the side, I teach web and no-code to students and professionals."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
         ("30+", "sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous", "websites shipped since 2018, 20 of them live below"),
