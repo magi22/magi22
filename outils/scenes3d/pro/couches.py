@@ -18,8 +18,8 @@ COUCHES = {
                  "border-color: transparent !important; box-shadow: none !important; text-shadow: none !important; "
                  "outline: 1.5px solid rgba(37, 99, 235, .7) !important; outline-offset: -1px; } "
                  f"{MEDIAS} {{ opacity: 0 !important; }}",
-    # le design : fonds, formes, boutons, sans texte ni photo
-    "design": "*, *::before, *::after { color: transparent !important; text-shadow: none !important; } "
+    # le design : formes, boutons, typographie dessinée, sans texte ni photo ni grand fond (retiré par GRANDS)
+    "design": TRANSPARENT + "*, *::before, *::after { color: transparent !important; text-shadow: none !important; } "
               f"{MEDIAS} {{ opacity: 0 !important; }}",
     # les images seules
     "images": TRANSPARENT + "*, *::before, *::after { color: transparent !important; background-color: transparent !important; "
@@ -32,6 +32,13 @@ COUCHES = {
 TRI = """(garder) => { for (const el of document.querySelectorAll('*')) { const b = getComputedStyle(el).backgroundImage;
   if (b === 'none') continue; const photo = b.includes('url(');
   if ((garder === 'images') !== photo || garder === 'design' && photo) el.style.setProperty('background-image', 'none', 'important'); } }"""
+
+
+# les fonds qui couvrent presque toute la page (section, ciel, nuages) sortent du design : il ne reste que les formes
+GRANDS = """() => { const aire = innerWidth * innerHeight;
+  for (const el of document.querySelectorAll('body *')) { const r = el.getBoundingClientRect();
+    if (r.width * r.height > 0.45 * aire) { el.style.setProperty('background', 'none', 'important'); el.setAttribute('data-grand', ''); } }
+  document.head.insertAdjacentHTML('beforeend', '<style>[data-grand]::before, [data-grand]::after { background: none !important; }</style>'); }"""
 
 
 async def main():
@@ -53,6 +60,8 @@ async def main():
             await pg.add_style_tag(content=css)
             if nom in ("design", "images"):
                 await pg.evaluate(TRI, nom)
+            if nom == "design":
+                await pg.evaluate(GRANDS)
             await pg.wait_for_timeout(600)
             await pg.screenshot(path=str(ICI / f"{nom}.png"), omit_background=True)
             print(nom, "ok")
