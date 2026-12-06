@@ -538,7 +538,7 @@ CONTENU = {
                  "grow. On the side, I teach web and no-code to students and professionals."),
     "chiffres": [
         ("7+", "ans à concevoir et livrer des sites et des applications", "years designing and shipping websites and applications"),
-        ("30+", "sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous", "websites shipped since 2018, 20 of them live below"),
+        ("30+", "sites livrés depuis 2018, dont une sélection à visiter ci-dessous", "websites shipped since 2018, a selection of them live below"),
         ("10+", "sites maintenus après leur création par d'autres équipes", "websites maintained after other teams built them"),
         ("16", "juniors et alternants encadrés : revue de code, mentorat, ateliers", "juniors and interns mentored: code review, coaching, workshops"),
         ("90+", "de score Lighthouse sur les projets clés, contre 60 à 70 au départ", "Lighthouse score on key projects, up from 60–70"),
