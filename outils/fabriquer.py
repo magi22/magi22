@@ -1453,7 +1453,7 @@ def main():
             "chiffres": (chiffres(theme), "En chiffres"),
             "services": (services(theme), "Ce que je livre"),
             "dekkel": (dekkel(theme), "Dëkkël"),
-            "sites": (seul_entete(theme, "Sites en ligne", "Une sélection : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
+            "sites": (seul_entete(theme, "Sites en ligne", "Une partie seulement, il y en a beaucoup d'autres : cliquez sur une capture pour l'ouvrir."), "Sites en ligne"),
             "data": (cartes(theme, "Data et IA", "Analyses, prédictions et tableaux de bord : le métier de Data Analyst.", C["data"],
                             avec_chaine=True),
                      "Data et IA"),
