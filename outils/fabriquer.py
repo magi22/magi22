@@ -46,7 +46,7 @@ BOUM = CAPTURES / "boum"  # vraies captures de Boum Party (dépôt privé magi22
 DEKKEL_ECRANS = Path(r"C:\Users\magip\Downloads\PROJET WIICODE\DEKKEL\Dekkel\dekkel-apk\design\apercus-v2")
 RAW = "https://raw.githubusercontent.com/magi22/magi22/main/assets/"
 LOGOS = json.loads((Path(__file__).resolve().parent / "logos.json").read_text(encoding="utf-8"))
-V = "23"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
+V = "24"  # à augmenter après une modification des images : GitHub garde les anciennes en cache
 W = 1000
 NB = "\u00a0"
 
@@ -1181,18 +1181,31 @@ PENDULE = [("D'OÙ IL VIENT ?", "DE L'IMAGE."), ("CE QU'IL FAIT ?", "TOUTE LA CH
 
 
 def pendule(theme: str) -> Doc:
-    """En-tête d'À propos : un fil à plomb se balance et coupe la page en deux faces, sombre (la question) et claire (la
-    réponse). Une face ne change de phrase que lorsqu'elle est cachée : on lit une question, le fil passe, la réponse
-    apparaît. Quatre paires, en boucle. Sans animation : le fil au milieu, la première paire."""
-    H, S = 250, 6.0                         # hauteur ; un aller-retour du fil, en secondes
+    """À propos, à gauche du texte : un fil à plomb se balance et coupe la carte en deux faces, sombre (la question) et
+    claire (la réponse). Une face ne change de phrase que lorsqu'elle est cachée : on lit une question, le fil passe, la
+    réponse apparaît. Quatre paires, en boucle. Format des scènes 3D (440 × 352) ; une phrase trop longue passe sur deux
+    lignes, coupées là où elles s'équilibrent. Sans animation : le fil au milieu, la première paire."""
+    L, H, S = 440, 352, 6.0                 # largeur, hauteur ; un aller-retour du fil, en secondes
     N = len(PENDULE)
     T = N * S
     ENCRE, OS = "#15171C", "#EDE8DF"
-    px, py, A = W / 2, -1600, 14            # le pivot, loin au-dessus ; l'amplitude, en degrés
-    d = Doc(H, theme)
+    px, py, A = L / 2, -700, 15             # le pivot, loin au-dessus ; l'amplitude, en degrés
+    MAXW, ZMAX = L - 64, 44
+
+    def lignes(txt: str) -> list[str]:
+        t = fr(txt)
+        if largeur(t, "affiche", ZMAX) <= MAXW:
+            return [t]
+        mots = t.split(" ")
+        return min(([" ".join(mots[:k]), " ".join(mots[k:])] for k in range(1, len(mots))),
+                   key=lambda c: max(largeur(x, "affiche", 1) for x in c))
+
+    blocs = {txt: lignes(txt) for paire in PENDULE for txt in paire}
+    z = min(ZMAX, MAXW / max(largeur(l, "affiche", 1) for ls in blocs.values() for l in ls))   # une seule taille pour toutes
+    d = Doc(H, theme, L)
     oscille = lambda: d.anim(kf(("0%,100%", f"transform:rotate(-{A}deg)"), ("50%", f"transform:rotate({A}deg)")), S, 0, "ease-in-out")  # noqa: E731
     origine = f"transform-origin:{px}px {py}px"
-    d.defs.append(f'<clipPath id="cv"><rect width="{W}" height="{H}" rx="24"/></clipPath>'
+    d.defs.append(f'<clipPath id="cv"><rect width="{L}" height="{H}" rx="24"/></clipPath>'
                   f'<clipPath id="fd"><rect x="{px}" y="-1400" width="2600" height="3200" class="{oscille()}" style="{origine}"/></clipPath>'
                   f'<linearGradient id="om" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/>'
                   f'<stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>'
@@ -1200,12 +1213,9 @@ def pendule(theme: str) -> Doc:
                   f'<stop offset=".7" stop-color="#E2E2DF"/><stop offset="1" stop-color="#7C7C78"/></linearGradient>')
 
     def face(fond, encre, clair):
-        d.r(0, 0, W, H, fill=fond)
-        d.t(40, 46, "À PROPOS", "fort", 12, encre, ls=2, extra=' opacity=".7"')
-        d.t(W - 40, 46, "PHLORISSE · DAKAR", "fort", 12, encre, a="end", ls=2, extra=' opacity=".7"')
+        d.r(0, 0, L, H, fill=fond)
         for i, paire in enumerate(PENDULE):
             txt = paire[1] if clair else paire[0]
-            z = min(52, 820 / largeur(fr(txt), "affiche", 1))
             a, b = (i * S + (S / 2 if clair else 0)) / T * 100, ((i + 1) * S + (S / 2 if clair else 0)) / T * 100
             if b <= 100:
                 cles = [(f"0%,{max(a - .01, 0):.2f}%", "opacity:0"), (f"{a:.2f}%,{b - .01:.2f}%", "opacity:1"), (f"{b:.2f}%,100%", "opacity:0")]
@@ -1214,8 +1224,10 @@ def pendule(theme: str) -> Doc:
             else:                           # la dernière réponse court jusqu'au début de la boucle suivante
                 cles = [(f"0%,{b - 100 - .01:.2f}%", "opacity:1"), (f"{b - 100:.2f}%,{a - .01:.2f}%", "opacity:0"), (f"{a:.2f}%,100%", "opacity:1")]
             cl = d.anim(kf(*cles), T, 0, "linear")
-            d.t(W / 2, H / 2 + z * .35, txt, "affiche", z, encre, a="middle", cls=cl, extra=f' opacity="{1 if i == 0 else 0}"')
-        d.t(W / 2, H - 28, "Développeur Front-End & Data Analyst", "texte", 14, encre, a="middle", extra=' opacity=".6"')
+            ls = blocs[txt]
+            y0 = H * .42 - ((len(ls) - 1) * z * 1.04 + z * .72) / 2 + z * .72
+            for j, l in enumerate(ls):
+                d.t(L / 2, y0 + j * z * 1.04, l, "affiche", z, encre, a="middle", cls=cl, extra=f' opacity="{1 if i == 0 else 0}"')
 
     d.add('<g clip-path="url(#cv)">')
     face(OS, ENCRE, True)                   # la face claire : les réponses
@@ -1274,8 +1286,8 @@ def frappe(theme: str) -> Doc:
 
 
 # ------------------------------------------------------------------ README et aperçus
-def image(nom: str, alt: str, largeur_px: str | None = None, local: str | None = None) -> str:
-    l = f' width="{largeur_px}"' if largeur_px else ""
+def image(nom: str, alt: str, largeur_px: str | None = None, local: str | None = None, cote: str | None = None) -> str:
+    l = (f' width="{largeur_px}"' if largeur_px else "") + (f' align="{cote}"' if cote else "")
     if local:  # aperçu : une seule image, celle du thème voulu
         return f'<img alt="{escape(alt)}" src="assets/{nom}-{local}.svg"{l}>'
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{RAW}{nom}-dark.svg?v={V}">'
@@ -1289,7 +1301,7 @@ def details(resume: str, corps: str) -> str:
 def readme(local: str | None = None) -> str:
     C = CONTENU
     K = C["dekkel"]
-    im = lambda n, a, w=None: image(n, a, w, local)  # noqa: E731
+    im = lambda n, a, w=None, cote=None: image(n, a, w, local, cote)  # noqa: E731
     p = ["<!-- Généré par outils/fabriquer.py : modifier le script, pas ce fichier. -->", ""]
     # les liens de contact : les mêmes pastilles en haut et en bas de la page
     pastilles = ["<p align=\"center\">", *(f'<a href="{u}">{im("pastille-" + k, lib)}</a>' for k, lib, u, _ in C["contacts"]), "</p>"]
@@ -1321,14 +1333,14 @@ def readme(local: str | None = None) -> str:
     p += ['<h2 align="center">Bonjour, moi c’est Mario-Giovani ADUAYI-AKUE.</h2>', "",
           im("frappe", "Je construis des sites rapides et bien référencés ; j’analyse des données ; je pilote des projets web ; je forme "
                        "au web et au no-code ; j’automatise ce qui m’ennuie."), "",
-          im("apropos", "À propos : " + " ".join(f"{q.capitalize()} {r.capitalize()}" for q, r in PENDULE)), "",
-          f'<a href="https://{K["domaine"]}">{scene3d("anatomie", "Scène 3D : l’accueil de Dëkkël, mon application immobilière, se démonte en plaques de verre (structure, photo, design, textes) puis se rassemble", "44%", True, "left")}</a>', ""]
+          im("apropos", "À propos"), "",
+          im("pendule", "À propos : " + " ".join(f"{q.capitalize()} {r.capitalize()}" for q, r in PENDULE), "44%", "left"), ""]
     for x in C["apropos"]:
         p += [gras(x), ""]
     p += [fin_flottant, "", details("English version", f"> {C['intro_en']}"), ""]
     lien = lambda nom, url: f'<a href="{url}">{nom}</a>' if url else nom  # noqa: E731
     p += [im("maintenant", "En ce moment"), "",
-          scene3d("prismes", "Scène 3D : un panneau à prismes dont les lamelles pivotent en vague pour montrer mes trois projets du moment, Radar, le rapport du Scrapping (Promoteurs immobiliers, Ghana) puis Boum Party", "44%", cote="right"), "",
+          f'<a href="https://{K["domaine"]}">{scene3d("anatomie", "Scène 3D : l’accueil de Dëkkël, mon application immobilière, se démonte en plaques de verre (structure, photo, design, textes) puis se rassemble", "44%", True, "right")}</a>', "",
           "\n".join(f"- **{lien(n, u)}** — {fr(t)}" for n, u, t, _ in C["maintenant"]), "",
           f"> {fr(C['devise'])}", "", fin_flottant, "",
           details("English · right now", "\n".join(f"- **{n}** — {e}" for n, _, _, e in C["maintenant"]) + f"\n\n> {C['devise_en']}"), ""]
@@ -1435,7 +1447,8 @@ def main():
     for theme in THEMES:
         images = {
             "banniere": (banniere(theme), C["banniere"]["alt"]),
-            "apropos": (pendule(theme), "À propos"),
+            "apropos": (seul_entete(theme, "À propos", "De l'image au code, puis aux données."), "À propos"),
+            "pendule": (pendule(theme), "À propos : questions et réponses"),
             "maintenant": (seul_entete(theme, "En ce moment", "Mes trois chantiers du moment."), "En ce moment"),
             "chiffres": (chiffres(theme), "En chiffres"),
             "services": (services(theme), "Ce que je livre"),
