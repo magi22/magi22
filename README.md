@@ -57,20 +57,20 @@ Chez Wiicode, je suis chef de projet digital : je pilote les projets et je fais
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=24"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 30+ sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous ; 10+ sites maintenus après leur création par d’autres équipes ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d’IA dans l’équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=24"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-dark.svg?v=24"><img alt="En chiffres : 7+ ans à concevoir et livrer des sites et des applications ; 30+ sites livrés depuis 2018, dont une sélection à visiter ci-dessous ; 10+ sites maintenus après leur création par d’autres équipes ; 16 juniors et alternants encadrés : revue de code, mentorat, ateliers ; 90+ de score Lighthouse sur les projets clés, contre 60 à 70 au départ ; −30 % de temps de livraison, environ, grâce aux outils d’IA dans l’équipe" src="https://raw.githubusercontent.com/magi22/magi22/main/assets/chiffres-light.svg?v=24"></picture>
 
 <details>
 <summary>En texte · English</summary>
 
 - **7+** ans à concevoir et livrer des sites et des applications
-- **30+** sites livrés depuis 2018, dont 20 en ligne à visiter ci-dessous
+- **30+** sites livrés depuis 2018, dont une sélection à visiter ci-dessous
 - **10+** sites maintenus après leur création par d’autres équipes
 - **16** juniors et alternants encadrés : revue de code, mentorat, ateliers
 - **90+** de score Lighthouse sur les projets clés, contre 60 à 70 au départ
 - **−30 %** de temps de livraison, environ, grâce aux outils d’IA dans l’équipe
 
 - **7+** years designing and shipping websites and applications
-- **30+** websites shipped since 2018, 20 of them live below
+- **30+** websites shipped since 2018, a selection of them live below
 - **10+** websites maintained after other teams built them
 - **16** juniors and interns mentored: code review, coaching, workshops
 - **90+** Lighthouse score on key projects, up from 60–70
