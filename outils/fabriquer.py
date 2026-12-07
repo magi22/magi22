@@ -639,6 +639,9 @@ CONTENU = {
          "Plateforme de coaching financier avec présentation de l'offre, grille tarifaire et blog.",
          "Financial coaching platform with offer presentation, pricing and blog."),
     ],
+    # réalisés et en ligne, sans capture dans le CV (retirés de la grille le 2026-12-06), cités en lien
+    "autres_sites": [("cliniqmax.com", "CliniqMax"), ("leplatdujour.ch", "Plat du Jour"), ("aemesn.com", "AEME"), ("cnod-sn.com", "CNOD"),
+                     ("wiicar-sn.com", "Autolink"), ("birdes.org", "Birdes"), ("faseya.com", "Faseya"), ("yatouze.com", "Yatouze")],
     "hors_ligne": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
                    "Ideal Groupe, Wiicar, 221 Care Sale, et d'autres sites que je ne gère plus."),
     "hors_ligne_en": ("Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, "
@@ -1364,13 +1367,15 @@ def readme(local: str | None = None) -> str:
     vignettes = [f'<a href="https://{s[0]}">{im("site-" + s[0].replace(".", "-"), f"{s[1]} ({s[0]}) : {s[4]}", "49%")}</a>' for s in C["sites"]]
     for i in range(0, len(vignettes), 2):
         p += ["<p>" if i + 1 < len(vignettes) else '<p align="center">', *vignettes[i:i + 2], "</p>", ""]   # la dernière, seule, au centre
-    p += [fr(f"**Aussi réalisés, aujourd'hui hors ligne :** {C['hors_ligne']}"), "",
+    autres = ", ".join(f"[{n}](https://{d})" for d, n in C["autres_sites"]) + "."
+    p += [fr("**Aussi réalisés, en ligne :**") + " " + autres, "",
+          fr(f"**Aussi réalisés, aujourd'hui hors ligne :** {C['hors_ligne']}"), "",
           fr(f"**Maintenance :** {C['maintenance']}"), "",
           fr(f"**Applications :** {C['applis']}"), "",
           details("En texte · English",
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {fr(s[5])}" for s in C["sites"]) + "\n\n---\n\n" +
                   "\n".join(f"- **{s[1]}** · [{s[0]}](https://{s[0]}) — {s[6]}" for s in C["sites"]) +
-                  f"\n\n**Also built, now offline:** {C['hors_ligne_en']}\n\n**Maintenance:** {C['maintenance_en']}\n\n**Apps:** {C['applis_en']}"), ""]
+                  f"\n\n**Also built, still live:** {autres}\n\n**Also built, now offline:** {C['hors_ligne_en']}\n\n**Maintenance:** {C['maintenance_en']}\n\n**Apps:** {C['applis_en']}"), ""]
     depot = lambda x, nom: f"[{nom}](https://github.com/magi22/{C['data_depots'][x[1]]})" if x[1] in C["data_depots"] else nom  # noqa: E731
     chaine_fr = " → ".join(f"{e[0]} ({e[1]})" for e in C["chaine"])
     for cle, titre_fr in (("data", "Data et IA"), ("projets", "Projets privés")):

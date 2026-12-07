@@ -164,6 +164,8 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 <a href="https://jeli.africa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-dark.svg?v=24"><img alt="JELI Africa (jeli.africa) : Coaching financier : présentation de l’offre, grille tarifaire et blog." src="https://raw.githubusercontent.com/magi22/magi22/main/assets/site-jeli-africa-light.svg?v=24" width="49%"></picture></a>
 </p>
 
+**Aussi réalisés, en ligne :** [CliniqMax](https://cliniqmax.com), [Plat du Jour](https://leplatdujour.ch), [AEME](https://aemesn.com), [CNOD](https://cnod-sn.com), [Autolink](https://wiicar-sn.com), [Birdes](https://birdes.org), [Faseya](https://faseya.com), [Yatouze](https://yatouze.com).
+
 **Aussi réalisés, aujourd’hui hors ligne :** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, et d’autres sites que je ne gère plus.
 
 **Maintenance :** plus de 10 sites créés par d’autres équipes, que j’ai repris, corrigés et maintenus : thèmes WordPress, référencement, sécurité ; un thème entièrement refait.
@@ -198,6 +200,8 @@ Eighteen party games in one Android app, for 2 to 20 players: one tablet passed 
 - **MLA Consulting** · [mla-consulting.org](https://mla-consulting.org) — Showcase website of a Dakar-based consulting firm, presenting its areas of expertise and services.
 - **Wiishoot** · [wiishoot.com](https://wiishoot.com) — Website of Wiishoot, an audiovisual production house (Film House), showcasing its work.
 - **JELI Africa** · [jeli.africa](https://jeli.africa) — Financial coaching platform with offer presentation, pricing and blog.
+
+**Also built, still live:** [CliniqMax](https://cliniqmax.com), [Plat du Jour](https://leplatdujour.ch), [AEME](https://aemesn.com), [CNOD](https://cnod-sn.com), [Autolink](https://wiicar-sn.com), [Birdes](https://birdes.org), [Faseya](https://faseya.com), [Yatouze](https://yatouze.com).
 
 **Also built, now offline:** Macos & Partners, Clean Energies, Yayra Estate, HNB, Boomerang, Cabinet MBS, Case Bateke, GDS, 21 Carats, Ideal Groupe, Wiicar, 221 Care Sale, and other websites I no longer manage.
 
