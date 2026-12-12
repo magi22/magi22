@@ -11,20 +11,28 @@ const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août'
 const nf = (n) => n.toLocaleString('fr-FR');
 const court = (iso) => `${+iso.slice(8, 10)} ${MOIS[+iso.slice(5, 7) - 1]}`;
 
-async function jours() {
-  const r = await fetch('https://github.com/users/magi22/contributions', { headers: { 'user-agent': 'cv-en-direct' } });
-  if (!r.ok) throw new Error(`GitHub ${r.status}`);
-  const html = await r.text();
-  const bulles = {};
-  for (const m of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
-    const k = m[2].match(/(\d[\d,]*) contributions?/);
-    bulles[m[1]] = k ? +k[1].replace(/,/g, '') : 0;
+async function jours(essais = 2) {
+  // relance une fois : un aller-retour réseau vers github.com échoue parfois sans raison durable (constaté en test)
+  for (let i = 1; i <= essais; i++) {
+    try {
+      const r = await fetch('https://github.com/users/magi22/contributions', { headers: { 'user-agent': 'cv-en-direct' } });
+      if (!r.ok) throw new Error(`GitHub ${r.status}`);
+      const html = await r.text();
+      const bulles = {};
+      for (const m of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+        const k = m[2].match(/(\d[\d,]*) contributions?/);
+        bulles[m[1]] = k ? +k[1].replace(/,/g, '') : 0;
+      }
+      const liste = (html.match(/<td\b[^>]*\bdata-date="[^"]+"[^>]*>/g) || []).map((td) => ({
+        date: td.match(/data-date="([^"]+)"/)[1],
+        n: bulles[(td.match(/\bid="([^"]+)"/) || [])[1]] ?? 0,
+      }));
+      if (!liste.length) throw new Error('calendrier vide');
+      return liste.sort((a, b) => (a.date < b.date ? -1 : 1));
+    } catch (e) {
+      if (i === essais) throw e;
+    }
   }
-  const liste = (html.match(/<td\b[^>]*\bdata-date="[^"]+"[^>]*>/g) || []).map((td) => ({
-    date: td.match(/data-date="([^"]+)"/)[1],
-    n: bulles[(td.match(/\bid="([^"]+)"/) || [])[1]] ?? 0,
-  }));
-  return liste.sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
 function stats(j) {
@@ -85,7 +93,8 @@ module.exports = async (req, res) => {
     ({ css, corps } = dessin(p, S));
     const j = (n) => `${nf(n)} jour${n > 1 ? 's' : ''}`;
     titre += ` : ${nf(S.total)} contributions en 12 mois, série en cours de ${j(S.serie)}, record de ${j(S.record)}`;
-  } catch {
+  } catch (e) {
+    console.error('activite.js:', e); // sinon un échec reste invisible : le badge se replie sans jamais dire pourquoi
     corps = `<text x="500" y="128" text-anchor="middle" class="texte" font-size="15" fill="${p.mute}">Activité à retrouver sur github.com/magi22</text>`;
     cache = 's-maxage=300';
   }
