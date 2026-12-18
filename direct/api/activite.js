@@ -76,7 +76,7 @@ function dessin(p, S) {
   return { css, corps };
 }
 
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   const p = THEMES[new URL(req.url, 'http://x').searchParams.get('theme')] || THEMES.light;
   let titre = 'Activité GitHub de magi22', css = '', corps = '', cache = 's-maxage=3600, stale-while-revalidate=86400';
   try {
@@ -99,3 +99,5 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', `public, max-age=0, ${cache}`);
   res.end(svg);
 };
+module.exports = handler;
+module.exports.stats = stats; // exporté pour le test (activite.test.js) : la logique des chiffres affichés, sans dépendre du réseau
