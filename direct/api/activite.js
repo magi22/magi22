@@ -99,3 +99,4 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', `public, max-age=0, ${cache}`);
   res.end(svg);
 };
+module.exports.stats = stats; // exposé pour direct/api/activite.test.js (logique sans dépendance réseau)
